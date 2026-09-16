@@ -62,12 +62,12 @@ const jsonLd = [
           </div>
           <div class="p-space-lg space-y-space-md">
             <div>
-              <h2 class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Requirements</h2>
+              <h2 class="font-label-sm text-label-sm text-primary mb-2">Requirements</h2>
               <p class="font-body-lg text-body-lg text-on-surface">{r.requirements.map((q) => q.label).join(' — ')}</p>
             </div>
             {r.prepSteps && (
               <div class="rounded-lg bg-surface-container-high/60 border border-outline-variant p-space-md">
-                <h2 class="font-label-sm text-label-sm text-warning uppercase tracking-widest mb-2">Before You Open It</h2>
+                <h2 class="font-label-sm text-label-sm text-warning mb-2">Before you open it</h2>
                 <ul class="flex flex-col gap-1.5">
                   {r.prepSteps.map((s) => (
                     <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant">
@@ -79,7 +79,7 @@ const jsonLd = [
               </div>
             )}
             <div>
-              <h2 class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Known Mechanics</h2>
+              <h2 class="font-label-sm text-label-sm text-primary mb-2">Known mechanics</h2>
               <ul class="flex flex-col gap-1.5">
                 {r.knownMechanics?.map((m) => (
                   <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant">
@@ -91,7 +91,7 @@ const jsonLd = [
             </div>
             {r.conditionalSteps && (
               <div>
-                <h2 class="font-label-sm text-label-sm text-warning uppercase tracking-widest mb-2">Conditional Steps</h2>
+                <h2 class="font-label-sm text-label-sm text-warning mb-2">Conditional steps</h2>
                 <ul class="flex flex-col gap-1.5">
                   {r.conditionalSteps.map((s) => (
                     <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant">

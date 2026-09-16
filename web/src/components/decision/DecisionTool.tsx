@@ -133,7 +133,7 @@ export default function DecisionTool() {
           <span className="font-label-sm text-label-sm text-outline">v1.0.2 VERIFIED</span>
         </div>
         <div className="flex flex-col gap-space-xs">
-          <p className="font-label-sm text-label-sm text-outline uppercase tracking-widest">Halloween: The Game</p>
+          <p className="font-label-sm text-label-sm text-outline">Halloween: The Game</p>
           <h1 className="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold">
             Which Escape Should You Use?
           </h1>
@@ -150,7 +150,7 @@ export default function DecisionTool() {
             <div key={s.label} className="flex flex-col gap-space-xs">
               <span className="flex items-center gap-1.5 text-outline">
                 <span className="material-symbols-outlined text-[16px]" aria-hidden="true">{s.icon}</span>
-                <span className="font-label-sm text-label-sm uppercase tracking-wider">{s.label}</span>
+                <span className="font-label-sm text-label-sm">{s.label}</span>
               </span>
               <span className="font-headline-sm text-headline-sm text-on-surface">{s.value}</span>
             </div>
@@ -194,7 +194,7 @@ export default function DecisionTool() {
         {/* Recommendation Card — 视觉焦点（UIUX §23-24） */}
         <div className={`rounded-xl border ${st.badge.split(' ')[0]} bg-surface-container p-space-lg flex flex-col gap-space-md`}>
           <div className="flex items-center justify-between">
-            <p className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Your Decision</p>
+            <p className="font-label-sm text-label-sm text-on-surface-variant">Your Decision</p>
             <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-label-sm text-label-sm font-medium ${st.badge}`}>
               <span className={`w-1.5 h-1.5 rounded-full ${st.dot}`} aria-hidden="true" />
               {st.label}
@@ -243,7 +243,7 @@ export default function DecisionTool() {
         {/* WHY */}
         {result.explanation.why.length > 0 && (
           <div className="rounded-xl border border-outline-variant bg-surface-container p-space-lg flex flex-col gap-space-sm">
-            <p className="font-label-sm text-label-sm text-outline uppercase tracking-widest">Why</p>
+            <p className="font-label-sm text-label-sm text-outline">Why</p>
             {result.explanation.why.map((t, i) => (
               <p key={i} className="font-body-lg text-body-lg text-on-surface leading-relaxed">{t}</p>
             ))}
@@ -252,7 +252,7 @@ export default function DecisionTool() {
 
         {/* MISSING */}
         <div className="rounded-xl border border-outline-variant bg-surface-container p-space-lg flex flex-col gap-space-sm">
-          <p className="font-label-sm text-label-sm text-outline uppercase tracking-widest">What You're Missing</p>
+          <p className="font-label-sm text-label-sm text-outline">What You're Missing</p>
           <ul className="flex flex-col gap-1.5">
             {result.explanation.missing.map((m, i) => (
               <li key={i} className="flex items-start gap-2 font-body-lg text-body-lg text-on-surface">
@@ -265,7 +265,7 @@ export default function DecisionTool() {
 
         {/* DO THIS NEXT — 第二视觉焦点（UIUX §29） */}
         <div className="rounded-xl border border-primary-container/40 bg-surface-container-low p-space-lg flex flex-col gap-space-sm">
-          <p className="font-label-sm text-label-sm text-primary uppercase tracking-widest">Do This Next</p>
+          <p className="font-label-sm text-label-sm text-primary">Do This Next</p>
           <ol className="flex flex-col gap-2">
             {result.explanation.next.map((t, i) => (
               <li key={i} className="flex items-start gap-3 font-body-lg text-body-lg text-on-surface">
@@ -285,7 +285,7 @@ export default function DecisionTool() {
         {/* ALTERNATIVE */}
         {result.alternative && (
           <div className="rounded-xl border border-outline-variant bg-surface-container p-space-lg flex flex-col gap-space-sm">
-            <p className="font-label-sm text-label-sm text-outline uppercase tracking-widest">Another Option</p>
+            <p className="font-label-sm text-label-sm text-outline">Another Option</p>
             <button
               onClick={() => {
                 track(ANALYTICS_EVENTS.ALTERNATIVE_CLICKED, { route: result.alternative!.routeId });
@@ -305,7 +305,7 @@ export default function DecisionTool() {
         {/* EVIDENCE — 支持判断而非替代判断（UIUX §33, §38） */}
         <div className="rounded-xl border border-outline-variant bg-surface-container p-space-lg flex flex-col gap-space-sm">
           <div className="flex items-center justify-between">
-            <p className="font-label-sm text-label-sm text-outline uppercase tracking-widest">Evidence</p>
+            <p className="font-label-sm text-label-sm text-outline">Evidence</p>
             <button
               onClick={() => {
                 if (!showEvidence) track(ANALYTICS_EVENTS.SOURCE_CLICKED);
@@ -342,7 +342,7 @@ export default function DecisionTool() {
 
         {/* TRUST DISCLOSURE（PRD §25） */}
         <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-space-md">
-          <p className="font-label-sm text-label-sm text-outline uppercase tracking-widest">About This Recommendation</p>
+          <p className="font-label-sm text-label-sm text-outline">About This Recommendation</p>
           <p className="font-body-sm text-body-sm text-outline mt-2 leading-relaxed">
             This recommendation is based on documented escape requirements and the information you provided.
             The decision logic is deterministic and has not yet been validated against a large dataset of real matches.
@@ -401,7 +401,7 @@ export default function DecisionTool() {
       </div>
 
       <div className="flex flex-col gap-space-xs">
-        <p className="font-label-sm text-label-sm text-primary uppercase tracking-widest">{meta.eyebrow}</p>
+        <p className="font-label-sm text-label-sm text-primary">{meta.eyebrow}</p>
         <h2 className="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold">{meta.title}</h2>
         <p className="font-body-md text-body-md text-outline">{meta.hint}</p>
       </div>

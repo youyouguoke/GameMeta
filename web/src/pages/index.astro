@@ -17,7 +17,7 @@ import HeroBanner from '../components/layout/HeroBanner.astro';
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-60"></span>
           <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
         </span>
-        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Game Decision Guides</span>
+        <span class="font-label-sm text-label-sm text-on-surface-variant">Game decision guides</span>
       </span>
       <h1 class="font-headline-xl text-headline-xl sm:text-[3.25rem] sm:leading-[3.75rem] text-on-surface tracking-tight font-semibold">
         Make Better Decisions<br />In-Game
@@ -41,16 +41,9 @@ import HeroBanner from '../components/layout/HeroBanner.astro';
   <!-- Featured Tool Card（UIUX §10：CTA 是主要视觉焦点） -->
   <section class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-2xl pb-space-xl">
     <div class="rounded-xl bg-surface-container border border-outline-variant overflow-hidden">
-      <div class="px-space-md py-2.5 bg-surface-container border-b border-outline-variant flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
-          <span class="font-label-sm text-label-sm text-on-surface font-medium tracking-wide uppercase">Featured Decision Tool</span>
-        </div>
-        <span class="font-label-sm text-label-sm text-outline">PROTOCOL 01</span>
-      </div>
       <div class="p-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-lg">
         <div class="max-w-xl">
-          <p class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Halloween: The Game</p>
+          <p class="font-label-sm text-label-sm text-primary">Halloween: The Game</p>
           <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold mt-2">Which Escape Should You Use?</h2>
           <p class="font-body-lg text-body-lg text-on-surface-variant mt-2">
             Answer 5 quick questions and get an explainable recommendation — what to use, why, what you're missing, and what to do next.
@@ -84,7 +77,7 @@ import HeroBanner from '../components/layout/HeroBanner.astro';
         </span>
       </a>
       <div class="rounded-xl bg-surface-container-lowest border border-outline-variant p-space-lg flex flex-col justify-center">
-        <p class="font-label-sm text-label-sm text-outline uppercase tracking-widest">Coming later</p>
+        <p class="font-body-md text-body-md text-outline">Coming later</p>
         <p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Decision tools for more asymmetrical horror games are on the roadmap — guided by real usage data, not speculation.</p>
       </div>
     </div>
@@ -99,8 +92,8 @@ import HeroBanner from '../components/layout/HeroBanner.astro';
         { n: '02', icon: 'account_tree', title: 'Deterministic decision engine', desc: 'Your answers are checked against verified escape requirements. Unknown stays unknown — never treated as “no”. No hidden scores, no AI guesses.' },
         { n: '03', icon: 'task_alt', title: 'Get an explainable next move', desc: 'Recommendation, why, what you are missing, and what to do next — each backed by auditable rules and evidence levels.' },
       ].map((s) => (
-        <div class="rounded-xl bg-surface-container border border-outline-variant p-space-lg flex flex-col gap-space-sm">
-          <div class="flex items-center justify-between">
+        <div class="rounded-xl bg-surface-container border border-outline-variant p-space-lg flex flex-col gap-space-md">
+          <div class="flex items-baseline justify-between">
             <span class="material-symbols-outlined text-primary-container text-[22px]" aria-hidden="true">{s.icon}</span>
             <span class="font-mono text-data-metric text-outline text-[13px]">{s.n}</span>
           </div>

@@ -55,7 +55,15 @@
 
   /* --- Typography --- */
   --font-sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --font-headline-xl: "Space Grotesk", "Geist", system-ui, sans-serif;
+  --font-headline-lg: "Space Grotesk", "Geist", system-ui, sans-serif;
+  --font-headline-md: "Space Grotesk", "Geist", system-ui, sans-serif;
+  --font-headline-sm: "Space Grotesk", "Geist", system-ui, sans-serif;
+  --font-body-lg: "Geist", "Inter", system-ui, sans-serif;
+  --font-body-md: "Geist", "Inter", system-ui, sans-serif;
+  --font-body-sm: "Geist", "Inter", system-ui, sans-serif;
+  --font-label-sm: "Geist", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --text-headline-xl: 2.5rem;      --text-headline-xl--line-height: 3rem;
   --text-headline-lg: 1.75rem;     --text-headline-lg--line-height: 2.25rem;
