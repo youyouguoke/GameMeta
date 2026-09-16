@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "inverse-primary": "#00668a",
+          "outline-variant": "#3e484f",
+          "surface-tint": "#7bd0ff",
+          "on-tertiary-fixed": "#000767",
+          "surface-container-low": "#1a1c1f",
+          "on-secondary-fixed": "#002114",
+          "on-primary-fixed-variant": "#004c69",
+          "on-error-container": "#ffdad6",
+          "inverse-on-surface": "#2f3034",
+          "primary-fixed-dim": "#7bd0ff",
+          "surface-container-lowest": "#0c0e11",
+          "surface-container-highest": "#333538",
+          "secondary-fixed-dim": "#45dfa4",
+          "secondary": "#45dfa4",
+          "secondary-container": "#00bd85",
+          "primary": "#8ed5ff",
+          "on-error": "#690005",
+          "on-primary": "#00354a",
+          "on-tertiary": "#131e8c",
+          "on-background": "#e2e2e6",
+          "secondary-fixed": "#68fcbf",
+          "surface-bright": "#37393d",
+          "on-secondary-fixed-variant": "#005137",
+          "on-secondary": "#003825",
+          "on-tertiary-container": "#2c37a0",
+          "inverse-surface": "#e2e2e6",
+          "tertiary-container": "#a3abff",
+          "outline": "#87929a",
+          "tertiary-fixed-dim": "#bdc2ff",
+          "error": "#ffb4ab",
+          "surface-variant": "#333538",
+          "surface-container": "#1e2023",
+          "primary-container": "#38bdf8",
+          "surface-dim": "#111317",
+          "error-container": "#93000a",
+          "background": "#111317",
+          "on-secondary-container": "#00452e",
+          "tertiary-fixed": "#e0e0ff",
+          "on-tertiary-fixed-variant": "#2f3aa3",
+          "on-primary-fixed": "#001e2c",
+          "surface-container-high": "#282a2d",
+          "on-primary-container": "#004965",
+          "surface": "#111317",
+          "primary-fixed": "#c4e7ff",
+          "tertiary": "#c5c9ff",
+          "on-surface-variant": "#bdc8d1",
+          "on-surface": "#e2e2e6"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-sm": "0.5rem",
+          "space-lg": "1.5rem",
+          "space-xs": "0.25rem",
+          "margin-mobile": "1rem",
+          "gutter-mobile": "0.75rem",
+          "space-md": "1rem",
+          "gutter": "1.25rem",
+          "space-xl": "2.5rem",
+          "margin": "2rem"
+        },
+        "fontFamily": {
+          "label-md": [
+            "JetBrains Mono"
+          ],
+          "headline-lg": [
+            "Geist"
+          ],
+          "headline-md": [
+            "Geist"
+          ],
+          "label-sm": [
+            "JetBrains Mono"
+          ],
+          "body-lg": [
+            "Geist"
+          ],
+          "headline-sm": [
+            "Geist"
+          ],
+          "data-metric": [
+            "JetBrains Mono"
+          ],
+          "headline-xl": [
+            "Geist"
+          ],
+          "body-md": [
+            "Geist"
+          ],
+          "headline-xl-mobile": [
+            "Geist"
+          ],
+          "body-sm": [
+            "Geist"
+          ],
+          "headline-lg-mobile": [
+            "Geist"
+          ]
+        },
+        "fontSize": {
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-lg": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.025em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "500"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.04em",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "15px",
+            {
+              "lineHeight": "24px",
+              "letterSpacing": "-0.005em",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-sm": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "data-metric": [
+            "22px",
+            {
+              "lineHeight": "26px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-xl": [
+            "40px",
+            {
+              "lineHeight": "48px",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-md": [
+            "13px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "0em",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-xl-mobile": [
+            "30px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.025em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0em",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg-mobile": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-surface-container-lowest font-body-md text-body-md text-on-surface min-h-screen"><header class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest border-b border-surface-container-highest"><div class="h-14 max-w-[1120px] mx-auto px-margin-mobile lg:px-margin flex items-center justify-between"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><img alt="Brand logo. - Primary color: #38bdf8
+- Font: geist
+- Mode: dark
+- Roundness: rounded-md
+" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Xw6oCb5UrocsQ6KY8ETVWM_vLEm0Z_UsDhDTS0U0cFhfh9bv5IpfS9qINpW0CLF1b46K_NtY5CNwP-Am9b3XZzGszp8c6Kp_-ptgsbeEmzdaOT2XTxpiCJDuryw7Gd21YGFmolLXDmEO5564MHGrBCFepPz2PW_gVu3DrDnAqyhi8egVTJWRi2VUisIEpHaFlaZnlOqUn6WBF00VsuuntzWknJ8faiDur5u7cY0XGLu71omOn0Yc1G41sG"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-bold">GameMeta<span class="text-primary">.org</span></span></div><nav class="hidden md:flex items-center gap-space-xs" data-active-classes="bg-surface-container-high text-on-surface font-semibold"><a class="px-space-sm py-space-xs rounded text-on-surface-variant hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="games" href="#">Games</a><a aria-current="page" class="px-space-sm py-space-xs rounded transition-colors bg-surface-container-high text-on-surface font-semibold" data-path="decision-tools" href="#">Decision Tools</a><a class="px-space-sm py-space-xs rounded text-on-surface-variant hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="guides" href="#">Guides</a><a class="px-space-sm py-space-xs rounded text-on-surface-variant hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="about" href="#">About</a></nav></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs bg-surface-container-low border border-surface-container-highest px-space-sm py-0.5 rounded"><span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">v8.2.0 LIVE</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-14 bg-surface-container-lowest max-w-[1120px] mx-auto px-margin-mobile lg:px-margin min-h-[calc(100vh-3.5rem)]"><div class="flex flex-col w-full">
+<!-- Simulation State Banner / Dev Quick Switcher -->
+<aside aria-label="Tactical Engine State Switcher" class="w-full mb-space-lg">
+<div class="max-w-[780px] mx-auto bg-surface-container-low p-space-sm rounded flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">DEV TELEMETRY SUITE:</span>
+</div>
+<div class="flex flex-wrap items-center gap-1.5" id="engine-quick-jumps">
+<button class="step-btn px-2.5 py-1 rounded font-label-sm text-label-sm bg-surface-container text-on-surface hover:text-primary transition-colors" data-target="0" onclick="goToStep(0)" type="button">Intro</button>
+<button class="step-btn px-2.5 py-1 rounded font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-target="1" onclick="goToStep(1)" type="button">Q1</button>
+<button class="step-btn px-2.5 py-1 rounded font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-target="2" onclick="goToStep(2)" type="button">Q2</button>
+<button class="step-btn px-2.5 py-1 rounded font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-target="3" onclick="goToStep(3)" type="button">Q3</button>
+<button class="step-btn px-2.5 py-1 rounded font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-target="4" onclick="goToStep(4)" type="button">Q4</button>
+<button class="step-btn px-2.5 py-1 rounded font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-target="5" onclick="goToStep(5)" type="button">Q5</button>
+<button class="step-btn px-2.5 py-1 rounded font-label-sm text-label-sm bg-primary text-on-primary font-bold hover:bg-primary-fixed" data-target="res-a" onclick="goToResult('A')" type="button">Decision Result</button>
+</div>
+</div>
+</aside>
+<!-- Central Questionnaire Engine Frame (Strict 780px envelope) -->
+<div class="w-full max-w-[780px] mx-auto flex flex-col gap-space-lg pb-space-xl">
+<!-- Top Breadcrumb & Metadata Indicator -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-outline">Halloween: The Game</span>
+<span class="text-outline-variant font-label-sm text-label-sm">/</span>
+<span class="font-label-sm text-label-sm text-primary tracking-wide">Escape Decision</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded uppercase">Logic: H-DEF-088</span>
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container-low px-2 py-0.5 rounded">v1.0.2 VERIFIED</span>
+</div>
+</div>
+<!-- SCREEN 1: INTRO PROTOCOL SCREEN -->
+<section class="w-full flex flex-col gap-space-lg bg-surface-container-lowest p-space-md sm:p-space-lg rounded" id="screen-intro">
+<!-- Eyebrow -->
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container text-primary font-label-sm text-label-sm uppercase tracking-widest font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+          ESCAPE DECISION • PROTOCOL 01
+        </span>
+</div>
+<!-- Main Headline & Value Prop -->
+<div class="flex flex-col gap-space-xs">
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-bold">
+          Which Escape Should You Use?
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+          Answer a few questions about your current situation to calculate the optimal survival vector.
+        </p>
+</div>
+<!-- Tactical Meta Matrix Panel (Visual Enrichment) -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm bg-surface-container p-space-md rounded">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Telemetry Speed</span>
+<span class="font-data-metric text-data-metric text-on-surface">~35s Avg</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">5 quick questions</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Analytical Model</span>
+<span class="font-data-metric text-data-metric text-secondary">Deterministic</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Zero subjective ratings</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Output Type</span>
+<span class="font-data-metric text-data-metric text-primary">Explainable</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Traceable to patch data</span>
+</div>
+</div>
+<!-- Graphic Architectural Blueprint Visual Component -->
+<div class="relative w-full h-44 bg-surface-container-low rounded overflow-hidden flex flex-col justify-between p-space-md">
+<!-- Blueprint Grid Matrix Overlay -->
+<div class="absolute inset-0 bg-gradient-to-tr from-surface-container-lowest via-surface-container to-transparent opacity-80 pointer-events-none"></div>
+<svg class="absolute inset-0 w-full h-full opacity-10" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="24" id="grid" patternunits="userSpaceOnUse" width="24">
+<path class="text-primary" d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" stroke-width="0.8"></path>
+</pattern>
+</defs>
+<rect fill="url(#grid)" height="100%" width="100%"></rect>
+</svg>
+<div class="relative z-10 flex items-center justify-between">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-primary">
+<span class="material-symbols-outlined text-[16px]">radar</span>
+<span>HADDONFIELD SECTOR TACTICAL SCHEMATIC</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">STATIONARY ROUTE RESOLVER</span>
+</div>
+<div class="relative z-10 flex items-end justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">SURVIVOR DECISION ENGINE</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Active Haddonfield Matrix v8.2</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 bg-surface-container-highest rounded text-on-surface font-label-sm text-label-sm">5 CRITICAL NODES</span>
+</div>
+</div>
+</div>
+<!-- Action Anchor -->
+<div class="flex flex-col sm:flex-row items-start sm:items-center gap-space-md pt-space-xs">
+<button class="w-full sm:w-auto px-space-lg py-3 rounded bg-primary text-on-primary font-headline-sm text-headline-sm font-semibold hover:bg-primary-fixed transition-colors flex items-center justify-center gap-space-xs shadow-md" onclick="goToStep(1)" type="button">
+<span>Start Decision</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface-variant">5 quick questions · Explainable recommendation</span>
+<span class="font-label-sm text-label-sm text-outline">No account required. Session stored locally in memory.</span>
+</div>
+</div>
+</section>
+<!-- QUESTIONS WRAPPER (Dynamic Multi-Step Flow) -->
+<div class="hidden flex-col gap-space-md" id="question-stepper-container">
+<!-- Step Progress Header -->
+<div class="w-full bg-surface-container p-space-md rounded flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">SURVIVAL MATRIX</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-md text-label-md text-primary font-semibold" id="step-indicator-text">QUESTION 1 / 5</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="step-name-text">Sector Discovery</span>
+</div>
+<!-- High Contrast Thin Gauge Bar -->
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary transition-all duration-300 ease-out" id="step-progress-fill" style="width: 20%;"></div>
+</div>
+</div>
+<!-- QUESTION 1: DISCOVERED ESCAPES -->
+<section class="step-card w-full flex flex-col gap-space-md bg-surface-container-low p-space-md sm:p-space-lg rounded" id="step-1">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider block mb-1">Step 01 — Spatial Reconnaissance</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-semibold">Which escapes have you discovered?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Select all locations verified during this trial.</p>
+</div>
+<!-- Choice Grid (Multi-select) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm" id="q1-options">
+<button class="option-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group min-h-[52px]" onclick="toggleMultiOption(this, 'storm_cellar')" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">door_sliding</span>
+<span class="font-body-lg text-body-lg text-on-surface font-medium truncate">Storm Cellar</span>
+</div>
+<div class="check-box w-5 h-5 rounded bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary opacity-0 transition-opacity">check</span>
+</div>
+</button>
+<button class="option-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group min-h-[52px]" onclick="toggleMultiOption(this, 'sedan')" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">directions_car</span>
+<span class="font-body-lg text-body-lg text-on-surface font-medium truncate">Sedan</span>
+</div>
+<div class="check-box w-5 h-5 rounded bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary opacity-0 transition-opacity">check</span>
+</div>
+</button>
+<button class="option-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group min-h-[52px]" onclick="toggleMultiOption(this, 'police_wagon')" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">local_police</span>
+<span class="font-body-lg text-body-lg text-on-surface font-medium truncate">Police Wagon</span>
+</div>
+<div class="check-box w-5 h-5 rounded bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary opacity-0 transition-opacity">check</span>
+</div>
+</button>
+<button class="option-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group min-h-[52px]" onclick="toggleMultiOption(this, 'outer_gate')" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">fence</span>
+<span class="font-body-lg text-body-lg text-on-surface font-medium truncate">Outer Gate</span>
+</div>
+<div class="check-box w-5 h-5 rounded bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary opacity-0 transition-opacity">check</span>
+</div>
+</button>
+<button class="option-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group min-h-[52px]" onclick="toggleMultiOption(this, 'police_car')" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">emergency</span>
+<span class="font-body-lg text-body-lg text-on-surface font-medium truncate">Police Car</span>
+</div>
+<div class="check-box w-5 h-5 rounded bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary opacity-0 transition-opacity">check</span>
+</div>
+</button>
+<button class="option-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group min-h-[52px]" onclick="toggleMultiOption(this, 'not_sure')" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">help_outline</span>
+<span class="font-body-lg text-body-lg text-on-surface font-medium truncate">Not sure</span>
+</div>
+<div class="check-box w-5 h-5 rounded bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary opacity-0 transition-opacity">check</span>
+</div>
+</button>
+</div>
+<button class="w-full text-center py-2 text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm transition-colors" onclick="setNoneAndProceed('q1', this)" type="button">
+          None discovered yet
+        </button>
+<!-- Navigation Strip -->
+<div class="flex items-center justify-end pt-space-xs">
+<button class="px-space-lg py-2.5 rounded bg-primary text-on-primary font-headline-sm text-headline-sm font-semibold hover:bg-primary-fixed transition-colors flex items-center gap-space-xs" onclick="goToStep(2)" type="button">
+<span>Continue</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- QUESTION 2: USEFUL ITEMS -->
+<section class="step-card hidden w-full flex flex-col gap-space-md bg-surface-container-low p-space-md sm:p-space-lg rounded" id="step-2">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider block mb-1">Step 02 — Inventory Telemetry</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-semibold">Which useful items do you currently have?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Select everything you are carrying or have immediate access to.</p>
+</div>
+<!-- Choice Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm" id="q2-options">
+<button class="option-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group min-h-[52px]" onclick="toggleMultiOption(this, 'escape_key')" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">key</span>
+<span class="font-body-lg text-body-lg text-on-surface font-medium truncate">Escape Key</span>
+</div>
+<div class="check-box w-5 h-5 rounded bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary opacity-0 transition-opacity">check</span>
+</div>
+</button>
+<button class="option-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group min-h-[52px]" onclick="toggleMultiOption(this, 'bolt_cutters')" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">content_cut</span>
+<span class="font-body-lg text-body-lg text-on-surface font-medium truncate">Bolt Cutters</span>
+</div>
+<div class="check-box w-5 h-5 rounded bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary opacity-0 transition-opacity">check</span>
+</div>
+</button>
+<button class="option-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group min-h-[52px]" onclick="toggleMultiOption(this, 'repair_kit')" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">handyman</span>
+<span class="font-body-lg text-body-lg text-on-surface font-medium truncate">Repair Kit</span>
+</div>
+<div class="check-box w-5 h-5 rounded bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary opacity-0 transition-opacity">check</span>
+</div>
+</button>
+<button class="option-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group min-h-[52px]" onclick="toggleMultiOption(this, 'gas_can')" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">local_gas_station</span>
+<span class="font-body-lg text-body-lg text-on-surface font-medium truncate">Gas Can</span>
+</div>
+<div class="check-box w-5 h-5 rounded bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary opacity-0 transition-opacity">check</span>
+</div>
+</button>
+<button class="option-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group min-h-[52px]" onclick="toggleMultiOption(this, 'sedan_keys')" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">car_repair</span>
+<span class="font-body-lg text-body-lg text-on-surface font-medium truncate">Sedan Keys</span>
+</div>
+<div class="check-box w-5 h-5 rounded bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary opacity-0 transition-opacity">check</span>
+</div>
+</button>
+<button class="option-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group min-h-[52px]" onclick="toggleMultiOption(this, 'fuse')" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">bolt</span>
+<span class="font-body-lg text-body-lg text-on-surface font-medium truncate">Fuse</span>
+</div>
+<div class="check-box w-5 h-5 rounded bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary opacity-0 transition-opacity">check</span>
+</div>
+</button>
+</div>
+<button class="w-full text-center py-2 text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm transition-colors" onclick="toggleMultiOption(this, 'not_sure')" type="button">
+          Not sure / Carrying nothing useful
+        </button>
+<!-- Navigation Strip -->
+<div class="flex items-center justify-between pt-space-xs">
+<button class="px-space-md py-2.5 rounded bg-surface-container text-on-surface-variant hover:text-on-surface font-headline-sm text-headline-sm flex items-center gap-space-xs transition-colors" onclick="goToStep(1)" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Back</span>
+</button>
+<button class="px-space-lg py-2.5 rounded bg-primary text-on-primary font-headline-sm text-headline-sm font-semibold hover:bg-primary-fixed transition-colors flex items-center gap-space-xs" onclick="goToStep(3)" type="button">
+<span>Continue</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- QUESTION 3: PREPAREDNESS -->
+<section class="step-card hidden w-full flex flex-col gap-space-md bg-surface-container-low p-space-md sm:p-space-lg rounded" id="step-3">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider block mb-1">Step 03 — Route Readiness</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-semibold">How prepared are you for an escape?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Evaluate mechanical and objective readiness across known escape routes.</p>
+</div>
+<!-- Single Select Radio Cards -->
+<div class="flex flex-col gap-space-xs" id="q3-options">
+<button class="radio-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group" onclick="selectSingleOption(this, 'ready')" type="button">
+<div class="flex flex-col min-w-0">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">Ready</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">All components assembled or requirements known complete</span>
+</div>
+<span class="radio-dot w-4 h-4 rounded-full bg-surface-container-low flex items-center justify-center"></span>
+</button>
+<button class="radio-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group" onclick="selectSingleOption(this, 'almost_ready')" type="button">
+<div class="flex flex-col min-w-0">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">Almost ready</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Only a brief interaction or clear path remains</span>
+</div>
+<span class="radio-dot w-4 h-4 rounded-full bg-surface-container-low flex items-center justify-center"></span>
+</button>
+<button class="radio-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group" onclick="selectSingleOption(this, 'missing_one')" type="button">
+<div class="flex flex-col min-w-0">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">Missing one requirement</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Lacking exactly one key item or circuit connection</span>
+</div>
+<span class="radio-dot w-4 h-4 rounded-full bg-surface-container-low flex items-center justify-center"></span>
+</button>
+<button class="radio-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group" onclick="selectSingleOption(this, 'missing_multiple')" type="button">
+<div class="flex flex-col min-w-0">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">Missing multiple requirements</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Substantial work remains to be completed</span>
+</div>
+<span class="radio-dot w-4 h-4 rounded-full bg-surface-container-low flex items-center justify-center"></span>
+</button>
+<button class="radio-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group" onclick="selectSingleOption(this, 'not_started')" type="button">
+<div class="flex flex-col min-w-0">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">Not started</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">No escape tasks initiated</span>
+</div>
+<span class="radio-dot w-4 h-4 rounded-full bg-surface-container-low flex items-center justify-center"></span>
+</button>
+<button class="radio-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group" onclick="selectSingleOption(this, 'not_sure')" type="button">
+<div class="flex flex-col min-w-0">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">Not sure</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Status of global objectives currently unknown</span>
+</div>
+<span class="radio-dot w-4 h-4 rounded-full bg-surface-container-low flex items-center justify-center"></span>
+</button>
+</div>
+<!-- Navigation Strip -->
+<div class="flex items-center justify-between pt-space-xs">
+<button class="px-space-md py-2.5 rounded bg-surface-container text-on-surface-variant hover:text-on-surface font-headline-sm text-headline-sm flex items-center gap-space-xs transition-colors" onclick="goToStep(2)" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Back</span>
+</button>
+<button class="px-space-lg py-2.5 rounded bg-primary text-on-primary font-headline-sm text-headline-sm font-semibold hover:bg-primary-fixed transition-colors flex items-center gap-space-xs" onclick="goToStep(4)" type="button">
+<span>Continue</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- QUESTION 4: MICHAEL'S SITUATION -->
+<section class="step-card hidden w-full flex flex-col gap-space-md bg-surface-container-low p-space-md sm:p-space-lg rounded" id="step-4">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider block mb-1">Step 04 — Threat Telemetry</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-semibold">What is Michael's current situation?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Based on direct visual sightlines and acoustic cues.</p>
+</div>
+<div class="flex flex-col gap-space-xs" id="q4-options">
+<button class="radio-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group" onclick="selectSingleOption(this, 'havent_seen')" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">visibility_off</span>
+<span class="font-body-lg text-body-lg text-on-surface font-medium">Haven't seen him</span>
+</div>
+<span class="radio-dot w-4 h-4 rounded-full bg-surface-container-low flex items-center justify-center"></span>
+</button>
+<button class="radio-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group" onclick="selectSingleOption(this, 'far_away')" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">distance</span>
+<span class="font-body-lg text-body-lg text-on-surface font-medium">Far away</span>
+</div>
+<span class="radio-dot w-4 h-4 rounded-full bg-surface-container-low flex items-center justify-center"></span>
+</button>
+<button class="radio-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group" onclick="selectSingleOption(this, 'nearby')" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">near_me</span>
+<span class="font-body-lg text-body-lg text-on-surface font-medium">Nearby</span>
+</div>
+<span class="radio-dot w-4 h-4 rounded-full bg-surface-container-low flex items-center justify-center"></span>
+</button>
+<button class="radio-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group" onclick="selectSingleOption(this, 'chasing')" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-error group-hover:text-error transition-colors text-[20px]">sprint</span>
+<span class="font-body-lg text-body-lg text-error font-semibold">Actively chasing me</span>
+</div>
+<span class="radio-dot w-4 h-4 rounded-full bg-surface-container-low flex items-center justify-center"></span>
+</button>
+<button class="radio-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group" onclick="selectSingleOption(this, 'not_sure')" type="button">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-[20px]">help_outline</span>
+<span class="font-body-lg text-body-lg text-on-surface font-medium">Not sure</span>
+</div>
+<span class="radio-dot w-4 h-4 rounded-full bg-surface-container-low flex items-center justify-center"></span>
+</button>
+</div>
+<div class="p-space-sm rounded bg-surface-container flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-outline text-[16px] mt-0.5">info</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+            Based on your observation — the tool does not track Michael in real time.
+          </span>
+</div>
+<!-- Navigation Strip -->
+<div class="flex items-center justify-between pt-space-xs">
+<button class="px-space-md py-2.5 rounded bg-surface-container text-on-surface-variant hover:text-on-surface font-headline-sm text-headline-sm flex items-center gap-space-xs transition-colors" onclick="goToStep(3)" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Back</span>
+</button>
+<button class="px-space-lg py-2.5 rounded bg-primary text-on-primary font-headline-sm text-headline-sm font-semibold hover:bg-primary-fixed transition-colors flex items-center gap-space-xs" onclick="goToStep(5)" type="button">
+<span>Continue</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- QUESTION 5: TEAM SITUATION -->
+<section class="step-card hidden w-full flex flex-col gap-space-md bg-surface-container-low p-space-md sm:p-space-lg rounded" id="step-5">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider block mb-1">Step 05 — Squad Disposition</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-semibold">What's your current team situation?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Consider alive teammates and relative perimeter proximity.</p>
+</div>
+<div class="flex flex-col gap-space-xs" id="q5-options">
+<button class="radio-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group" onclick="selectSingleOption(this, 'alone')" type="button">
+<div class="flex flex-col min-w-0">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">I'm alone</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">All allies eliminated or scattered across opposite sectors</span>
+</div>
+<span class="radio-dot w-4 h-4 rounded-full bg-surface-container-low flex items-center justify-center"></span>
+</button>
+<button class="radio-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group" onclick="selectSingleOption(this, 'teammates_nearby')" type="button">
+<div class="flex flex-col min-w-0">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">Teammates nearby</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">At least one ally is within supportive distance</span>
+</div>
+<span class="radio-dot w-4 h-4 rounded-full bg-surface-container-low flex items-center justify-center"></span>
+</button>
+<button class="radio-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group" onclick="selectSingleOption(this, 'most_teammates_nearby')" type="button">
+<div class="flex flex-col min-w-0">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">Most teammates nearby</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Full squad concentrated on simultaneous breakout</span>
+</div>
+<span class="radio-dot w-4 h-4 rounded-full bg-surface-container-low flex items-center justify-center"></span>
+</button>
+<button class="radio-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group" onclick="selectSingleOption(this, 'helping_residents')" type="button">
+<div class="flex flex-col min-w-0">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">Trying to help Residents</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Escorting or stabilizing AI survivor units</span>
+</div>
+<span class="radio-dot w-4 h-4 rounded-full bg-surface-container-low flex items-center justify-center"></span>
+</button>
+<button class="radio-card flex items-center justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high transition-colors text-left group" onclick="selectSingleOption(this, 'not_sure')" type="button">
+<div class="flex flex-col min-w-0">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">Not sure</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Perimeter telemetry is unclear</span>
+</div>
+<span class="radio-dot w-4 h-4 rounded-full bg-surface-container-low flex items-center justify-center"></span>
+</button>
+</div>
+<!-- Final CTA Navigation Strip -->
+<div class="flex items-center justify-between pt-space-xs">
+<button class="px-space-md py-2.5 rounded bg-surface-container text-on-surface-variant hover:text-on-surface font-headline-sm text-headline-sm flex items-center gap-space-xs transition-colors" onclick="goToStep(4)" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Back</span>
+</button>
+<button class="px-space-lg py-2.5 rounded bg-primary text-on-primary font-headline-sm text-headline-sm font-semibold hover:bg-primary-fixed transition-colors flex items-center gap-space-xs shadow-md" onclick="calculateDecision()" type="button">
+<span>See Decision</span>
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</button>
+</div>
+</section>
+</div>
+<!-- SCREEN 7: RESULT INTERFACE (The Critical Outcome View) -->
+<section class="hidden w-full flex flex-col gap-space-lg" id="screen-result">
+<!-- Result State Tabs Previewer -->
+<div class="w-full bg-surface-container p-space-xs rounded flex flex-col sm:flex-row items-center justify-between gap-space-xs">
+<span class="font-label-sm text-label-sm text-outline px-space-xs uppercase tracking-wider">PREVIEW OUTCOME STATE:</span>
+<div class="flex flex-wrap items-center gap-1 w-full sm:w-auto">
+<button class="res-tab flex-1 sm:flex-none px-3 py-1.5 rounded font-label-sm text-label-sm bg-primary text-on-primary font-semibold" id="tab-res-a" onclick="switchResultState('A')" type="button">State A: Recommended</button>
+<button class="res-tab flex-1 sm:flex-none px-3 py-1.5 rounded font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant hover:text-on-surface" id="tab-res-b" onclick="switchResultState('B')" type="button">State B: Both Viable</button>
+<button class="res-tab flex-1 sm:flex-none px-3 py-1.5 rounded font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant hover:text-on-surface" id="tab-res-c" onclick="switchResultState('C')" type="button">State C: Not Ready</button>
+<button class="res-tab flex-1 sm:flex-none px-3 py-1.5 rounded font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant hover:text-on-surface" id="tab-res-d" onclick="switchResultState('D')" type="button">State D: Insufficient</button>
+</div>
+</div>
+<!-- OUTCOME STATE A: RECOMMENDED (DEFAULT) -->
+<div class="outcome-variant flex flex-col gap-space-lg" id="outcome-state-a">
+<!-- Master Card -->
+<div class="bg-surface-container-low p-space-md sm:p-space-lg rounded flex flex-col gap-space-md relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-widest font-semibold">YOUR DECISION</span>
+<span class="px-2.5 py-1 rounded bg-secondary text-on-secondary font-label-sm text-label-sm font-bold uppercase tracking-wider flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary"></span>
+              RECOMMENDED
+            </span>
+</div>
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-xl text-headline-xl text-on-surface font-bold tracking-tight">Storm Cellar</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Based on the information you provided and active trial mechanics.</p>
+</div>
+<!-- Section: Why -->
+<div class="bg-surface-container p-space-md rounded flex flex-col gap-1">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-label-md text-label-md uppercase tracking-wider font-semibold">Why this route</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+              You have discovered the Storm Cellar and the information you provided matches its currently verified requirements. It presents the lowest acoustic footprint relative to your reported threat distance.
+            </p>
+</div>
+<!-- Section: What You're Missing -->
+<div class="bg-surface-container p-space-md rounded flex flex-col gap-space-xs">
+<div class="flex items-center gap-1.5 text-outline">
+<span class="material-symbols-outlined text-[18px]">checklist</span>
+<span class="font-label-md text-label-md uppercase tracking-wider font-semibold">What You're Missing</span>
+</div>
+<div class="flex items-center gap-2 text-secondary py-1">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">No verified requirement is currently missing from your answers.</span>
+</div>
+</div>
+<!-- Section: Do This Next (Highlighted action card) -->
+<div class="bg-surface-container-high p-space-md rounded flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-semibold">TACTICAL DIRECTIVE: DO THIS NEXT</span>
+<p class="font-body-md text-body-md text-on-surface font-medium">
+                Check the current escape state, then proceed with the verified requirements for this route.
+              </p>
+</div>
+<button class="px-space-md py-2.5 rounded bg-primary text-on-primary font-headline-sm text-headline-sm font-semibold hover:bg-primary-fixed transition-colors flex items-center gap-1 shrink-0" type="button">
+<span>Escape Details</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Section: Another Option (Secondary Viable Card) -->
+<div class="bg-surface-container-low p-space-md rounded flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">SECONDARY CONTINGENCY</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">ALTERNATIVE</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-semibold">Sedan</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Viable if its verified requirements are available.</p>
+</div>
+<button class="px-space-md py-2 rounded bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-body-sm text-body-sm font-medium flex items-center gap-1 shrink-0" type="button">
+<span>Route Details</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- OUTCOME STATE B: BOTH VIABLE -->
+<div class="outcome-variant hidden flex-col gap-space-lg" id="outcome-state-b">
+<div class="bg-surface-container-low p-space-md sm:p-space-lg rounded flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-widest font-semibold">YOUR DECISION</span>
+<span class="px-2.5 py-1 rounded bg-primary text-on-primary font-label-sm text-label-sm font-bold uppercase tracking-wider flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary"></span>
+              BOTH VIABLE
+            </span>
+</div>
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-xl text-headline-xl text-on-surface font-bold tracking-tight">Storm Cellar + Sedan</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              You currently have enough information for more than one viable route. The available evidence does not support a reliable winner between them.
+            </p>
+</div>
+<!-- Dual route comparison matrix -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md pt-space-xs">
+<div class="bg-surface-container p-space-md rounded flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-md text-headline-md text-on-surface font-semibold">Vector A: Cellar</span>
+<span class="font-label-sm text-label-sm text-secondary">STEALTH VECTOR</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Low noise profile, optimal if Michael is patrolling street-level or driveway choke points.
+                </p>
+</div>
+<button class="w-full py-2 bg-surface-container-high rounded text-on-surface hover:text-primary font-body-sm text-body-sm font-semibold transition-colors flex items-center justify-center gap-1" type="button">
+<span>Evaluate Cellar Route</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="bg-surface-container p-space-md rounded flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-md text-headline-md text-on-surface font-semibold">Vector B: Sedan</span>
+<span class="font-label-sm text-label-sm text-primary">SPEED VECTOR</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Allows multi-survivor simultaneous evacuation if engine battery is primed.
+                </p>
+</div>
+<button class="w-full py-2 bg-surface-container-high rounded text-on-surface hover:text-primary font-body-sm text-body-sm font-semibold transition-colors flex items-center justify-center gap-1" type="button">
+<span>Evaluate Sedan Route</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- OUTCOME STATE C: NOT READY -->
+<div class="outcome-variant hidden flex-col gap-space-lg" id="outcome-state-c">
+<div class="bg-surface-container-low p-space-md sm:p-space-lg rounded flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-widest font-semibold">YOUR DECISION</span>
+<span class="px-2.5 py-1 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-bold uppercase tracking-wider flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-on-error-container"></span>
+              NOT READY
+            </span>
+</div>
+<div class="flex flex-col gap-1">
+<h2 class="font-headline-xl text-headline-xl text-on-surface font-bold tracking-tight">Sedan</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Critical objective components remain incomplete or unlocated.</p>
+</div>
+<!-- Missing Requirements List -->
+<div class="bg-surface-container p-space-md rounded flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider font-semibold">Missing Requirements Identified:</span>
+<div class="flex flex-col gap-2 pt-1">
+<div class="flex items-center gap-2 text-on-surface bg-surface-container-high px-space-sm py-2 rounded">
+<span class="material-symbols-outlined text-error text-[18px]">cancel</span>
+<span class="font-body-md text-body-md font-semibold">Repair Kit</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm ml-auto">Required to wire starter</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface bg-surface-container-high px-space-sm py-2 rounded">
+<span class="material-symbols-outlined text-error text-[18px]">cancel</span>
+<span class="font-body-md text-body-md font-semibold">Sedan Keys</span>
+<span class="text-on-surface-variant font-body-sm text-body-sm ml-auto">Spawn location uninspected</span>
+</div>
+</div>
+</div>
+<!-- Directive -->
+<div class="p-space-md rounded bg-surface-container-high flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">priority_high</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Protocol Recommendation:</span>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Acquire missing items before initiating vehicle start sequence. Starting the vehicle unprimed alerts Michael to the garage coordinates.
+              </p>
+</div>
+</div>
+</div>
+</div>
+<!-- OUTCOME STATE D: INSUFFICIENT INFORMATION -->
+<div class="outcome-variant hidden flex-col gap-space-lg" id="outcome-state-d">
+<div class="bg-surface-container-low p-space-md sm:p-space-lg rounded flex flex-col gap-space-md text-center items-center py-space-xl">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-outline mb-1">
+<span class="material-symbols-outlined text-[28px]">query_stats</span>
+</div>
+<span class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm font-bold uppercase tracking-wider">
+            INSUFFICIENT INFORMATION
+          </span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface font-bold tracking-tight max-w-lg">
+            We don't have enough information to recommend an escape yet.
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+            Start by checking which escape locations you've discovered or what items you are holding before evaluating route viability.
+          </p>
+<div class="pt-space-xs flex flex-col items-center gap-space-sm">
+<button class="px-space-lg py-2.5 rounded bg-primary text-on-primary font-headline-sm text-headline-sm font-semibold hover:bg-primary-fixed transition-colors flex items-center gap-1.5 shadow-md" onclick="goToStep(1)" type="button">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+<span>Try Again</span>
+</button>
+<span class="font-label-sm text-label-sm text-outline max-w-xs leading-normal">
+              Principle: GameMeta never randomly recommends a route when input telemetry is insufficient.
+            </span>
+</div>
+</div>
+</div>
+<!-- EVIDENCE & VERIFICATION TECHNICAL DOSSIER PANEL -->
+<div class="bg-surface-container-low p-space-md rounded flex flex-col gap-space-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">fact_check</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold uppercase tracking-wider">Evidence: Official Patch Notes • Gameplay Reference</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Last verified: September 2026</span>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Validated against telemetry schema H-DEF-088.</span>
+<button class="font-label-sm text-label-sm text-primary hover:underline flex items-center gap-0.5" type="button">
+<span>View Sources</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+</div>
+</div>
+<!-- TRUST DISCLOSURE (AUSTERE MUTED SECTION) -->
+<div class="p-space-md rounded bg-surface-container flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">About This Recommendation</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          Recommendations are based on documented escape requirements and the information you provide. The decision logic is deterministic and has not yet been validated against a large dataset of real matches. Game mechanics may change with future patches.
+        </p>
+</div>
+<!-- RESET / START OVER CTA -->
+<div class="flex items-center justify-center pt-space-xs">
+<button class="font-label-md text-label-md text-outline hover:text-on-surface py-2 px-4 rounded transition-colors flex items-center gap-1.5" onclick="goToStep(0)" type="button">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+<span>Start Over</span>
+</button>
+</div>
+</section>
+</div>
+</div>
+<script>
+  let currentStep = 0;
+  const totalQuestions = 5;
+
+  const stepMeta = [
+    { title: "Intro Protocol", progress: 0 },
+    { title: "Sector Discovery", progress: 20 },
+    { title: "Inventory Telemetry", progress: 40 },
+    { title: "Route Readiness", progress: 60 },
+    { title: "Threat Telemetry", progress: 80 },
+    { title: "Squad Disposition", progress: 100 }
+  ];
+
+  function goToStep(stepIndex) {
+    currentStep = stepIndex;
+
+    const screenIntro = document.getElementById('screen-intro');
+    const stepperContainer = document.getElementById('question-stepper-container');
+    const screenResult = document.getElementById('screen-result');
+
+    // Update dev quick switches
+    document.querySelectorAll('#engine-quick-jumps .step-btn').forEach(btn => {
+      const target = btn.getAttribute('data-target');
+      if (target == stepIndex) {
+        btn.classList.remove('bg-surface-container', 'bg-surface-container-high', 'text-on-surface-variant');
+        btn.classList.add('bg-primary', 'text-on-primary', 'font-semibold');
+      } else {
+        btn.classList.remove('bg-primary', 'text-on-primary', 'font-semibold');
+        btn.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+      }
+    });
+
+    if (stepIndex === 0) {
+      screenIntro.classList.remove('hidden');
+      stepperContainer.classList.add('hidden');
+      screenResult.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    screenIntro.classList.add('hidden');
+    screenResult.classList.add('hidden');
+    stepperContainer.classList.remove('hidden');
+
+    // Update Progress header
+    const indicatorText = document.getElementById('step-indicator-text');
+    const nameText = document.getElementById('step-name-text');
+    const fillBar = document.getElementById('step-progress-fill');
+
+    indicatorText.textContent = `QUESTION ${stepIndex} / ${totalQuestions}`;
+    nameText.textContent = stepMeta[stepIndex].title;
+    fillBar.style.width = `${stepMeta[stepIndex].progress}%`;
+
+    // Toggle question sections
+    for (let i = 1; i <= totalQuestions; i++) {
+      const stepEl = document.getElementById(`step-${i}`);
+      if (i === stepIndex) {
+        stepEl.classList.remove('hidden');
+      } else {
+        stepEl.classList.add('hidden');
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleMultiOption(btn, val) {
+    const isSelected = btn.classList.contains('bg-surface-container-highest');
+    const checkIcon = btn.querySelector('.check-box span');
+    const checkBox = btn.querySelector('.check-box');
+
+    if (isSelected) {
+      btn.classList.remove('bg-surface-container-highest');
+      btn.classList.add('bg-surface-container');
+      checkBox.classList.remove('bg-primary');
+      checkBox.classList.add('bg-surface-container-low');
+      checkIcon.classList.add('opacity-0');
+    } else {
+      btn.classList.remove('bg-surface-container');
+      btn.classList.add('bg-surface-container-highest');
+      checkBox.classList.add('bg-primary');
+      checkBox.classList.remove('bg-surface-container-low');
+      checkIcon.classList.remove('opacity-0');
+    }
+  }
+
+  function setNoneAndProceed(qId, noneBtn) {
+    const parent = noneBtn.previousElementSibling;
+    if (parent) {
+      parent.querySelectorAll('.option-card').forEach(btn => {
+        btn.classList.remove('bg-surface-container-highest');
+        btn.classList.add('bg-surface-container');
+        const box = btn.querySelector('.check-box');
+        const icon = btn.querySelector('.check-box span');
+        box.classList.remove('bg-primary');
+        box.classList.add('bg-surface-container-low');
+        icon.classList.add('opacity-0');
+      });
+    }
+    goToStep(2);
+  }
+
+  function selectSingleOption(btn, val) {
+    const container = btn.parentElement;
+    container.querySelectorAll('.radio-card').forEach(card => {
+      card.classList.remove('bg-surface-container-highest');
+      card.classList.add('bg-surface-container');
+      const dot = card.querySelector('.radio-dot');
+      dot.innerHTML = '';
+      dot.classList.remove('bg-primary');
+      dot.classList.add('bg-surface-container-low');
+    });
+
+    btn.classList.remove('bg-surface-container');
+    btn.classList.add('bg-surface-container-highest');
+    const activeDot = btn.querySelector('.radio-dot');
+    activeDot.classList.remove('bg-surface-container-low');
+    activeDot.classList.add('bg-primary');
+  }
+
+  function calculateDecision() {
+    goToResult('A');
+  }
+
+  function goToResult(stateVariant) {
+    document.getElementById('screen-intro').classList.add('hidden');
+    document.getElementById('question-stepper-container').classList.add('hidden');
+    document.getElementById('screen-result').classList.remove('hidden');
+
+    // highlight result dev jump
+    document.querySelectorAll('#engine-quick-jumps .step-btn').forEach(btn => {
+      btn.classList.remove('bg-primary', 'text-on-primary', 'font-semibold');
+      btn.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+    });
+    const resultBtn = document.querySelector('[data-target="res-a"]');
+    if (resultBtn) {
+      resultBtn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+      resultBtn.classList.add('bg-primary', 'text-on-primary', 'font-semibold');
+    }
+
+    switchResultState(stateVariant || 'A');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function switchResultState(variant) {
+    const states = ['a', 'b', 'c', 'd'];
+    states.forEach(s => {
+      const outcome = document.getElementById(`outcome-state-${s}`);
+      const tab = document.getElementById(`tab-res-${s}`);
+      if (s === variant.toLowerCase()) {
+        outcome.classList.remove('hidden');
+        tab.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+        tab.classList.add('bg-primary', 'text-on-primary', 'font-semibold');
+      } else {
+        outcome.classList.add('hidden');
+        tab.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+        tab.classList.remove('bg-primary', 'text-on-primary', 'font-semibold');
+      }
+    });
+  }
+</script></main><footer class="w-full bg-surface-container-lowest border-t border-surface-container-highest mt-space-xl"><div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin py-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><span class="font-label-sm text-label-sm text-on-surface-variant">GAMEMETA TACTICAL INTELLIGENCE ARCHIVE</span></div><div class="font-label-sm text-label-sm text-outline">TELEMETRY MATRIX • CALIBRATED SYSTEM</div></div></footer></body></html>

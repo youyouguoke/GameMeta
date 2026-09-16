@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   GameMeta Visual System — stitch `gamemeta_tactical_decision_platform`
+   /obsidian_telemetry/DESIGN.md（YAML tokens + prose hex 为真源）
+   Dark-first · Signal Cyan #38BDF8 · Geist + JetBrains Mono
+   ========================================================================== */
+
+@theme {
+  /* --- Color (DESIGN.md YAML) --- */
+  --color-surface: #111317;
+  --color-surface-canvas: #0b0d10;          /* prose Base Ground */
+  --color-surface-dim: #111317;
+  --color-surface-bright: #37393d;
+  --color-surface-container-lowest: #0c0e11;
+  --color-surface-container-low: #1a1c1f;
+  --color-surface-container: #1e2023;
+  --color-surface-container-high: #282a2d;
+  --color-surface-container-highest: #333538;
+  --color-surface-hover: #171c22;           /* prose Layer 2 */
+  --color-surface-overlay: #1e242c;         /* prose Layer 3 */
+  --color-on-surface: #e2e2e6;
+  --color-on-surface-variant: #bdc8d1;
+  --color-inverse-surface: #e2e2e6;
+  --color-inverse-on-surface: #2f3034;
+  --color-outline: #87929a;
+  --color-outline-variant: #3e484f;
+  --color-surface-tint: #7bd0ff;
+  --color-border-ghost: #252b33;            /* prose Ghost Border */
+  --color-border-strong: #343c46;           /* prose Strong Border */
+
+  --color-primary: #8ed5ff;
+  --color-on-primary: #00354a;
+  --color-primary-container: #38bdf8;       /* Signal Cyan — 交互焦点专用 */
+  --color-on-primary-container: #004965;
+  --color-inverse-primary: #00668a;
+  --color-secondary: #45dfa4;
+  --color-on-secondary: #003825;
+  --color-secondary-container: #00bd85;
+  --color-on-secondary-container: #00452e;
+  --color-tertiary: #c5c9ff;
+  --color-on-tertiary: #131e8c;
+  --color-tertiary-container: #a3abff;
+  --color-on-tertiary-container: #2c37a0;
+
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+
+  /* --- Semantic telemetry (prose Accents & Telemetry) --- */
+  --color-success: #34d399;                 /* Telemetry Positive / Safe */
+  --color-warning: #f59e0b;                 /* Telemetry Anomaly / Threat */
+  --color-info: #91b8dc;
+
+  /* --- Typography --- */
+  --font-sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-headline-xl: 2.5rem;      --text-headline-xl--line-height: 3rem;
+  --text-headline-lg: 1.75rem;     --text-headline-lg--line-height: 2.25rem;
+  --text-headline-md: 1.25rem;     --text-headline-md--line-height: 1.75rem;
+  --text-headline-sm: 1rem;        --text-headline-sm--line-height: 1.5rem;
+  --text-body-lg: 0.9375rem;       --text-body-lg--line-height: 1.5rem;
+  --text-body-md: 0.8125rem;       --text-body-md--line-height: 1.25rem;
+  --text-body-sm: 0.75rem;         --text-body-sm--line-height: 1.125rem;
+  --text-label-md: 0.75rem;        --text-label-md--line-height: 1rem;
+  --text-label-sm: 0.6875rem;      --text-label-sm--line-height: 0.875rem;
+  --text-data-metric: 1.375rem;    --text-data-metric--line-height: 1.625rem;
+
+  /* --- Radius (DESIGN.md rounded) --- */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  /* --- Spacing (DESIGN.md spacing) --- */
+  --spacing-gutter: 1.25rem;
+  --spacing-margin: 2rem;
+  --spacing-margin-mobile: 1rem;
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 2.5rem;
+}
+
+html {
+  background-color: var(--color-surface-canvas);
+}
+
+body {
+  background-color: var(--color-surface-canvas);
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 焦点可见性（UIUX §45 accessibility） */
+:focus-visible {
+  outline: 2px solid var(--color-primary-container);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Material Symbols 基线 */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}

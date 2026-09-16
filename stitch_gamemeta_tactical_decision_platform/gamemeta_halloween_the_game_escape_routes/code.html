@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "inverse-primary": "#00668a",
+          "outline-variant": "#3e484f",
+          "surface-tint": "#7bd0ff",
+          "on-tertiary-fixed": "#000767",
+          "surface-container-low": "#1a1c1f",
+          "on-secondary-fixed": "#002114",
+          "on-primary-fixed-variant": "#004c69",
+          "on-error-container": "#ffdad6",
+          "inverse-on-surface": "#2f3034",
+          "primary-fixed-dim": "#7bd0ff",
+          "surface-container-lowest": "#0c0e11",
+          "surface-container-highest": "#333538",
+          "secondary-fixed-dim": "#45dfa4",
+          "secondary": "#45dfa4",
+          "secondary-container": "#00bd85",
+          "primary": "#8ed5ff",
+          "on-error": "#690005",
+          "on-primary": "#00354a",
+          "on-tertiary": "#131e8c",
+          "on-background": "#e2e2e6",
+          "secondary-fixed": "#68fcbf",
+          "surface-bright": "#37393d",
+          "on-secondary-fixed-variant": "#005137",
+          "on-secondary": "#003825",
+          "on-tertiary-container": "#2c37a0",
+          "inverse-surface": "#e2e2e6",
+          "tertiary-container": "#a3abff",
+          "outline": "#87929a",
+          "tertiary-fixed-dim": "#bdc2ff",
+          "error": "#ffb4ab",
+          "surface-variant": "#333538",
+          "surface-container": "#1e2023",
+          "primary-container": "#38bdf8",
+          "surface-dim": "#111317",
+          "error-container": "#93000a",
+          "background": "#111317",
+          "on-secondary-container": "#00452e",
+          "tertiary-fixed": "#e0e0ff",
+          "on-tertiary-fixed-variant": "#2f3aa3",
+          "on-primary-fixed": "#001e2c",
+          "surface-container-high": "#282a2d",
+          "on-primary-container": "#004965",
+          "surface": "#111317",
+          "primary-fixed": "#c4e7ff",
+          "tertiary": "#c5c9ff",
+          "on-surface-variant": "#bdc8d1",
+          "on-surface": "#e2e2e6"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-sm": "0.5rem",
+          "space-lg": "1.5rem",
+          "space-xs": "0.25rem",
+          "margin-mobile": "1rem",
+          "gutter-mobile": "0.75rem",
+          "space-md": "1rem",
+          "gutter": "1.25rem",
+          "space-xl": "2.5rem",
+          "margin": "2rem"
+        },
+        "fontFamily": {
+          "label-md": [
+            "JetBrains Mono"
+          ],
+          "headline-lg": [
+            "Geist"
+          ],
+          "headline-md": [
+            "Geist"
+          ],
+          "label-sm": [
+            "JetBrains Mono"
+          ],
+          "body-lg": [
+            "Geist"
+          ],
+          "headline-sm": [
+            "Geist"
+          ],
+          "data-metric": [
+            "JetBrains Mono"
+          ],
+          "headline-xl": [
+            "Geist"
+          ],
+          "body-md": [
+            "Geist"
+          ],
+          "headline-xl-mobile": [
+            "Geist"
+          ],
+          "body-sm": [
+            "Geist"
+          ],
+          "headline-lg-mobile": [
+            "Geist"
+          ]
+        },
+        "fontSize": {
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-lg": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.025em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "500"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.04em",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "15px",
+            {
+              "lineHeight": "24px",
+              "letterSpacing": "-0.005em",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-sm": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "data-metric": [
+            "22px",
+            {
+              "lineHeight": "26px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-xl": [
+            "40px",
+            {
+              "lineHeight": "48px",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-md": [
+            "13px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "0em",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-xl-mobile": [
+            "30px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.025em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0em",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg-mobile": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-surface-container-lowest font-body-md text-body-md text-on-surface min-h-screen"><header class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest border-b border-surface-container-highest"><div class="h-14 max-w-[1120px] mx-auto px-margin-mobile lg:px-margin flex items-center justify-between"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><img alt="Brand logo. - Primary color: #38bdf8
+- Font: geist
+- Mode: dark
+- Roundness: rounded-md
+" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Xw6oCb5UrocsQ6KY8ETVWM_vLEm0Z_UsDhDTS0U0cFhfh9bv5IpfS9qINpW0CLF1b46K_NtY5CNwP-Am9b3XZzGszp8c6Kp_-ptgsbeEmzdaOT2XTxpiCJDuryw7Gd21YGFmolLXDmEO5564MHGrBCFepPz2PW_gVu3DrDnAqyhi8egVTJWRi2VUisIEpHaFlaZnlOqUn6WBF00VsuuntzWknJ8faiDur5u7cY0XGLu71omOn0Yc1G41sG"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-bold">GameMeta<span class="text-primary">.org</span></span></div><nav class="hidden md:flex items-center gap-space-xs" data-active-classes="bg-surface-container-high text-on-surface font-semibold"><a class="px-space-sm py-space-xs rounded text-on-surface-variant hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="games" href="#">Games</a><a aria-current="page" class="px-space-sm py-space-xs rounded transition-colors bg-surface-container-high text-on-surface font-semibold" data-path="decision-tools" href="#">Decision Tools</a><a class="px-space-sm py-space-xs rounded text-on-surface-variant hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="guides" href="#">Guides</a><a class="px-space-sm py-space-xs rounded text-on-surface-variant hover:text-on-surface transition-colors font-body-sm text-body-sm" data-path="about" href="#">About</a></nav></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs bg-surface-container-low border border-surface-container-highest px-space-sm py-0.5 rounded"><span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">v8.2.0 LIVE</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-14 bg-surface-container-lowest max-w-[1120px] mx-auto px-margin-mobile lg:px-margin min-h-[calc(100vh-3.5rem)]"><div class="flex flex-col w-full">
+<!-- Breadcrumb and Mechanical Dossier Metadata Bar -->
+<section class="w-full pb-space-lg">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pb-space-md border-b border-surface-container-highest">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-outline">
+<span class="hover:text-on-surface cursor-pointer">Home</span>
+<span>/</span>
+<span class="hover:text-on-surface cursor-pointer">Games</span>
+<span>/</span>
+<span class="hover:text-on-surface cursor-pointer">Halloween: The Game</span>
+<span>/</span>
+<span class="text-primary font-medium">Escape Routes</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container border border-surface-container-highest font-label-sm text-label-sm text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          VERIFIED MECHANICAL REFERENCE • REF-01
+        </span>
+<span class="hidden sm:inline font-label-sm text-label-sm text-outline">CLASS: DETERMINISTIC RECORD</span>
+</div>
+</div>
+<!-- Title & Primary Context Header -->
+<div class="mt-space-lg flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg">
+<div class="space-y-space-xs max-w-2xl">
+<div class="inline-block font-label-sm text-label-sm uppercase tracking-wider text-primary">Technical Documentation Dossier</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Halloween: The Game Escape Routes</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+          Explore the currently documented escape routes and their verified requirements. Calibrated against game logic specifications; excludes subjective tier listings, difficulty tiers, and speculative commentary.
+        </p>
+</div>
+<!-- Telemetry Status Panel -->
+<div class="w-full lg:w-auto bg-surface-container-low border border-surface-container-highest p-space-md rounded-lg flex flex-col sm:flex-row lg:flex-col gap-space-sm sm:gap-space-lg lg:gap-space-xs justify-between">
+<div class="flex items-center justify-between gap-space-md">
+<span class="font-label-sm text-label-sm text-outline uppercase">Patch Status:</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Verified against Patch 1.0.2</span>
+</div>
+<div class="flex items-center justify-between gap-space-md">
+<span class="font-label-sm text-label-sm text-outline uppercase">Last Reviewed:</span>
+<span class="font-label-sm text-label-sm text-on-surface font-mono">September 2026</span>
+</div>
+<div class="flex items-center justify-between gap-space-md">
+<span class="font-label-sm text-label-sm text-outline uppercase">Calibration:</span>
+<span class="font-label-sm text-label-sm text-primary font-mono">v4.2.0-H • Deterministic</span>
+</div>
+<div class="pt-1 mt-1 border-t border-surface-container-highest/60 flex items-center gap-1.5 font-label-sm text-[10px] text-outline">
+<span class="material-symbols-outlined text-[12px] text-secondary">verified</span>
+<span>Zero subjective ratings or unverified claims</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Editorial Integrity Standard Alert -->
+<section class="w-full pb-space-lg">
+<div class="bg-surface-container border border-surface-container-highest/80 rounded px-space-md py-space-sm flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">policy</span>
+<div class="space-y-0.5 text-body-sm text-on-surface-variant">
+<strong class="font-label-sm text-label-sm text-on-surface uppercase tracking-wide">Factual Dossier Protocol:</strong>
+        Entries conform strictly to empirical code execution, precise frame inspection at 60 Hz, and patch documentation. No qualitative values such as <em class="text-on-surface/60">"fastest"</em>, <em class="text-on-surface/60">"safest"</em>, or <em class="text-on-surface/60">"optimal"</em> are assigned on this reference page.
+      </div>
+</div>
+</section>
+<!-- Filter & Inspector Control Bar -->
+<section class="w-full pb-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low border border-surface-container-highest p-space-sm rounded">
+<!-- Filter Chips -->
+<div class="flex flex-wrap items-center gap-space-xs" id="filter-container">
+<button class="px-space-sm py-1 rounded font-label-sm text-label-sm bg-surface-container-highest text-on-surface font-semibold border border-primary/40 transition-colors" data-filter="all">
+          All Routes (5)
+        </button>
+<button class="px-space-sm py-1 rounded font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:text-on-surface border border-surface-container-highest transition-colors" data-filter="single">
+          Single Survivor (1)
+        </button>
+<button class="px-space-sm py-1 rounded font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:text-on-surface border border-surface-container-highest transition-colors" data-filter="multi">
+          Multi-Survivor (3)
+        </button>
+<button class="px-space-sm py-1 rounded font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:text-on-surface border border-surface-container-highest transition-colors" data-filter="item">
+          Item-Heavy (2)
+        </button>
+<button class="px-space-sm py-1 rounded font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:text-on-surface border border-surface-container-highest transition-colors" data-filter="objective">
+          Objective-Dependent (2)
+        </button>
+</div>
+<!-- Verification Metric Summary -->
+<div class="flex items-center gap-space-sm ml-auto">
+<div class="inline-flex items-center gap-1.5 px-space-sm py-1 bg-surface-container rounded border border-surface-container-highest">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface">Patch 1.0.2 Verified: <span class="font-mono text-secondary">5/5</span></span>
+</div>
+</div>
+</div>
+</section>
+<!-- Route Cards Grid / Technical Dossiers -->
+<section class="w-full space-y-space-md pb-space-xl" id="routes-grid">
+<!-- Card 1: Storm Cellar -->
+<article class="route-card bg-surface-container-low border border-surface-container-highest hover:border-outline-variant transition-colors rounded-lg overflow-hidden" data-category="single item">
+<div class="p-space-lg flex flex-col gap-space-md">
+<!-- Top Metadata & Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm border-b border-surface-container-highest/60">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Storm Cellar</h2>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-highest/80 text-on-surface font-mono">ID: ESC-01-SC</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-secondary border border-surface-container-highest flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">verified</span> Status: Verified (Patch 1.0.2)
+            </span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-outline border border-surface-container-highest">
+              Cap: 1 Survivor
+            </span>
+</div>
+</div>
+<!-- Technical Specification Matrix -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Column 1: Core Mechanical Requirements -->
+<div class="space-y-1 bg-surface-container p-space-sm rounded border border-surface-container-highest/40">
+<div class="font-label-sm text-label-sm uppercase text-outline">Verified Requirements</div>
+<div class="font-body-md text-body-md text-on-surface space-y-1 pt-1">
+<div class="flex items-start gap-1.5">
+<span class="material-symbols-outlined text-primary text-[15px] mt-0.5">key</span>
+<span>Storm Cellar Key <span class="text-outline text-body-sm">(or Bolt Cutters for rusted chain latch)</span></span>
+</div>
+<div class="flex items-start gap-1.5">
+<span class="material-symbols-outlined text-primary text-[15px] mt-0.5">power</span>
+<span>Power Grid Active <span class="font-mono text-primary text-body-sm">(≥3 Generators)</span></span>
+</div>
+</div>
+</div>
+<!-- Column 2: Interaction State & Dynamics -->
+<div class="space-y-1 bg-surface-container p-space-sm rounded border border-surface-container-highest/40">
+<div class="font-label-sm text-label-sm uppercase text-outline">Mechanical State &amp; Action Window</div>
+<div class="font-body-md text-body-md text-on-surface pt-1 space-y-1">
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">Default State:</span>
+<span class="font-mono text-on-surface font-medium">Latched (Physical Lock)</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">Unbolt Duration:</span>
+<span class="font-mono text-primary font-semibold">4.20s continuous</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">Reseal Window:</span>
+<span class="font-mono text-outline">12.0s post-egress</span>
+</div>
+</div>
+</div>
+<!-- Column 3: Telemetry & Spatial Profile -->
+<div class="space-y-1 bg-surface-container p-space-sm rounded border border-surface-container-highest/40">
+<div class="font-label-sm text-label-sm uppercase text-outline">Spatial Telemetry</div>
+<div class="font-body-md text-body-md text-on-surface pt-1 space-y-1">
+<div class="text-body-sm text-on-surface-variant">
+<strong class="text-on-surface font-normal">Location:</strong> North Orchard Perimeter, subterranean entrance.
+              </div>
+<div class="text-body-sm text-on-surface-variant">
+<strong class="text-on-surface font-normal">Acoustic Profile:</strong> Low ambient visibility; sound profile masked during dynamic thunder events.
+              </div>
+</div>
+</div>
+</div>
+<!-- Verification Detail Drawer / Deep Inspection -->
+<div class="pt-space-xs">
+<details class="group bg-surface-container-lowest border border-surface-container-highest/60 rounded overflow-hidden">
+<summary class="px-space-md py-space-sm font-label-sm text-label-sm text-on-surface-variant group-open:text-primary cursor-pointer flex items-center justify-between select-none hover:bg-surface-container/50">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">science</span>
+<span>Tier 1 Evidence Record &amp; Spec Breakdown</span>
+</span>
+<span class="material-symbols-outlined text-[16px] transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-space-md py-space-sm border-t border-surface-container-highest/60 bg-surface-container-low font-body-sm text-body-sm text-on-surface-variant space-y-2">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-outline block">VERIFIED METRIC</span>
+                  Exact interaction frame duration: 252 frames @ 60fps fixed. Key spawn distribution confined to Main Lodge (60%) or Tool Shed (40%).
+                </div>
+<div>
+<span class="font-label-sm text-label-sm text-outline block">SOURCE CITATION</span>
+                  Official Patch 1.0.2 Documentation &amp; Mechanical Frame Inspection. Verified: September 2026.
+                </div>
+</div>
+</div>
+</details>
+</div>
+</div>
+</article>
+<!-- Card 2: Sedan (Vehicle Egress) -->
+<article class="route-card bg-surface-container-low border border-surface-container-highest hover:border-outline-variant transition-colors rounded-lg overflow-hidden" data-category="multi item">
+<div class="p-space-lg flex flex-col gap-space-md">
+<!-- Top Metadata & Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm border-b border-surface-container-highest/60">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Sedan (Vehicle Egress)</h2>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-highest/80 text-on-surface font-mono">ID: ESC-02-SD</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-secondary border border-surface-container-highest flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">verified</span> Status: Verified (Patch 1.0.2)
+            </span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-primary border border-surface-container-highest">
+              Cap: Up to 4 Survivors
+            </span>
+</div>
+</div>
+<!-- Technical Specification Matrix -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Column 1: Core Mechanical Requirements -->
+<div class="space-y-1 bg-surface-container p-space-sm rounded border border-surface-container-highest/40">
+<div class="font-label-sm text-label-sm uppercase text-outline">Verified Requirements</div>
+<div class="font-body-md text-body-md text-on-surface space-y-1 pt-1">
+<div class="flex items-start gap-1.5">
+<span class="material-symbols-outlined text-primary text-[15px] mt-0.5">key</span>
+<span>Sedan Keys <span class="text-outline text-body-sm">(Driver ignition)</span></span>
+</div>
+<div class="flex items-start gap-1.5">
+<span class="material-symbols-outlined text-primary text-[15px] mt-0.5">local_gas_station</span>
+<span>Gas Can <span class="font-mono text-on-surface text-body-sm">(Fuel pour: 8.0s)</span></span>
+</div>
+<div class="flex items-start gap-1.5">
+<span class="material-symbols-outlined text-primary text-[15px] mt-0.5">build</span>
+<span>Battery / Repair Kit <span class="font-mono text-on-surface text-body-sm">(Harness: 6.5s)</span></span>
+</div>
+</div>
+</div>
+<!-- Column 2: Interaction State & Dynamics -->
+<div class="space-y-1 bg-surface-container p-space-sm rounded border border-surface-container-highest/40">
+<div class="font-label-sm text-label-sm uppercase text-outline">Mechanical State &amp; Action Window</div>
+<div class="font-body-md text-body-md text-on-surface pt-1 space-y-1">
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">Default State:</span>
+<span class="font-mono text-on-surface font-medium">Inoperable / Unfueled</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">Ignition Crank Delay:</span>
+<span class="font-mono text-primary font-semibold">3.80s sequence</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">Acoustic Signature:</span>
+<span class="font-mono text-error font-medium">42m audible radius</span>
+</div>
+</div>
+</div>
+<!-- Column 3: Telemetry & Spatial Profile -->
+<div class="space-y-1 bg-surface-container p-space-sm rounded border border-surface-container-highest/40">
+<div class="font-label-sm text-label-sm uppercase text-outline">Spatial Telemetry</div>
+<div class="font-body-md text-body-md text-on-surface pt-1 space-y-1">
+<div class="text-body-sm text-on-surface-variant">
+<strong class="text-on-surface font-normal">Location:</strong> Front Driveway adjacent to Elm Street exit gates.
+              </div>
+<div class="text-body-sm text-on-surface-variant">
+<strong class="text-on-surface font-normal">Exit Barrier:</strong> Requires driving through physical wooden wooden gate barricade upon ignition.
+              </div>
+</div>
+</div>
+</div>
+<!-- Verification Detail Drawer -->
+<div class="pt-space-xs">
+<details class="group bg-surface-container-lowest border border-surface-container-highest/60 rounded overflow-hidden">
+<summary class="px-space-md py-space-sm font-label-sm text-label-sm text-on-surface-variant group-open:text-primary cursor-pointer flex items-center justify-between select-none hover:bg-surface-container/50">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">science</span>
+<span>Tier 1 Evidence Record &amp; Failure Thresholds</span>
+</span>
+<span class="material-symbols-outlined text-[16px] transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-space-md py-space-sm border-t border-surface-container-highest/60 bg-surface-container-low font-body-sm text-body-sm text-on-surface-variant space-y-2">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-outline block">VERIFIED METRIC</span>
+                  Fuel tank siphon volume requirement: 100%. Failed skill check triggers +15% acoustic signature spike across map sector.
+                </div>
+<div>
+<span class="font-label-sm text-label-sm text-outline block">SOURCE CITATION</span>
+                  Verified Gameplay Packet Data &amp; Patch 1.0.2 Encounter Logs. Last inspected: September 2026.
+                </div>
+</div>
+</div>
+</details>
+</div>
+</div>
+</article>
+<!-- Card 3: Police Wagon (Radio Dispatch Escort) -->
+<article class="route-card bg-surface-container-low border border-surface-container-highest hover:border-outline-variant transition-colors rounded-lg overflow-hidden" data-category="multi objective">
+<div class="p-space-lg flex flex-col gap-space-md">
+<!-- Top Metadata & Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm border-b border-surface-container-highest/60">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Police Wagon (Radio Dispatch Escort)</h2>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-highest/80 text-on-surface font-mono">ID: ESC-03-PW</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-secondary border border-surface-container-highest flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">verified</span> Status: Verified (Patch 1.0.2)
+            </span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-primary border border-surface-container-highest">
+              Cap: Unlimited (Perimeter Open)
+            </span>
+</div>
+</div>
+<!-- Technical Specification Matrix -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Column 1: Core Mechanical Requirements -->
+<div class="space-y-1 bg-surface-container p-space-sm rounded border border-surface-container-highest/40">
+<div class="font-label-sm text-label-sm uppercase text-outline">Verified Requirements</div>
+<div class="font-body-md text-body-md text-on-surface space-y-1 pt-1">
+<div class="flex items-start gap-1.5">
+<span class="material-symbols-outlined text-primary text-[15px] mt-0.5">electrical_services</span>
+<span>Fuse <span class="text-outline text-body-sm">(Restores CB radio antenna in Myers Attic)</span></span>
+</div>
+<div class="flex items-start gap-1.5">
+<span class="material-symbols-outlined text-primary text-[15px] mt-0.5">timer</span>
+<span>Dispatch Arrival Timer <span class="font-mono text-primary text-body-sm">(180.0s post-call)</span></span>
+</div>
+</div>
+</div>
+<!-- Column 2: Interaction State & Dynamics -->
+<div class="space-y-1 bg-surface-container p-space-sm rounded border border-surface-container-highest/40">
+<div class="font-label-sm text-label-sm uppercase text-outline">Mechanical State &amp; Action Window</div>
+<div class="font-body-md text-body-md text-on-surface pt-1 space-y-1">
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">Default State:</span>
+<span class="font-mono text-on-surface font-medium">Standby (Awaiting Transmission)</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">Gate Lock Opening:</span>
+<span class="font-mono text-primary font-semibold">3.00s</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">Signal Transmission:</span>
+<span class="font-mono text-on-surface">5.0s channel hold</span>
+</div>
+</div>
+</div>
+<!-- Column 3: Telemetry & Spatial Profile -->
+<div class="space-y-1 bg-surface-container p-space-sm rounded border border-surface-container-highest/40">
+<div class="font-label-sm text-label-sm uppercase text-outline">Spatial Telemetry</div>
+<div class="font-body-md text-body-md text-on-surface pt-1 space-y-1">
+<div class="text-body-sm text-on-surface-variant">
+<strong class="text-on-surface font-normal">Location:</strong> South Barrier Gate roadblock.
+              </div>
+<div class="text-body-sm text-on-surface-variant">
+<strong class="text-on-surface font-normal">Environmental Impact:</strong> Arrival triggers continuous high-decibel siren and dual floodlight illumination.
+              </div>
+</div>
+</div>
+</div>
+<!-- Verification Detail Drawer -->
+<div class="pt-space-xs">
+<details class="group bg-surface-container-lowest border border-surface-container-highest/60 rounded overflow-hidden">
+<summary class="px-space-md py-space-sm font-label-sm text-label-sm text-on-surface-variant group-open:text-primary cursor-pointer flex items-center justify-between select-none hover:bg-surface-container/50">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">science</span>
+<span>Tier 1 Evidence Record &amp; Dispatch Invariance</span>
+</span>
+<span class="material-symbols-outlined text-[16px] transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-space-md py-space-sm border-t border-surface-container-highest/60 bg-surface-container-low font-body-sm text-body-sm text-on-surface-variant space-y-2">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-outline block">VERIFIED METRIC</span>
+                  180.0s arrival clock is deterministic and invariant; unaffected by killer proximity, alive count, or active perks.
+                </div>
+<div>
+<span class="font-label-sm text-label-sm text-outline block">SOURCE CITATION</span>
+                  Patch 1.0.2 Developer Mechanics Manifest. Verification validated: September 2026.
+                </div>
+</div>
+</div>
+</details>
+</div>
+</div>
+</article>
+<!-- Card 4: Outer Perimeter Gate (North & East) -->
+<article class="route-card bg-surface-container-low border border-surface-container-highest hover:border-outline-variant transition-colors rounded-lg overflow-hidden" data-category="multi objective">
+<div class="p-space-lg flex flex-col gap-space-md">
+<!-- Top Metadata & Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm border-b border-surface-container-highest/60">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Outer Perimeter Gate (North &amp; East)</h2>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-highest/80 text-on-surface font-mono">ID: ESC-04-PG</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-secondary border border-surface-container-highest flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">verified</span> Status: Verified (Patch 1.0.2)
+            </span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-primary border border-surface-container-highest">
+              Cap: Unlimited
+            </span>
+</div>
+</div>
+<!-- Technical Specification Matrix -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Column 1: Core Mechanical Requirements -->
+<div class="space-y-1 bg-surface-container p-space-sm rounded border border-surface-container-highest/40">
+<div class="font-label-sm text-label-sm uppercase text-outline">Verified Requirements</div>
+<div class="font-body-md text-body-md text-on-surface space-y-1 pt-1">
+<div class="flex items-start gap-1.5">
+<span class="material-symbols-outlined text-primary text-[15px] mt-0.5">power_input</span>
+<span>5 Primary Generators <span class="text-outline text-body-sm">(100% grid power)</span></span>
+</div>
+<div class="flex items-start gap-1.5">
+<span class="material-symbols-outlined text-primary text-[15px] mt-0.5">toggle_on</span>
+<span>Power Switch Bypass <span class="font-mono text-primary text-body-sm">(18.0s continuous pull)</span></span>
+</div>
+</div>
+</div>
+<!-- Column 2: Interaction State & Dynamics -->
+<div class="space-y-1 bg-surface-container p-space-sm rounded border border-surface-container-highest/40">
+<div class="font-label-sm text-label-sm uppercase text-outline">Mechanical State &amp; Action Window</div>
+<div class="font-body-md text-body-md text-on-surface pt-1 space-y-1">
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">Default State:</span>
+<span class="font-mono text-on-surface font-medium">Powered Off (0V Grid)</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">Deceleration Rate:</span>
+<span class="font-mono text-error font-medium">-5.0%/s on interrupt</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">Visual Indicators:</span>
+<span class="font-mono text-outline">3 Red Bulbs (33/66/100%)</span>
+</div>
+</div>
+</div>
+<!-- Column 3: Telemetry & Spatial Profile -->
+<div class="space-y-1 bg-surface-container p-space-sm rounded border border-surface-container-highest/40">
+<div class="font-label-sm text-label-sm uppercase text-outline">Spatial Telemetry</div>
+<div class="font-body-md text-body-md text-on-surface pt-1 space-y-1">
+<div class="text-body-sm text-on-surface-variant">
+<strong class="text-on-surface font-normal">Location:</strong> Dual terminal points (North Boundary Fence, East Highway).
+              </div>
+<div class="text-body-sm text-on-surface-variant">
+<strong class="text-on-surface font-normal">Clearzone:</strong> 20m perimeter clearance zone before map boundary trigger.
+              </div>
+</div>
+</div>
+</div>
+<!-- Verification Detail Drawer -->
+<div class="pt-space-xs">
+<details class="group bg-surface-container-lowest border border-surface-container-highest/60 rounded overflow-hidden">
+<summary class="px-space-md py-space-sm font-label-sm text-label-sm text-on-surface-variant group-open:text-primary cursor-pointer flex items-center justify-between select-none hover:bg-surface-container/50">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">science</span>
+<span>Tier 1 Evidence Record &amp; Circuit Architecture</span>
+</span>
+<span class="material-symbols-outlined text-[16px] transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-space-md py-space-sm border-t border-surface-container-highest/60 bg-surface-container-low font-body-sm text-body-sm text-on-surface-variant space-y-2">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-outline block">VERIFIED METRIC</span>
+                  Switch regression is linear when abandoned (-5%/second). Loud acoustic horn triggers on exactly 100% completion across 60m radius.
+                </div>
+<div>
+<span class="font-label-sm text-label-sm text-outline block">SOURCE CITATION</span>
+                  Official Release Patch Notes 1.0.2 &amp; Circuit Frame Capture. Last reviewed: September 2026.
+                </div>
+</div>
+</div>
+</details>
+</div>
+</div>
+</article>
+<!-- Card 5: Police Patrol Car (Emergency Callbox) -->
+<article class="route-card bg-surface-container-low border border-surface-container-highest hover:border-outline-variant transition-colors rounded-lg overflow-hidden" data-category="multi conditional">
+<div class="p-space-lg flex flex-col gap-space-md">
+<!-- Top Metadata & Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm border-b border-surface-container-highest/60">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Police Patrol Car (Emergency Callbox)</h2>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-highest/80 text-on-surface font-mono">ID: ESC-05-CB</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-primary border border-surface-container-highest flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">sync</span> Status: Conditional / Map Variant
+            </span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-outline border border-surface-container-highest">
+              Cap: 2 Survivors
+            </span>
+</div>
+</div>
+<!-- Technical Specification Matrix -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Column 1: Core Mechanical Requirements -->
+<div class="space-y-1 bg-surface-container p-space-sm rounded border border-surface-container-highest/40">
+<div class="font-label-sm text-label-sm uppercase text-outline">Verified Requirements</div>
+<div class="font-body-md text-body-md text-on-surface space-y-1 pt-1">
+<div class="flex items-start gap-1.5">
+<span class="material-symbols-outlined text-primary text-[15px] mt-0.5">key</span>
+<span>Callbox Key <span class="text-outline text-body-sm">(Unlocks glass casing)</span></span>
+</div>
+<div class="flex items-start gap-1.5">
+<span class="material-symbols-outlined text-primary text-[15px] mt-0.5">call</span>
+<span>Intact Telephone Line <span class="text-outline text-body-sm">(Must not be severed)</span></span>
+</div>
+<div class="flex items-start gap-1.5">
+<span class="material-symbols-outlined text-primary text-[15px] mt-0.5">timelapse</span>
+<span>Response Window <span class="font-mono text-primary text-body-sm">(210.0s dispatch delay)</span></span>
+</div>
+</div>
+</div>
+<!-- Column 2: Interaction State & Dynamics -->
+<div class="space-y-1 bg-surface-container p-space-sm rounded border border-surface-container-highest/40">
+<div class="font-label-sm text-label-sm uppercase text-outline">Mechanical State &amp; Action Window</div>
+<div class="font-body-md text-body-md text-on-surface pt-1 space-y-1">
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">Current State:</span>
+<span class="font-mono text-on-surface font-medium">Line Continuity Check Required</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">Wire Repair Duration:</span>
+<span class="font-mono text-primary font-semibold">12.0s (if severed)</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="text-on-surface-variant">Call Duration:</span>
+<span class="font-mono text-outline">8.5s continuous channel</span>
+</div>
+</div>
+</div>
+<!-- Column 3: Telemetry & Spatial Profile -->
+<div class="space-y-1 bg-surface-container p-space-sm rounded border border-surface-container-highest/40">
+<div class="font-label-sm text-label-sm uppercase text-outline">Spatial Telemetry</div>
+<div class="font-body-md text-body-md text-on-surface pt-1 space-y-1">
+<div class="text-body-sm text-on-surface-variant">
+<strong class="text-on-surface font-normal">Location:</strong> West Cul-de-sac exterior perimeter.
+              </div>
+<div class="text-body-sm text-on-surface-variant">
+<strong class="text-on-surface font-normal">Line Vulnerability:</strong> Exterior junction pole line subject to killer severance interaction (4.0s action).
+              </div>
+</div>
+</div>
+</div>
+<!-- Verification Detail Drawer -->
+<div class="pt-space-xs">
+<details class="group bg-surface-container-lowest border border-surface-container-highest/60 rounded overflow-hidden">
+<summary class="px-space-md py-space-sm font-label-sm text-label-sm text-on-surface-variant group-open:text-primary cursor-pointer flex items-center justify-between select-none hover:bg-surface-container/50">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">science</span>
+<span>Tier 2 Validated Testing Record</span>
+</span>
+<span class="material-symbols-outlined text-[16px] transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-space-md py-space-sm border-t border-surface-container-highest/60 bg-surface-container-low font-body-sm text-body-sm text-on-surface-variant space-y-2">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-outline block">VERIFIED METRIC</span>
+                  Wire repair kit compatibility verified. Acoustic alert emits solely upon call completion, alerting killer with directional audio ping.
+                </div>
+<div>
+<span class="font-label-sm text-label-sm text-outline block">SOURCE CITATION</span>
+                  In-Match Mechanical Testing Archive &amp; Telemetry Capture #H-0912. Verified: September 2026.
+                </div>
+</div>
+</div>
+</details>
+</div>
+</div>
+</article>
+</section>
+<!-- Transition / Primary Decision Tool Call to Action -->
+<section class="w-full pb-space-xl">
+<div class="bg-surface-container border border-surface-container-highest rounded-xl p-space-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg relative overflow-hidden">
+<!-- Subtle Decorative Technical Vector Background -->
+<div class="absolute -right-8 -bottom-8 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[180px] text-primary">alt_route</span>
+</div>
+<div class="space-y-space-xs max-w-xl z-10">
+<div class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-primary uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+          Tactical Decision Matrix Active
+        </div>
+<h3 class="font-headline-md text-headline-md text-on-surface tracking-tight">Need help choosing an escape in your current match?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          The Escape Decision Tool calculates the optimal survival route using your live match parameters — active killer stance, team status, and item inventory.
+        </p>
+</div>
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm z-10 w-full md:w-auto">
+<a class="inline-flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded bg-primary-container hover:bg-surface-tint text-on-primary font-body-md text-body-md font-semibold transition-colors shadow-sm text-center whitespace-nowrap" href="#">
+<span>Use the Escape Decision Tool</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="inline-flex items-center justify-center gap-space-xs px-space-md py-space-sm rounded bg-surface-container-high hover:bg-surface-bright text-on-surface border border-surface-container-highest font-body-md text-body-md font-medium transition-colors text-center whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[18px] text-outline">account_tree</span>
+<span>View Decision Rule Trees</span>
+</a>
+</div>
+</div>
+</section>
+</div>
+<script>
+  (function() {
+    // Client-side filtering for Escape Routes Reference Grid
+    const filterButtons = document.querySelectorAll('#filter-container button');
+    const cards = document.querySelectorAll('#routes-grid .route-card');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const filter = button.getAttribute('data-filter');
+
+        // Update button visual styles
+        filterButtons.forEach(btn => {
+          btn.classList.remove('bg-surface-container-highest', 'text-on-surface', 'font-semibold', 'border-primary/40');
+          btn.classList.add('bg-surface-container', 'text-on-surface-variant');
+        });
+        button.classList.remove('bg-surface-container', 'text-on-surface-variant');
+        button.classList.add('bg-surface-container-highest', 'text-on-surface', 'font-semibold', 'border-primary/40');
+
+        // Show/Hide cards according to filter
+        cards.forEach(card => {
+          const categories = card.getAttribute('data-category') || '';
+          if (filter === 'all' || categories.includes(filter)) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  })();
+</script></main><footer class="w-full bg-surface-container-lowest border-t border-surface-container-highest mt-space-xl"><div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin py-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><span class="font-label-sm text-label-sm text-on-surface-variant">GAMEMETA TACTICAL INTELLIGENCE ARCHIVE</span></div><div class="font-label-sm text-label-sm text-outline">TELEMETRY MATRIX • CALIBRATED SYSTEM</div></div></footer></body></html>

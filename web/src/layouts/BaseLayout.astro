@@ -1,0 +1,84 @@
+---
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import '../styles/global.css';
+
+interface JsonLdThing {
+  '@context'?: string;
+  '@type': string;
+  [key: string]: unknown;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  active?: 'games' | 'tools' | 'guides' | 'about';
+  noindex?: boolean;
+  jsonLd?: JsonLdThing[];
+}
+
+const { title, description, path, active, noindex = false, jsonLd = [] } = Astro.props;
+const canonical = new URL(path, Astro.site ?? 'https://gamemeta.org').href;
+const gaId = import.meta.env.PUBLIC_GA_ID ?? 'G-40ND61YETF';
+
+const org: JsonLdThing = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'GameMeta',
+  url: 'https://gamemeta.org',
+  description: 'Decision guides for asymmetrical horror games.',
+};
+const website: JsonLdThing = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'GameMeta.org',
+  url: 'https://gamemeta.org',
+};
+const jsonLdOutput = [org, website, ...jsonLd];
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0b0d10" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLdOutput)} />
+
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+    <script is:inline>
+      // 显式挂 window（define:vars IIFE 陷阱：不挂 window.gtag 自定义事件会静默丢失）
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag() {
+        dataLayer.push(arguments);
+      };
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-40ND61YETF');
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col bg-surface-canvas text-on-surface antialiased">
+    <Header active={active} />
+    <main class="flex-1 w-full pt-14">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="GameMeta.org — Decision Guides for Asymmetrical Horror Games"
+  description="Interactive decision guides for asymmetrical horror games. Turn your current in-game situation into a clear, explainable next action."
+  path="/"
+  active="games"
+>
+  <!-- Hero（UIUX §8：无大量游戏截图） -->
+  <section class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin py-space-xl">
+    <div class="max-w-2xl flex flex-col items-start gap-space-md">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container border border-outline-variant">
+        <span class="relative flex h-2 w-2" aria-hidden="true">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-60"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+        </span>
+        <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Game Decision Guides</span>
+      </span>
+      <h1 class="font-headline-xl text-headline-xl sm:text-[3rem] sm:leading-[3.5rem] text-on-surface tracking-tight font-semibold">
+        Make Better Decisions<br />In-Game
+      </h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl leading-relaxed">
+        Interactive decision guides for asymmetrical horror games. Turn your current in-game situation into a clear, explainable next action.
+      </p>
+      <div class="flex flex-wrap items-center gap-space-md pt-space-xs">
+        <a href="/games/halloween-the-game/escape-decision/" class="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-surface-tint transition-colors min-h-[52px]">
+          Explore Decision Tools
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a href="#how-it-works" class="inline-flex items-center gap-1.5 font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-3">
+          How GameMeta works
+          <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">arrow_downward</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Tool Card（UIUX §10：CTA 是主要视觉焦点） -->
+  <section class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pb-space-xl">
+    <div class="rounded-xl bg-surface-container border border-outline-variant overflow-hidden">
+      <div class="px-space-md py-2.5 bg-surface-container border-b border-outline-variant flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+          <span class="font-label-sm text-label-sm text-on-surface font-medium tracking-wide uppercase">Featured Decision Tool</span>
+        </div>
+        <span class="font-label-sm text-label-sm text-outline">PROTOCOL 01</span>
+      </div>
+      <div class="p-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-lg">
+        <div class="max-w-xl">
+          <p class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Halloween: The Game</p>
+          <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold mt-2">Which Escape Should You Use?</h2>
+          <p class="font-body-lg text-body-lg text-on-surface-variant mt-2">
+            Answer 5 quick questions and get an explainable recommendation — what to use, why, what you're missing, and what to do next.
+          </p>
+        </div>
+        <a href="/games/halloween-the-game/escape-decision/" class="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-surface-tint transition-colors min-h-[52px] shrink-0">
+          Start Decision
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Games -->
+  <section class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pb-space-xl">
+    <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-md">Games</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+      <a href="/games/halloween-the-game/" class="rounded-xl bg-surface-container border border-outline-variant p-space-lg hover:bg-surface-hover hover:border-border-strong transition-colors group">
+        <div class="flex items-center justify-between mb-space-sm">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-secondary">
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+            LIVE
+          </span>
+          <span class="font-label-sm text-label-sm text-outline">PATCH 1.0.2</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface font-semibold group-hover:text-primary transition-colors">Halloween: The Game</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-2">Escape decisions, failure diagnosis, and practical game intelligence.</p>
+        <span class="inline-flex items-center gap-1.5 mt-space-sm font-label-sm text-label-sm text-primary">
+          Explore decisions
+          <span class="material-symbols-outlined text-[14px] group-hover:translate-x-0.5 transition-transform" aria-hidden="true">arrow_forward</span>
+        </span>
+      </a>
+      <div class="rounded-xl bg-surface-container-lowest border border-outline-variant p-space-lg flex flex-col justify-center">
+        <p class="font-label-sm text-label-sm text-outline uppercase tracking-widest">Coming later</p>
+        <p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Decision tools for more asymmetrical horror games are on the roadmap — guided by real usage data, not speculation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How GameMeta Works -->
+  <section id="how-it-works" class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pb-space-xl">
+    <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-md">How GameMeta Works</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+      {[
+        { n: '01', icon: 'edit_note', title: 'Tell us what you found', desc: 'Answer 5 quick questions about your current match — discoveries, items, progress, threat, team.' },
+        { n: '02', icon: 'account_tree', title: 'Deterministic decision engine', desc: 'Your answers are checked against verified escape requirements. Unknown stays unknown — never treated as “no”. No hidden scores, no AI guesses.' },
+        { n: '03', icon: 'task_alt', title: 'Get an explainable next move', desc: 'Recommendation, why, what you are missing, and what to do next — each backed by auditable rules and evidence levels.' },
+      ].map((s) => (
+        <div class="rounded-xl bg-surface-container border border-outline-variant p-space-lg flex flex-col gap-space-sm">
+          <div class="flex items-center justify-between">
+            <span class="material-symbols-outlined text-primary-container text-[22px]" aria-hidden="true">{s.icon}</span>
+            <span class="font-mono text-data-metric text-outline text-[13px]">{s.n}</span>
+          </div>
+          <h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">{s.title}</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">{s.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

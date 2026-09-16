@@ -1,0 +1,149 @@
+import type { RouteDef, ItemDef, Evidence } from '../../../lib/decision/escape/types';
+
+/**
+ * Halloween: The Game — Gameplay Reference Data（PRD §12, §47 Day 1）
+ *
+ * Evidence discipline (PRD §14, §15):
+ * - Every mechanic carries an evidence level; unverified details stay `unknown` — no hardcoded precise values.
+ * - Police Wagon keeps only the conditional chain — no hardcoded counts/times/spawn points.
+ * - Data is separate from UI / Decision Engine: change facts here, never in the engine.
+ *
+ * PATCH: 1.0.2 · LAST VERIFIED: 2026-09-16
+ * empiricalValidation is false across the board (no large real-match dataset, PRD §25).
+ */
+
+export const PATCH_VERSION = '1.0.2';
+export const LAST_VERIFIED = '2026-09-16';
+
+export const items: ItemDef[] = [
+  { id: 'escape-key', name: 'Escape Key', status: 'verified' },
+  { id: 'bolt-cutters', name: 'Bolt Cutters', status: 'verified' },
+  { id: 'repair-kit', name: 'Repair Kit', status: 'verified' },
+  { id: 'gas-can', name: 'Gas Can', status: 'verified' },
+  { id: 'sedan-keys', name: 'Sedan Keys', status: 'verified' },
+  { id: 'fuse', name: 'Fuse', status: 'verified' },
+  {
+    id: 'telephone',
+    name: 'Telephone (Working)',
+    status: 'limited',
+    note: 'Entry condition for the Police Wagon chain; available locations vary with match state — no fixed-position claims.',
+  },
+];
+
+export const routes: RouteDef[] = [
+  {
+    id: 'storm-cellar',
+    name: 'Storm Cellar',
+    status: 'verified',
+    requirements: [
+      { mode: 'any', items: ['escape-key', 'bolt-cutters'], label: 'Escape Key or Bolt Cutters' },
+    ],
+    knownMechanics: [
+      'Cellar hatch entrance; opened with an Escape Key or Bolt Cutters.',
+      'Open time varies with match state — the tool makes no fixed-duration claims.',
+    ],
+    evidence: ['EV-01', 'EV-05'],
+    sourceVersion: '1.0.2',
+    lastVerified: '2026-09-16',
+  },
+  {
+    id: 'sedan',
+    name: 'Sedan',
+    status: 'verified',
+    requirements: [
+      { mode: 'all', items: ['repair-kit', 'gas-can', 'sedan-keys'], label: 'Repair Kit + Gas Can + Sedan Keys' },
+    ],
+    knownMechanics: [
+      'With all three items the sedan can reach a Ready state.',
+      'Ready is a state, not a permanent unlock — in-match conditions can regress; re-confirm before committing.',
+    ],
+    evidence: ['EV-02', 'EV-05'],
+    sourceVersion: '1.0.2',
+    lastVerified: '2026-09-16',
+  },
+  {
+    id: 'outer-gate',
+    name: 'Outer Gate',
+    status: 'verified',
+    requirements: [
+      { mode: 'all', items: ['fuse'], label: 'Fuse' },
+      { mode: 'any', items: ['escape-key', 'bolt-cutters'], label: 'Escape Key or Bolt Cutters' },
+    ],
+    knownMechanics: [
+      'Requires a Fuse to restore power, plus an Escape Key or Bolt Cutters for the gate.',
+      'Current gate state varies per match — the tool never assumes identical in-match states.',
+    ],
+    evidence: ['EV-03', 'EV-05'],
+    sourceVersion: '1.0.2',
+    lastVerified: '2026-09-16',
+  },
+  {
+    id: 'police-wagon',
+    name: 'Police Wagon',
+    status: 'limited',
+    requirements: [
+      { mode: 'all', items: ['telephone'], label: 'Available telephone (chain entry)' },
+    ],
+    conditionalSteps: [
+      'Phone Available',
+      'Police Call Progress',
+      'Police Response',
+      'Wagon Available',
+    ],
+    knownMechanics: [
+      'Conditional chain: telephone available → police call progress → police response → wagon arrival.',
+      'No hardcoded call counts, exact times, or fixed spawn locations (PRD §15).',
+    ],
+    evidence: ['EV-04'],
+    sourceVersion: '1.0.2',
+    lastVerified: '2026-09-16',
+  },
+  {
+    id: 'police-car',
+    name: 'Police Car',
+    status: 'limited',
+    avoidDefault: true,
+    requirements: [
+      { mode: 'any', items: ['escape-key', 'bolt-cutters'], label: 'Escape Key or Bolt Cutters' },
+    ],
+    knownMechanics: [
+      'Conditional escape route; not treated as the default best route (PRD §15).',
+      'Appearance is strongly match-state dependent; evidence is limited.',
+    ],
+    evidence: ['EV-04'],
+    sourceVersion: '1.0.2',
+    lastVerified: '2026-09-16',
+  },
+];
+
+export const evidence: Evidence[] = [
+  {
+    id: 'EV-01', level: 'E2', source: 'Gameplay Reference (multiple corroborating sources)',
+    verifies: 'Storm Cellar opening-tool requirement (Escape Key / Bolt Cutters)',
+    patch: '1.0.2', date: '2026-09-16',
+  },
+  {
+    id: 'EV-02', level: 'E2', source: 'Gameplay Reference (multiple corroborating sources)',
+    verifies: 'Sedan three-item requirement (Repair Kit / Gas Can / Sedan Keys)',
+    patch: '1.0.2', date: '2026-09-16',
+  },
+  {
+    id: 'EV-03', level: 'E2', source: 'Gameplay Reference (multiple corroborating sources)',
+    verifies: 'Outer Gate fuse + opening-tool requirement',
+    patch: '1.0.2', date: '2026-09-16',
+  },
+  {
+    id: 'EV-04', level: 'E3', source: 'Gameplay Reference (single reliable source)',
+    verifies: 'Police Wagon conditional chain and Police Car conditional mechanics',
+    patch: '1.0.2', date: '2026-09-16',
+  },
+  {
+    id: 'EV-05', level: 'E4', source: 'Community Observation',
+    verifies: 'Auxiliary mechanic descriptions for Storm Cellar / Sedan (not decision-critical)',
+    patch: '1.0.2', date: '2026-09-16',
+  },
+];
+
+export const getRoute = (id: string): RouteDef | undefined => routes.find((r) => r.id === id);
+export const getItem = (id: string): ItemDef | undefined => items.find((i) => i.id === id);
+export const getEvidence = (id: string): Evidence | undefined => evidence.find((e) => e.id === id);

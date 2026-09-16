@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/layout/Breadcrumb.astro';
+import { routes, PATCH_VERSION, LAST_VERIFIED } from '../../../data/games/halloween/escapes';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gamemeta.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Games', item: 'https://gamemeta.org/games/' },
+      { '@type': 'ListItem', position: 3, name: 'Halloween: The Game', item: 'https://gamemeta.org/games/halloween-the-game/' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Halloween: The Game — Decision Guides | GameMeta"
+  description="Decision guides and practical tools for Halloween: The Game: escape decisions, failure diagnosis, and verified game intelligence."
+  path="/games/halloween-the-game/"
+  active="games"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin py-space-md">
+    <Breadcrumb crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Games' },
+      { label: 'Halloween: The Game' },
+    ]} />
+
+    <!-- Game Header -->
+    <header class="mt-space-lg mb-space-xl space-y-space-md">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant">
+          <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+          <span class="font-label-sm text-label-sm">PATCH {PATCH_VERSION} VERIFIED</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary-container" aria-hidden="true"></span>
+          <span class="font-label-sm text-label-sm">ACTIVE DECISION ENGINE</span>
+        </span>
+      </div>
+      <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold">Halloween: The Game</h1>
+      <p class="font-headline-sm text-headline-sm text-on-surface-variant max-w-2xl">Decision guides and practical tools for surviving the match.</p>
+      <div class="flex flex-wrap items-center gap-y-2 gap-x-space-lg px-space-md py-space-sm rounded-lg bg-surface-container border border-outline-variant font-label-sm text-label-sm text-outline">
+        <span class="flex items-center gap-1.5"><span class="text-on-surface font-semibold font-mono text-[13px]">4</span> validated rulesets</span>
+        <span class="text-outline-variant hidden sm:inline" aria-hidden="true">·</span>
+        <span class="flex items-center gap-1.5">Calibrated <span class="text-primary font-semibold font-mono text-[13px]">v{PATCH_VERSION}</span></span>
+        <span class="text-outline-variant hidden sm:inline" aria-hidden="true">·</span>
+        <span class="flex items-center gap-1.5">Last verified <span class="text-on-surface font-mono text-[13px]">Sept 2026</span></span>
+      </div>
+    </header>
+
+    <!-- Featured Decision -->
+    <section class="mb-space-xl">
+      <h2 class="font-label-sm text-label-sm text-outline uppercase tracking-widest mb-space-md">Featured Decision</h2>
+      <div class="rounded-xl bg-surface-container border border-primary-container/30 p-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-lg">
+        <div class="max-w-xl">
+          <h3 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold">Which Escape Should You Use?</h3>
+          <p class="font-body-lg text-body-lg text-on-surface-variant mt-2">
+            Not sure which escape to use? Tell us what you've found and what you have. We'll help you decide what to do next.
+          </p>
+        </div>
+        <a href="/games/halloween-the-game/escape-decision/" class="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-surface-tint transition-colors min-h-[52px] shrink-0">
+          Start Decision
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Other Guides / Escape Routes -->
+    <section class="mb-space-xl">
+      <h2 class="font-label-sm text-label-sm text-outline uppercase tracking-widest mb-space-md">Escape Guides</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+        {routes.map((r) => (
+          <a href="/games/halloween-the-game/escapes/" class="rounded-xl bg-surface-container border border-outline-variant p-space-md hover:bg-surface-hover hover:border-border-strong transition-colors group">
+            <div class="flex items-center justify-between mb-space-sm">
+              <span class={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded font-label-sm text-label-sm ${r.status === 'verified' ? 'text-secondary' : 'text-warning'}`}>
+                <span class={`w-1.5 h-1.5 rounded-full ${r.status === 'verified' ? 'bg-secondary' : 'bg-warning'}`} aria-hidden="true"></span>
+                {r.status === 'verified' ? 'VERIFIED' : 'LIMITED EVIDENCE'}
+              </span>
+              <span class="font-label-sm text-label-sm text-outline">PATCH {r.sourceVersion}</span>
+            </div>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold group-hover:text-primary transition-colors">{r.name}</h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 line-clamp-2">{r.knownMechanics?.[0]}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Patch Status（PRD §37） -->
+    <section class="mb-space-xl">
+      <h2 class="font-label-sm text-label-sm text-outline uppercase tracking-widest mb-space-md">Patch Status</h2>
+      <div class="rounded-xl bg-surface-container border border-outline-variant p-space-lg grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+        <div>
+          <p class="font-label-sm text-label-sm text-outline uppercase">Verified against</p>
+          <p class="font-mono text-data-metric text-on-surface mt-1">Patch {PATCH_VERSION}</p>
+        </div>
+        <div>
+          <p class="font-label-sm text-label-sm text-outline uppercase">Last reviewed</p>
+          <p class="font-mono text-data-metric text-on-surface mt-1">September 2026</p>
+        </div>
+        <div>
+          <p class="font-label-sm text-label-sm text-outline uppercase">Changed mechanics</p>
+          <p class="font-body-lg text-body-lg text-on-surface-variant mt-1">None since last verification ({LAST_VERIFIED})</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

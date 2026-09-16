@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page Not Found | GameMeta" description="Page not found." path="/404/">
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin py-space-2xl flex flex-col items-start gap-space-md">
+    <p class="font-mono text-data-metric text-primary text-[32px]">404</p>
+    <h1 class="font-headline-lg text-headline-lg text-on-surface font-semibold">Page not found</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant">The page you're looking for doesn't exist.</p>
+    <a href="/" class="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-surface-tint transition-colors min-h-[52px]">
+      Back to Home
+    </a>
+  </div>
+</BaseLayout>

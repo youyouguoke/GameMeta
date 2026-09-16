@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../components/layout/Breadcrumb.astro';
+import DecisionTool from '../../../../components/decision/DecisionTool';
+import { routes, evidence, getEvidence, PATCH_VERSION } from '../../../../data/games/halloween/escapes';
+import { RULES } from '../../../../lib/decision/escape/rules';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gamemeta.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Games', item: 'https://gamemeta.org/games/' },
+      { '@type': 'ListItem', position: 3, name: 'Halloween: The Game', item: 'https://gamemeta.org/games/halloween-the-game/' },
+      { '@type': 'ListItem', position: 4, name: 'Escape Decision', item: 'https://gamemeta.org/games/halloween-the-game/escape-decision/' },
+    ],
+  },
+];
+
+const statusLabel = (s: string) => (s === 'verified' ? 'Verified' : s === 'limited' ? 'Limited evidence' : 'Review needed');
+---
+
+<BaseLayout
+  title="Halloween: The Game Escape Decision Tool — Which Escape Should You Use?"
+  description="Not sure which escape to use in Halloween: The Game? Enter your current situation and get an explainable recommendation, missing requirements, and your next move."
+  path="/games/halloween-the-game/escape-decision/"
+  active="tools"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin py-space-md">
+    <Breadcrumb crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Games' },
+      { label: 'Halloween: The Game', href: '/games/halloween-the-game/' },
+      { label: 'Escape Decision' },
+    ]} />
+  </div>
+
+  <!-- Tool（第一屏唯一焦点，UIUX §13/§32/§47 无图片） -->
+  <div class="px-margin-mobile lg:px-margin pb-space-xl">
+    <DecisionTool client:load />
+  </div>
+
+  <!-- SEO 正文（PRD §37 · UIUX §48：Tool 之下） -->
+  <div class="max-w-[760px] mx-auto px-margin-mobile lg:px-margin pb-space-xl flex flex-col gap-space-xl">
+
+    <section class="border-t border-outline-variant pt-space-lg">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">How the Escape Decision Tool Works</h2>
+      <div class="flex flex-col gap-space-sm font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+        <p>You answer five quick questions: which escape locations you've discovered, which useful items you're carrying, your current progress, Michael's observed situation, and your team status.</p>
+        <p>The tool then checks your answers against documented escape requirements using deterministic rules. It distinguishes three states for every fact: <strong class="text-on-surface">known yes</strong>, <strong class="text-on-surface">known no</strong>, and <strong class="text-on-surface">unknown</strong>. Unknown is preserved as unknown — the tool never assumes “not sure” means “no”, and it never recommends a route it cannot verify from your inputs.</p>
+        <p>The tool does not read live game data, track Michael's position, or claim a success percentage. What you get is an explainable recommendation: which rules fired, what is missing, and what to do next.</p>
+      </div>
+    </section>
+
+    <section class="border-t border-outline-variant pt-space-lg">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">Verified Escape Facts</h2>
+      <div class="flex flex-col gap-space-sm">
+        {routes.map((r) => (
+          <div class="rounded-xl bg-surface-container border border-outline-variant p-space-md">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">{r.name}</h3>
+              <span class={`font-label-sm text-label-sm ${r.status === 'verified' ? 'text-secondary' : 'text-warning'}`}>
+                {statusLabel(r.status).toUpperCase()} · PATCH {r.sourceVersion}
+              </span>
+            </div>
+            <ul class="flex flex-col gap-1.5">
+              {r.knownMechanics?.map((m) => (
+                <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[14px] mt-1 text-outline" aria-hidden="true">chevron_right</span>
+                  {m}
+                </li>
+              ))}
+            </ul>
+            <p class="font-label-sm text-label-sm text-outline mt-2">
+              Requirements: {r.requirements.map((q) => q.label).join(' · ')}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="border-t border-outline-variant pt-space-lg">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">Why Escape Plans Change</h2>
+      <div class="flex flex-col gap-space-sm font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+        <p>A route that was viable last match may not be viable now. Escape plans change because requirements differ by route, in-match states are temporary (a repaired vehicle can be disabled again), your information is incomplete, and patches change mechanics.</p>
+        <p>That's why this tool asks about your current situation instead of showing a static tier list — and why every fact carries a patch version and a verification date.</p>
+      </div>
+    </section>
+
+    <section class="border-t border-outline-variant pt-space-lg">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">Patch Status</h2>
+      <div class="rounded-xl bg-surface-container border border-outline-variant p-space-md grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+        <div><p class="font-label-sm text-label-sm text-outline uppercase">Last verified</p><p class="font-mono text-data-metric text-on-surface mt-1 text-[15px]">Sept 2026</p></div>
+        <div><p class="font-label-sm text-label-sm text-outline uppercase">Patch version</p><p class="font-mono text-data-metric text-on-surface mt-1 text-[15px]">{PATCH_VERSION}</p></div>
+        <div><p class="font-label-sm text-label-sm text-outline uppercase">Changed mechanics</p><p class="font-body-md text-body-md text-on-surface-variant mt-1">None since verification</p></div>
+      </div>
+    </section>
+
+    <section class="border-t border-outline-variant pt-space-lg">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">Sources</h2>
+      <div class="flex flex-col gap-space-sm">
+        {evidence.map((e) => {
+          const ev = getEvidence(e.id)!;
+          return (
+            <div class="rounded-xl bg-surface-container border border-outline-variant p-space-md">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="font-label-sm text-label-sm text-on-surface font-medium">{ev.source}</p>
+                <p class="font-label-sm text-label-sm text-outline">{ev.level} · Patch {ev.patch} · {ev.date}</p>
+              </div>
+              <p class="font-body-md text-body-md text-on-surface-variant mt-1.5">What it verifies: {ev.verifies}</p>
+            </div>
+          );
+        })}
+      </div>
+      <p class="font-body-sm text-body-sm text-outline mt-space-sm">
+        Decision rules ({RULES.length} registered): {RULES.map((r) => r.ruleId).join(' · ')} — all deterministic, none empirically validated against large match datasets yet.
+      </p>
+    </section>
+  </div>
+</BaseLayout>

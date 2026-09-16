@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../components/layout/Breadcrumb.astro';
+import { routes, evidence, getEvidence } from '../../../../data/games/halloween/escapes';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gamemeta.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Games', item: 'https://gamemeta.org/games/' },
+      { '@type': 'ListItem', position: 3, name: 'Halloween: The Game', item: 'https://gamemeta.org/games/halloween-the-game/' },
+      { '@type': 'ListItem', position: 4, name: 'Escape Guide', item: 'https://gamemeta.org/games/halloween-the-game/escapes/' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Halloween: The Game Escape Guide — All Escape Routes & Requirements"
+  description="All known escape routes in Halloween: The Game: requirements, evidence levels, and current patch verification status."
+  path="/games/halloween-the-game/escapes/"
+  active="guides"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin py-space-md pb-space-xl">
+    <Breadcrumb crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Games' },
+      { label: 'Halloween: The Game', href: '/games/halloween-the-game/' },
+      { label: 'Escape Guide' },
+    ]} />
+
+    <header class="mt-space-lg mb-space-xl space-y-space-sm">
+      <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold">Escape Guide</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Every known escape route in Halloween: The Game, with documented requirements, evidence levels, and patch status. Facts that are not verified are marked as such — no filler.</p>
+      <div class="pt-space-xs">
+        <a href="./escape-decision/" class="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-surface-tint transition-colors min-h-[52px]">
+          Use the Escape Decision Tool
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="flex flex-col gap-space-md mb-space-xl">
+      {routes.map((r, i) => (
+        <article id={r.slug} class="rounded-xl bg-surface-container border border-outline-variant overflow-hidden">
+          <div class="px-space-md py-2.5 bg-surface-container border-b border-outline-variant flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class={`w-2 h-2 rounded-full ${r.status === 'verified' ? 'bg-secondary' : 'bg-warning'}`} aria-hidden="true"></span>
+              <span class="font-label-sm text-label-sm text-on-surface font-medium tracking-wide uppercase">{r.name}</span>
+            </div>
+            <span class="font-label-sm text-label-sm text-outline">PATCH {r.sourceVersion} · {r.status === 'verified' ? 'VERIFIED' : 'LIMITED EVIDENCE'}</span>
+          </div>
+          <div class="p-space-lg space-y-space-md">
+            <div>
+              <h2 class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Requirements</h2>
+              <p class="font-body-lg text-body-lg text-on-surface">{r.requirements.map((q) => q.label).join(' — ')}</p>
+            </div>
+            <div>
+              <h2 class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Known Mechanics</h2>
+              <ul class="flex flex-col gap-1.5">
+                {r.knownMechanics?.map((m) => (
+                  <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant">
+                    <span class="material-symbols-outlined text-[14px] mt-1 text-outline" aria-hidden="true">chevron_right</span>
+                    {m}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {r.conditionalSteps && (
+              <div>
+                <h2 class="font-label-sm text-label-sm text-warning uppercase tracking-widest mb-2">Conditional Steps</h2>
+                <ul class="flex flex-col gap-1.5">
+                  {r.conditionalSteps.map((s) => (
+                    <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant">
+                      <span class="material-symbols-outlined text-[14px] mt-1 text-warning" aria-hidden="true">warning</span>
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {i < routes.length - 1 && null}
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <section class="border-t border-outline-variant pt-space-lg mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">Evidence Ledger</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant mb-space-md">Items and routes reference these sources. Evidence levels: E1 official documentation · E2 official stream/footage · E3 multiple independent players · E4 single community source.</p>
+      <div class="flex flex-col gap-space-sm">
+        {evidence.map((e) => {
+          const ev = getEvidence(e.id)!;
+          return (
+            <div class="rounded-xl bg-surface-container border border-outline-variant p-space-md">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="font-label-sm text-label-sm text-on-surface font-medium">{ev.source}</p>
+                <p class="font-label-sm text-label-sm text-outline">{ev.level} · Patch {ev.patch} · {ev.date}</p>
+              </div>
+              <p class="font-body-md text-body-md text-on-surface-variant mt-1.5">Verifies: {ev.verifies}</p>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="border-t border-outline-variant pt-space-lg">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">Related Tools</h2>
+      <a href="./escape-decision/" class="rounded-xl bg-surface-container border border-outline-variant p-space-md flex items-center justify-between gap-space-md hover:bg-surface-hover hover:border-border-strong transition-colors group">
+        <div>
+          <h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold group-hover:text-primary transition-colors">Escape Decision Tool</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1">Not sure which escape to use? Answer 5 questions for an explainable recommendation.</p>
+        </div>
+        <span class="material-symbols-outlined text-[20px] text-primary shrink-0 group-hover:translate-x-0.5 transition-transform" aria-hidden="true">arrow_forward</span>
+      </a>
+    </section>
+  </div>
+</BaseLayout>

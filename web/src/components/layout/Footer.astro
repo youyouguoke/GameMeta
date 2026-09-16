@@ -1,0 +1,23 @@
+---
+import { PATCH_VERSION } from '../../data/games/halloween/escapes';
+---
+
+<footer class="w-full border-t border-outline-variant bg-surface-container-lowest mt-auto">
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin py-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+    <div>
+      <p class="font-label-sm text-label-sm text-on-surface font-semibold">Game<span class="text-primary">Meta</span></p>
+      <p class="font-body-sm text-body-sm text-outline mt-1 max-w-md">
+        Decision guides for asymmetrical horror games. Verified facts, deterministic logic, explainable recommendations.
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-x-space-lg gap-y-2 font-label-sm text-label-sm text-outline">
+      <a href="/games/halloween-the-game/" class="hover:text-on-surface transition-colors">Halloween: The Game</a>
+      <a href="/games/halloween-the-game/escape-decision/" class="hover:text-on-surface transition-colors">Escape Decision</a>
+      <a href="/games/halloween-the-game/escapes/" class="hover:text-on-surface transition-colors">Escape Routes</a>
+      <span class="inline-flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+        Patch {PATCH_VERSION} verified
+      </span>
+    </div>
+  </div>
+</footer>
