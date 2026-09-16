@@ -97,6 +97,7 @@ function buildExplanation(
       if (m.length === 0) {
         missing.push('No verified requirement is currently missing from your answers.');
       }
+      next.push(...(r?.prepSteps ?? []));
       next.push('Check the current escape state before committing — in-match conditions can change.');
       next.push(progressHint(a.progress, r!.id));
       break;
@@ -108,6 +109,7 @@ function buildExplanation(
       why.push('The available evidence does not support a reliable winner between them (ESCAPE-RES-002).');
       missing.push(...viableRouteIds.flatMap(knownMissing).map(itemName));
       if (missing.length === 0) missing.push('No verified requirement is currently missing from your answers.');
+      next.push(...viableRouteIds.flatMap((id) => getRoute(id)?.prepSteps ?? []));
       next.push('Pick the route closest to your current position, then verify its state before committing.');
       next.push(progressHint(a.progress, null));
       break;
@@ -120,6 +122,7 @@ function buildExplanation(
       );
       missing.push(...m.map((id) => itemName(id)));
       next.push(`Prioritise finding: ${m.map(itemName).join(', ')}.`);
+      next.push(...(r?.prepSteps ?? []));
       next.push(progressHint(a.progress, r!.id));
       break;
     }

@@ -40,9 +40,13 @@ export const routes: RouteDef[] = [
     ],
     knownMechanics: [
       'Cellar hatch entrance; opened with an Escape Key or Bolt Cutters.',
+      'The hatch is usually blocked by vines or wooden boards — clear the obstruction before attempting to open it (reported by most sources).',
       'Open time varies with match state — the tool makes no fixed-duration claims.',
     ],
-    evidence: ['EV-01', 'EV-05'],
+    prepSteps: [
+      'Clear the vines or wooden boards blocking the cellar hatch before using your Escape Key or Bolt Cutters.',
+    ],
+    evidence: ['EV-01', 'EV-05', 'EV-06'],
     sourceVersion: '1.0.2',
     lastVerified: '2026-09-16',
   },
@@ -71,9 +75,13 @@ export const routes: RouteDef[] = [
     ],
     knownMechanics: [
       'Requires a Fuse to restore power, plus an Escape Key or Bolt Cutters for the gate.',
+      'The gate is usually blocked by vines or wooden boards — clear the obstruction before restoring power and opening it (reported by most sources).',
       'Current gate state varies per match — the tool never assumes identical in-match states.',
     ],
-    evidence: ['EV-03', 'EV-05'],
+    prepSteps: [
+      'Clear the vines or wooden boards blocking the Outer Gate before restoring power and opening it.',
+    ],
+    evidence: ['EV-03', 'EV-05', 'EV-06'],
     sourceVersion: '1.0.2',
     lastVerified: '2026-09-16',
   },
@@ -140,6 +148,11 @@ export const evidence: Evidence[] = [
   {
     id: 'EV-05', level: 'E4', source: 'Community Observation',
     verifies: 'Auxiliary mechanic descriptions for Storm Cellar / Sedan (not decision-critical)',
+    patch: '1.0.2', date: '2026-09-16',
+  },
+  {
+    id: 'EV-06', level: 'E2', source: 'Gameplay Reference (multiple corroborating sources)',
+    verifies: 'Obstacle-clearing prerequisite (vines / wooden boards) before opening Storm Cellar or Outer Gate',
     patch: '1.0.2', date: '2026-09-16',
   },
 ];

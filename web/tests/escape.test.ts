@@ -162,6 +162,18 @@ describe('解释引擎', () => {
   });
 });
 
+describe('前置步骤（清障）', () => {
+  it('Recommended 的 Do This Next 包含路线前置步骤（清障）', () => {
+    const r = recommend(ans({ discovered: ['storm-cellar'], items: ['escape-key'] }));
+    expect(r.explanation.next.join(' ')).toMatch(/vines or wooden boards/i);
+  });
+  it('Not Ready 也提示目标路线的前置步骤', () => {
+    const r2 = recommend(ans({ discovered: ['outer-gate'], items: ['fuse'] }));
+    expect(r2.status).toBe('not-ready');
+    expect(r2.explanation.next.join(' ')).toMatch(/vines or wooden boards/i);
+  });
+});
+
 describe('规则审计', () => {
   it('每条 rule 都有 ruleId / description / evidence / empiricalValidation 字段', () => {
     const r = recommend(ans({ discovered: ['storm-cellar'], items: ['escape-key'] }));

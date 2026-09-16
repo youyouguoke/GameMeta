@@ -43,6 +43,11 @@ export interface RouteDef {
   requirements: Requirement[];
   /** Police Wagon 链式步骤（PRD §15）等条件型流程 */
   conditionalSteps?: string[];
+  /**
+   * 开启前的固定前置动作（非物品需求，如清除藤蔓/木板障碍物）。
+   * 决策结果生成 Do This Next 时置于最前（多数信源确认的前置步骤）。
+   */
+  prepSteps?: string[];
   /** 人类可读的已知机制说明（evidence-bounded，PRD §15） */
   knownMechanics?: string[];
   avoidDefault?: boolean;
