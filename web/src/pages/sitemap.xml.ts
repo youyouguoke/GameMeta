@@ -8,6 +8,7 @@ const pages = [
   'privacy/',
   'terms/',
   'contact/',
+  'about/',
 ];
 
 export const GET: APIRoute = () => {

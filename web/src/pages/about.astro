@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/layout/Breadcrumb.astro';
+import HeroBanner from '../components/layout/HeroBanner.astro';
+---
+
+<BaseLayout
+  title="About GameMeta — Evidence-Leveled Decision Guides for Horror Games"
+  description="What GameMeta is: decision guides built on verified facts, deterministic logic, and explainable recommendations — no hidden scores, no AI guesses."
+  path="/about/"
+  active="about"
+>
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-md">
+    <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
+  </div>
+  <HeroBanner image="/images/bg-game.jpg">
+    <div class="max-w-2xl space-y-space-md">
+      <p class="font-label-sm text-label-sm text-primary uppercase tracking-widest">About GameMeta</p>
+      <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold">Decisions You Can Defend</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
+        Most game guides tell you what to do. GameMeta tells you what to do, why, what you're missing, and how confident you should be — with every step auditable.
+      </p>
+    </div>
+  </HeroBanner>
+
+  <div class="max-w-[760px] mx-auto px-margin-mobile lg:px-margin pt-space-2xl pb-space-xl flex flex-col gap-space-xl">
+
+    <section class="flex flex-col gap-space-sm">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold">What GameMeta Is</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
+        GameMeta builds interactive decision guides for asymmetrical horror games. The first live guide covers escape decisions in <strong class="text-on-surface">Halloween: The Game</strong>: you describe your current match situation, and the tool returns an explainable recommendation — which escape to commit to, what requirements you're missing, and what to do next.
+      </p>
+    </section>
+
+    <section class="flex flex-col gap-space-sm">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Three Principles</h2>
+      <div class="flex flex-col gap-space-md">
+        <div class="rounded-xl bg-surface-container border border-outline-variant p-space-md">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">fact_check</span>
+            Facts carry evidence levels
+          </h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-2 leading-relaxed">
+            Every mechanic in our database is tagged with a source and evidence tier (E1 official documentation → E4 single community report), a patch version, and a verification date. When evidence is thin, we say so on the page instead of hiding it.
+          </p>
+        </div>
+        <div class="rounded-xl bg-surface-container border border-outline-variant p-space-md">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">account_tree</span>
+            Logic is deterministic
+          </h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-2 leading-relaxed">
+            Recommendations come from explicit, versioned rules — not AI, not hidden scores, not vibes. Every recommendation lists the exact rules that fired, so the logic can be audited and corrected.
+          </p>
+        </div>
+        <div class="rounded-xl bg-surface-container border border-outline-variant p-space-md">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">help</span>
+            Unknown stays unknown
+          </h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-2 leading-relaxed">
+            "Not sure" never becomes "no". If your information isn't enough to verify a route, the tool says it can't judge — it will not push you toward an unverified escape. An honest "insufficient information" is a valid and useful answer.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-space-sm">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold">What GameMeta Is Not</h2>
+      <ul class="flex flex-col gap-space-xs font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+        <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] mt-1.5 text-outline" aria-hidden="true">close</span>Not a cheat, hack, or live-data tracker — the tools never read game memory or claim real-time knowledge.</li>
+        <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] mt-1.5 text-outline" aria-hidden="true">close</span>Not an official resource — GameMeta is independent and not affiliated with any game publisher; all trademarks belong to their owners.</li>
+        <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[16px] mt-1.5 text-outline" aria-hidden="true">close</span>Not a tier list site — we don't rank escapes in the abstract, because viability depends on your current match state.</li>
+      </ul>
+    </section>
+
+    <section class="flex flex-col gap-space-sm">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Coverage</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
+        One game, done properly, beats ten games done shallowly. Halloween: The Game is live now; more asymmetrical horror titles are added only when we can maintain the same evidence and verification standard.
+      </p>
+      <div class="rounded-xl bg-surface-container border border-outline-variant p-space-md flex items-center justify-between gap-space-md">
+        <div>
+          <p class="font-headline-sm text-headline-sm text-on-surface font-semibold">Halloween: The Game</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1">Escape decision tool + full escape guide, verified against Patch 1.0.2</p>
+        </div>
+        <a href="/games/halloween-the-game/" class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-primary shrink-0">
+          Open
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-space-sm border-t border-outline-variant pt-space-lg">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Get in Touch</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
+        Found a mechanic that changed with a patch? Disagree with a rule? <a href="/contact/" class="text-primary underline">Contact us</a> — corrections are how this site stays honest.
+      </p>
+    </section>
+  </div>
+</BaseLayout>
