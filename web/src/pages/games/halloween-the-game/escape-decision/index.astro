@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../../../components/layout/Breadcrumb.astro';
+import HeroBanner from '../../../../components/layout/HeroBanner.astro';
 import DecisionTool from '../../../../components/decision/DecisionTool';
 import { routes, evidence, getEvidence, PATCH_VERSION } from '../../../../data/games/halloween/escapes';
 import { RULES } from '../../../../lib/decision/escape/rules';
@@ -28,7 +29,7 @@ const statusLabel = (s: string) => (s === 'verified' ? 'Verified' : s === 'limit
   active="tools"
   jsonLd={jsonLd}
 >
-  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin py-space-md">
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-md">
     <Breadcrumb crumbs={[
       { label: 'Home', href: '/' },
       { label: 'Games' },
@@ -37,8 +38,17 @@ const statusLabel = (s: string) => (s === 'verified' ? 'Verified' : s === 'limit
     ]} />
   </div>
 
+  <!-- 主题背景：地下室走廊（紧凑横幅，工具卡片保持干净） -->
+  <HeroBanner image="/images/bg-tool.jpg" compact>
+    <div class="max-w-2xl space-y-space-sm">
+      <p class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Escape Decision · Protocol 01</p>
+      <p class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold">Which Escape Should You Use?</p>
+      <p class="font-body-lg text-body-lg text-on-surface-variant">Five questions. One explainable recommendation — backed by auditable rules, not guesses.</p>
+    </div>
+  </HeroBanner>
+
   <!-- Tool（第一屏唯一焦点，UIUX §13/§32/§47 无图片） -->
-  <div class="px-margin-mobile lg:px-margin pb-space-xl">
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin py-space-lg pb-space-xl">
     <DecisionTool client:load />
   </div>
 

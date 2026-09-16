@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../../../components/layout/Breadcrumb.astro';
+import HeroBanner from '../../../../components/layout/HeroBanner.astro';
 import { routes, evidence, getEvidence } from '../../../../data/games/halloween/escapes';
 
 const jsonLd = [
@@ -24,17 +25,20 @@ const jsonLd = [
   active="guides"
   jsonLd={jsonLd}
 >
-  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin py-space-md pb-space-xl">
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-md">
     <Breadcrumb crumbs={[
       { label: 'Home', href: '/' },
       { label: 'Games' },
       { label: 'Halloween: The Game', href: '/games/halloween-the-game/' },
       { label: 'Escape Guide' },
     ]} />
+  </div>
 
-    <header class="mt-space-lg mb-space-xl space-y-space-sm">
+  <!-- 主题背景：地下室铁门 -->
+  <HeroBanner image="/images/bg-escapes.jpg">
+    <header class="max-w-2xl space-y-space-sm">
       <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold">Escape Guide</h1>
-      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Every known escape route in Halloween: The Game, with documented requirements, evidence levels, and patch status. Facts that are not verified are marked as such — no filler.</p>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">Every known escape route in Halloween: The Game, with documented requirements, evidence levels, and patch status. Facts that are not verified are marked as such — no filler.</p>
       <div class="pt-space-xs">
         <a href="./escape-decision/" class="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-surface-tint transition-colors min-h-[52px]">
           Use the Escape Decision Tool
@@ -42,6 +46,9 @@ const jsonLd = [
         </a>
       </div>
     </header>
+  </HeroBanner>
+
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin py-space-lg pb-space-xl">
 
     <div class="flex flex-col gap-space-md mb-space-xl">
       {routes.map((r, i) => (

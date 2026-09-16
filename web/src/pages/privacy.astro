@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/layout/Breadcrumb.astro';
+import HeroBanner from '../components/layout/HeroBanner.astro';
 ---
 
 <BaseLayout
@@ -8,10 +9,17 @@ import Breadcrumb from '../components/layout/Breadcrumb.astro';
   description="GameMeta privacy policy: what we collect (anonymous usage analytics), what we never collect (no accounts, no PII), and your choices."
   path="/privacy/"
 >
-  <div class="max-w-[760px] mx-auto px-margin-mobile lg:px-margin py-space-md pb-space-xl">
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-md">
     <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]} />
-    <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold mt-space-lg mb-space-sm">Privacy Policy</h1>
-    <p class="font-body-md text-body-md text-outline mb-space-lg">Last updated: September 16, 2026</p>
+  </div>
+  <HeroBanner image="/images/bg-home.jpg" compact>
+    <div class="max-w-[760px]">
+      <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold">Privacy Policy</h1>
+      <p class="font-body-md text-body-md text-outline mt-2">Last updated: September 16, 2026</p>
+    </div>
+  </HeroBanner>
+
+  <div class="max-w-[760px] mx-auto px-margin-mobile lg:px-margin py-space-lg pb-space-xl">
 
     <div class="flex flex-col gap-space-lg font-body-lg text-body-lg text-on-surface-variant leading-relaxed [&_h2]:font-headline-md [&_h2]:text-headline-md [&_h2]:text-on-surface [&_h2]:font-semibold [&_h2]:mb-space-sm [&_h2]:mt-space-md [&_a]:text-primary [&_a]:underline [&_strong]:text-on-surface">
       <section>

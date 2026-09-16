@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../../components/layout/Breadcrumb.astro';
+import HeroBanner from '../../../components/layout/HeroBanner.astro';
 import { routes, PATCH_VERSION, LAST_VERIFIED } from '../../../data/games/halloween/escapes';
 
 const jsonLd = [
@@ -23,28 +24,30 @@ const jsonLd = [
   active="games"
   jsonLd={jsonLd}
 >
-  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin py-space-md">
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-md">
     <Breadcrumb crumbs={[
       { label: 'Home', href: '/' },
       { label: 'Games' },
       { label: 'Halloween: The Game' },
     ]} />
+  </div>
 
-    <!-- Game Header -->
-    <header class="mt-space-lg mb-space-xl space-y-space-md">
+  <!-- Game Header（主题背景：鬼宅走廊） -->
+  <HeroBanner image="/images/bg-game.jpg">
+    <header class="space-y-space-md">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant">
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container/80 backdrop-blur border border-outline-variant text-on-surface-variant">
           <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
           <span class="font-label-sm text-label-sm">PATCH {PATCH_VERSION} VERIFIED</span>
         </span>
-        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant">
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container/80 backdrop-blur border border-outline-variant text-on-surface-variant">
           <span class="w-1.5 h-1.5 rounded-full bg-primary-container" aria-hidden="true"></span>
           <span class="font-label-sm text-label-sm">ACTIVE DECISION ENGINE</span>
         </span>
       </div>
       <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold">Halloween: The Game</h1>
       <p class="font-headline-sm text-headline-sm text-on-surface-variant max-w-2xl">Decision guides and practical tools for surviving the match.</p>
-      <div class="flex flex-wrap items-center gap-y-2 gap-x-space-lg px-space-md py-space-sm rounded-lg bg-surface-container border border-outline-variant font-label-sm text-label-sm text-outline">
+      <div class="flex flex-wrap items-center gap-y-2 gap-x-space-lg px-space-md py-space-sm rounded-lg bg-surface-container/80 backdrop-blur border border-outline-variant font-label-sm text-label-sm text-outline">
         <span class="flex items-center gap-1.5"><span class="text-on-surface font-semibold font-mono text-[13px]">4</span> validated rulesets</span>
         <span class="text-outline-variant hidden sm:inline" aria-hidden="true">·</span>
         <span class="flex items-center gap-1.5">Calibrated <span class="text-primary font-semibold font-mono text-[13px]">v{PATCH_VERSION}</span></span>
@@ -52,6 +55,9 @@ const jsonLd = [
         <span class="flex items-center gap-1.5">Last verified <span class="text-on-surface font-mono text-[13px]">Sept 2026</span></span>
       </div>
     </header>
+  </HeroBanner>
+
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pb-space-xl">
 
     <!-- Featured Decision -->
     <section class="mb-space-xl">

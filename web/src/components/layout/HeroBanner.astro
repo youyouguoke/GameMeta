@@ -1,0 +1,31 @@
+---
+/**
+ * 页面主题背景横幅：背景图 + Obsidian 深色渐变遮罩（保证文字可读性）。
+ * 用法：<HeroBanner image="/images/bg-x.jpg">…标题区内容…</HeroBanner>
+ */
+interface Props {
+  image: string;
+  /** 紧凑模式（法律页）：较矮的内边距 */
+  compact?: boolean;
+}
+
+const { image, compact = false } = Astro.props;
+---
+
+<section class="relative overflow-hidden border-b border-outline-variant">
+  <img
+    src={image}
+    alt=""
+    aria-hidden="true"
+    loading="eager"
+    class="absolute inset-0 w-full h-full object-cover opacity-35"
+  />
+  <div
+    class="absolute inset-0"
+    style="background: linear-gradient(to bottom, rgba(11,13,16,0.55) 0%, rgba(11,13,16,0.82) 55%, #0B0D10 100%);"
+  >
+  </div>
+  <div class={`relative max-w-[1120px] mx-auto px-margin-mobile lg:px-margin ${compact ? 'py-space-lg' : 'py-space-xl'}`}>
+    <slot />
+  </div>
+</section>
