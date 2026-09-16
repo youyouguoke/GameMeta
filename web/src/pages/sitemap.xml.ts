@@ -5,6 +5,9 @@ const pages = [
   'games/halloween-the-game/',
   'games/halloween-the-game/escape-decision/',
   'games/halloween-the-game/escapes/',
+  'privacy/',
+  'terms/',
+  'contact/',
 ];
 
 export const GET: APIRoute = () => {

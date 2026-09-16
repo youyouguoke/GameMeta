@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/layout/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="Contact Us | GameMeta"
+  description="Contact the GameMeta team: feedback on decision guides, corrections on game mechanics, or general questions."
+  path="/contact/"
+>
+  <div class="max-w-[760px] mx-auto px-margin-mobile lg:px-margin py-space-md pb-space-xl">
+    <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
+    <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold mt-space-lg mb-space-sm">Contact Us</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant mb-space-lg max-w-2xl leading-relaxed">
+      Feedback on a decision guide, a correction on game mechanics, a patch we missed, or anything else — we'd genuinely like to hear it. Every message is read.
+    </p>
+
+    <div class="rounded-xl bg-surface-container border border-outline-variant p-space-lg flex flex-col gap-space-md">
+      <div>
+        <p class="font-label-sm text-label-sm text-outline uppercase tracking-widest mb-1">Support & feedback</p>
+        <a href="mailto:support@gamemeta.org" class="font-headline-md text-headline-md text-primary font-semibold hover:underline break-all">support@gamemeta.org</a>
+      </div>
+      <div class="border-t border-outline-variant pt-space-md flex flex-col gap-space-xs font-body-md text-body-md text-on-surface-variant">
+        <p><strong class="text-on-surface">Corrections get priority.</strong> If a mechanic changed with a patch or a fact is wrong, tell us the route or item and what you observed — we verify and update the evidence ledger.</p>
+        <p><strong class="text-on-surface">Response time.</strong> Small team, no ticket system: expect a reply within a few days.</p>
+        <p><strong class="text-on-surface">Privacy.</strong> Don't include game account names or any personal details in your message — we don't need them.</p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

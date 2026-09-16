@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/layout/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="Terms of Use | GameMeta"
+  description="GameMeta terms of use: the site provides informational game guides with no guarantees, is not affiliated with game publishers, and all trademarks belong to their owners."
+  path="/terms/"
+>
+  <div class="max-w-[760px] mx-auto px-margin-mobile lg:px-margin py-space-md pb-space-xl">
+    <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Terms of Use' }]} />
+    <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold mt-space-lg mb-space-sm">Terms of Use</h1>
+    <p class="font-body-md text-body-md text-outline mb-space-lg">Last updated: September 16, 2026</p>
+
+    <div class="flex flex-col gap-space-lg font-body-lg text-body-lg text-on-surface-variant leading-relaxed [&_h2]:font-headline-md [&_h2]:text-headline-md [&_h2]:text-on-surface [&_h2]:font-semibold [&_h2]:mb-space-sm [&_h2]:mt-space-md [&_a]:text-primary [&_a]:underline [&_strong]:text-on-surface">
+      <section>
+        <h2>Acceptance</h2>
+        <p>By using GameMeta (<a href="https://gamemeta.org">gamemeta.org</a>), you agree to these terms. If you do not agree, please do not use the site.</p>
+      </section>
+
+      <section>
+        <h2>What We Provide</h2>
+        <p>GameMeta publishes <strong>informational decision guides</strong> for video games. Our tools analyze the situation you describe and present an explainable recommendation based on documented game mechanics and cited evidence levels.</p>
+        <p class="mt-space-sm"><strong>Important:</strong> game mechanics change with patches; our information may be incomplete, outdated, or inaccurate despite ongoing verification. Recommendations are situational guidance, <strong>not guarantees of in-game outcomes</strong>. We are not responsible for any in-game results, lost progress, or decisions made based on our guides.</p>
+      </section>
+
+      <section>
+        <h2>No Professional Advice</h2>
+        <p>Nothing on GameMeta constitutes professional, competitive, or betting advice. The site is provided "as is" and "as available" without warranties of any kind, express or implied.</p>
+      </section>
+
+      <section>
+        <h2>Intellectual Property</h2>
+        <p>All game titles, character names, and related marks mentioned on this site are trademarks of their respective owners. GameMeta is an independent, unofficial fan-made resource and is <strong>not affiliated with, endorsed by, or sponsored by any game publisher or developer</strong>, including the publishers or developers of "Halloween: The Game". Original guide text and decision logic on this site are the property of GameMeta.</p>
+      </section>
+
+      <section>
+        <h2>Acceptable Use</h2>
+        <p>You may use the site freely for personal, non-commercial purposes. You may not scrape the site at disruptive volume, misrepresent our guides as official publisher content, or use the site for any unlawful purpose.</p>
+      </section>
+
+      <section>
+        <h2>Limitation of Liability</h2>
+        <p>To the maximum extent permitted by law, GameMeta and its operators shall not be liable for any indirect, incidental, or consequential damages arising from your use of the site.</p>
+      </section>
+
+      <section>
+        <h2>Changes & Contact</h2>
+        <p>We may update these terms from time to time; the date above reflects the latest revision. Questions: <a href="mailto:support@gamemeta.org">support@gamemeta.org</a></p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

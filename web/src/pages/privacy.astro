@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/layout/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy | GameMeta"
+  description="GameMeta privacy policy: what we collect (anonymous usage analytics), what we never collect (no accounts, no PII), and your choices."
+  path="/privacy/"
+>
+  <div class="max-w-[760px] mx-auto px-margin-mobile lg:px-margin py-space-md pb-space-xl">
+    <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy' }]} />
+    <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold mt-space-lg mb-space-sm">Privacy Policy</h1>
+    <p class="font-body-md text-body-md text-outline mb-space-lg">Last updated: September 16, 2026</p>
+
+    <div class="flex flex-col gap-space-lg font-body-lg text-body-lg text-on-surface-variant leading-relaxed [&_h2]:font-headline-md [&_h2]:text-headline-md [&_h2]:text-on-surface [&_h2]:font-semibold [&_h2]:mb-space-sm [&_h2]:mt-space-md [&_a]:text-primary [&_a]:underline [&_strong]:text-on-surface">
+      <section>
+        <h2>What GameMeta Is</h2>
+        <p>GameMeta (<a href="https://gamemeta.org">gamemeta.org</a>) is a collection of free, interactive decision guides for video games. The site has <strong>no accounts, no login, no payments, and no user-submitted content</strong>. Every decision tool runs entirely in your browser — your answers are never sent to our servers.</p>
+      </section>
+
+      <section>
+        <h2>What We Collect</h2>
+        <p>We use privacy-focused, aggregate usage analytics (Google Analytics 4) to understand which guides are used and where players get stuck, so we can improve the tools. Analytics events may include:</p>
+        <ul class="list-disc pl-6 flex flex-col gap-space-xs mt-space-xs">
+          <li>Pages visited and approximate time on page</li>
+          <li>Decision-tool events: tool started, questions answered, result type shown (e.g. "Recommended" or "Not Ready")</li>
+          <li>Approximate geographic region (country/city level) and device type</li>
+        </ul>
+        <p class="mt-space-sm"><strong>We never collect:</strong> your in-game answers tied to your identity, game accounts, usernames, IP-address-linked profiles, or any personally identifiable information. Decision answers are processed locally in your browser and discarded when you leave or restart.</p>
+      </section>
+
+      <section>
+        <h2>Cookies</h2>
+        <p>Analytics may set first-party cookies used solely to distinguish approximate usage patterns. The site itself functions fully with cookies disabled.</p>
+      </section>
+
+      <section>
+        <h2>Third Parties</h2>
+        <p>Analytics data is processed by Google Analytics under Google's data processing terms. We do not sell, rent, or share data with advertisers, brokers, or any other third parties.</p>
+      </section>
+
+      <section>
+        <h2>Data Retention & Your Choices</h2>
+        <p>Aggregate analytics are retained for up to 14 months, then deleted automatically. Because we hold no personal data, there is nothing to export or delete on request — but if you have any privacy concern, <a href="/contact/">contact us</a> and we will respond.</p>
+      </section>
+
+      <section>
+        <h2>Changes</h2>
+        <p>If this policy changes materially, we will note the update date above. Continued use of the site after a change means you accept the revised policy.</p>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <p>Privacy questions: <a href="mailto:support@gamemeta.org">support@gamemeta.org</a></p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
