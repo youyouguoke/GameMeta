@@ -3,6 +3,8 @@ import type { APIRoute } from 'astro';
 const pages = [
   '',
   'games/',
+  'tools/',
+  'guides/',
   'games/halloween-the-game/',
   'games/halloween-the-game/escape-decision/',
   'games/halloween-the-game/escapes/',

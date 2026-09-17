@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/layout/Breadcrumb.astro';
+
+const games = [
+  {
+    game: 'Halloween: The Game',
+    href: '/games/halloween-the-game/',
+    items: [
+      { href: '/games/halloween-the-game/escape-decision/', title: 'Escape Decision', desc: 'Answer 5 questions and get an explainable escape recommendation — what to use, why, what you are missing, and what to do next.' },
+    ],
+  },
+  {
+    game: 'Command An Army',
+    href: '/games/command-an-army/',
+    items: [
+      { href: '/games/command-an-army/tools/star-limit/', title: 'Star Limit Calculator', desc: 'Check whether your army fits the limit — deterministic arithmetic, clear over-limit result, and a next step when your army still fails.' },
+      { href: '/games/command-an-army/tools/why-did-my-army-fail/', title: 'Why Did My Army Fail?', desc: 'A quick 5-question checklist to identify what to check next — structured self-diagnosis, not battle-log analysis.' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Decision Tools | GameMeta"
+  description="All GameMeta decision tools by game: Halloween escape decision, Command An Army star limit calculator and failure diagnosis."
+  path="/tools/"
+  active="tools"
+>
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-md">
+    <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Decision Tools' }]} />
+  </div>
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-lg pb-space-xl">
+    <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold mb-space-md">Decision Tools</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant mb-space-lg max-w-2xl leading-[1.7]">
+      Every tool is deterministic — your inputs are checked against auditable rules, and unknown stays unknown. No hidden scores, no AI guesses.
+    </p>
+    {games.map((g) => (
+      <section class="mb-space-xl">
+        <a href={g.href} class="font-headline-md text-headline-md text-on-surface font-semibold hover:text-primary transition-colors">{g.game}</a>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter mt-space-md">
+          {g.items.map((t) => (
+            <a href={t.href} class="rounded-xl bg-surface-container border border-outline-variant p-space-lg hover:bg-surface-hover hover:border-border-strong transition-colors group">
+              <h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold group-hover:text-primary transition-colors">{t.title}</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant mt-2 leading-relaxed">{t.desc}</p>
+              <span class="inline-flex items-center gap-1.5 mt-space-sm font-label-sm text-label-sm text-primary">
+                Open tool
+                <span class="material-symbols-outlined text-[14px] group-hover:translate-x-0.5 transition-transform" aria-hidden="true">arrow_forward</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
