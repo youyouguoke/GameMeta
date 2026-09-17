@@ -78,8 +78,9 @@ describe('What Should I Redeem First?（§13，禁止猜测）', () => {
     expect(r.codes.length).toBeGreaterThanOrEqual(1);
     expect(r.codes).toContain('1MVISITS');
   });
-  it('带注释的争议奖励（credits）不影响最大奖励判定', () => {
+  it('带争议标注的奖励（credits / SORRY）不参与最大奖励判定', () => {
     const r = redeemFirstRecommendation();
     expect(r.codes).not.toContain('credits');
+    expect(r.codes).not.toContain('SORRY');
   });
 });

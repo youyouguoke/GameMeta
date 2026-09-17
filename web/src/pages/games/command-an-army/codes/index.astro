@@ -120,13 +120,16 @@ const evLabel: Record<string, string> = {
     <!-- Expired -->
     <section>
       <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-md">Reported Expired</h2>
-      <div class="rounded-xl bg-surface-container-lowest border border-outline-variant p-space-md flex flex-wrap gap-x-space-lg gap-y-2">
+      <div class="flex flex-col gap-space-sm">
         {expiredCodes.map((c) => (
-          <span class="font-mono text-data-metric text-outline text-[14px] line-through decoration-outline-variant">{c.code}</span>
+          <div class="rounded-xl bg-surface-container-lowest border border-outline-variant p-space-md">
+            <p class="font-mono text-data-metric text-outline text-[14px] line-through decoration-outline-variant">{c.code}</p>
+            {c.note && <p class="font-body-sm text-body-sm text-outline mt-1">{c.note}</p>}
+          </div>
         ))}
       </div>
       <p class="font-body-sm text-body-sm text-outline mt-2">
-        Codes are case-sensitive and one-time per account. A rejected code has simply gone stale — move to the next one.
+        Sources disagree on whether codes are case-sensitive (GamesRadar+/games.gg report they are not; Beebom advises matching capitalization). Copy-paste from the list is the safest approach either way. A rejected code has simply gone stale — move to the next one.
       </p>
     </section>
 
