@@ -20,7 +20,7 @@ interface Props {
 
 const { title, description, path, active, noindex = false, jsonLd = [] } = Astro.props;
 const canonical = new URL(path, Astro.site ?? 'https://gamemeta.org').href;
-const gaId = import.meta.env.PUBLIC_GA_ID ?? 'G-40ND61YETF';
+const gaId = import.meta.env.PUBLIC_GA_ID ?? 'G-94CN9Z2W09'; // GA4 measurement ID（fallback 必须是真实 ID，避免 cron 构建静默发错 property）
 
 const org: JsonLdThing = {
   '@context': 'https://schema.org',
@@ -64,14 +64,14 @@ const jsonLdOutput = [org, website, ...jsonLd];
     <script type="application/ld+json" set:html={JSON.stringify(jsonLdOutput)} />
 
     <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
-    <script is:inline>
+    <script is:inline define:vars={{ gaId }}>
       // 显式挂 window（define:vars IIFE 陷阱：不挂 window.gtag 自定义事件会静默丢失）
       window.dataLayer = window.dataLayer || [];
       window.gtag = function gtag() {
         dataLayer.push(arguments);
       };
       window.gtag('js', new Date());
-      window.gtag('config', 'G-40ND61YETF');
+      window.gtag('config', gaId);
     </script>
   </head>
   <body class="min-h-screen flex flex-col bg-surface-canvas text-on-surface antialiased">
