@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../../components/layout/Breadcrumb.astro';
+import HeroBanner from '../../../../../components/layout/HeroBanner.astro';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gamemeta.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Games', item: 'https://gamemeta.org/games/' },
+      { '@type': 'ListItem', position: 3, name: 'Command An Army', item: 'https://gamemeta.org/games/command-an-army/' },
+      { '@type': 'ListItem', position: 4, name: 'Star Limit', item: 'https://gamemeta.org/games/command-an-army/guides/star-limit/' },
+    ],
+  },
+];
+
+const sections = [
+  {
+    id: 'what',
+    title: 'What is the Star Limit?',
+    body: 'The Star Limit is the budget cap for the army you bring into a match in Command An Army. Every unit has a Star cost; the sum of your selected units must not exceed the current limit. The limit is displayed in game when you build your army — check it there before each match, since balance updates can change unit costs and limits.',
+  },
+  {
+    id: 'how',
+    title: 'How do I check my army against it?',
+    body: 'Add up the Star cost of every unit you selected and compare it to the limit shown in game. Under or equal is valid; over is not deployable. The fastest way is the calculator below — enter the limit and each unit’s cost, and it does the arithmetic for you.',
+  },
+  {
+    id: 'over',
+    title: 'What happens when I am over the limit?',
+    body: 'You need to remove Star value until your total fits. Start by cutting the most expensive units, or swap high-cost units for cheaper ones that serve a similar role. The calculator tells you exactly how many Stars you must cut, which removes the guesswork.',
+  },
+  {
+    id: 'still',
+    title: 'Under the limit but still losing?',
+    body: 'Being under the limit only means your army fits — it does not guarantee it wins. If your army is legal and still fails, run the failure diagnosis for structured next checks instead of guessing.',
+  },
+];
+---
+
+<BaseLayout
+  title="Command An Army Star Limit Guide | GameMeta"
+  description="What the Star Limit is in Command An Army, how to check your army against it, what to do when over the limit, and what to check when you are under it but still losing."
+  path="/games/command-an-army/guides/star-limit/"
+  active="guides"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-md">
+    <Breadcrumb crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Games', href: '/games/' },
+      { label: 'Command An Army', href: '/games/command-an-army/' },
+      { label: 'Star Limit Guide' },
+    ]} />
+  </div>
+
+  <HeroBanner image="/images/bg-army.jpg" compact>
+    <div class="max-w-2xl space-y-space-md">
+      <p class="font-label-sm text-label-sm text-primary">Command An Army · Guide</p>
+      <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold">Star Limit Guide</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
+        The budget cap behind every match — what it is, how to check it, and what to do when your army doesn’t fit.
+      </p>
+    </div>
+  </HeroBanner>
+
+  <div class="max-w-[880px] mx-auto px-margin-mobile lg:px-margin pt-space-2xl pb-space-xl flex flex-col gap-space-xl">
+    {sections.map((s) => (
+      <section>
+        <h2 id={s.id} class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">{s.title}</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">{s.body}</p>
+      </section>
+    ))}
+
+    <section class="rounded-xl bg-surface-container border border-primary-container/30 p-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+      <div>
+        <h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Check your army now</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant mt-1">Deterministic arithmetic, no account access.</p>
+      </div>
+      <a href="../../tools/star-limit/" class="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-surface-tint transition-colors min-h-[52px] shrink-0">
+        Open Calculator
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </section>
+
+    <section class="rounded-xl bg-surface-container border border-outline-variant p-space-lg">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">Scope of this guide</h2>
+      <ul class="flex flex-col gap-2">
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-secondary shrink-0" aria-hidden="true">check</span>Explains how the Star Limit works as a system.</li>
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-secondary shrink-0" aria-hidden="true">check</span>Points to the calculator for exact arithmetic.</li>
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-secondary shrink-0" aria-hidden="true">check</span>Explains what the calculator does not judge (strength, formation, matchup).</li>
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-warning shrink-0" aria-hidden="true">warning</span>GameMeta does not maintain unit databases or hidden pay-to-win tips. If unit costs change in a balance patch, check the limit in game.</li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

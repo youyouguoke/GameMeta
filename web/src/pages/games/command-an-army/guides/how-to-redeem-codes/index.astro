@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../../components/layout/Breadcrumb.astro';
+import HeroBanner from '../../../../../components/layout/HeroBanner.astro';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gamemeta.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Games', item: 'https://gamemeta.org/games/' },
+      { '@type': 'ListItem', position: 3, name: 'Command An Army', item: 'https://gamemeta.org/games/command-an-army/' },
+      { '@type': 'ListItem', position: 4, name: 'Codes Guide', item: 'https://gamemeta.org/games/command-an-army/guides/how-to-redeem-codes/' },
+    ],
+  },
+];
+
+const sections = [
+  {
+    id: 'where',
+    title: 'Where to redeem codes',
+    body: 'In Command An Army, open the Codes entry inside the game interface (typically a “Codes” button in the main or settings menu), enter the code exactly as written — codes are case-sensitive — and confirm. The reward lands immediately on success.',
+  },
+  {
+    id: 'fail',
+    title: 'Why a code might fail',
+    body: 'A rejected code usually means it has expired — codes go stale silently, and public lists update at different speeds. Double-check spelling and capitalization first; if it still fails, the code is almost certainly expired. Wrong game mode or a typo are the other common causes.',
+  },
+  {
+    id: 'how-many',
+    title: 'How many can I redeem?',
+    body: 'Each code is one-time per account. When several active codes are available, redeem all of them — there is no reason to hold back on codes that are currently reported active.',
+  },
+  {
+    id: 'evidence',
+    title: 'How to read GameMeta evidence levels',
+    body: 'GameMeta labels every code: Reported Active means at least one source reports it works but we have not verified it ourselves; Verified means we confirmed it in game; Unknown means the code exists in public lists with no consistent status. Public code sites disagree with each other constantly — verification is the product. When sources conflict, we show the conflict instead of hiding it.',
+  },
+  {
+    id: 'next',
+    title: 'What to do after redeeming',
+    body: 'Codes usually grant Gems. Spend them deliberately — if you want the most impact, spend on things that change what you can field, then use the Star Limit Calculator to check whether your new units actually fit your budget.',
+  },
+];
+---
+
+<BaseLayout
+  title="How to Redeem Command An Army Codes | GameMeta"
+  description="Where to redeem codes in Command An Army, why codes fail, one-time limits, and how to read GameMeta evidence levels on public code lists."
+  path="/games/command-an-army/guides/how-to-redeem-codes/"
+  active="guides"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-md">
+    <Breadcrumb crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Games', href: '/games/' },
+      { label: 'Command An Army', href: '/games/command-an-army/' },
+      { label: 'Codes Guide' },
+    ]} />
+  </div>
+
+  <HeroBanner image="/images/bg-army.jpg" compact>
+    <div class="max-w-2xl space-y-space-md">
+      <p class="font-label-sm text-label-sm text-primary">Command An Army · Guide</p>
+      <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold">Codes Guide</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
+        Where to redeem, why codes fail, and how to read the evidence levels on our codes page.
+      </p>
+    </div>
+  </HeroBanner>
+
+  <div class="max-w-[880px] mx-auto px-margin-mobile lg:px-margin pt-space-2xl pb-space-xl flex flex-col gap-space-xl">
+    {sections.map((s) => (
+      <section>
+        <h2 id={s.id} class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">{s.title}</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">{s.body}</p>
+      </section>
+    ))}
+
+    <section class="rounded-xl bg-surface-container border border-primary-container/30 p-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+      <div>
+        <h2 class="font-headline-md text-headline-md text-on-surface font-semibold">See current codes</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant mt-1">Every code with its evidence status and last-checked date.</p>
+      </div>
+      <a href="../../codes/" class="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-surface-tint transition-colors min-h-[52px] shrink-0">
+        View Codes
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </section>
+  </div>
+</BaseLayout>

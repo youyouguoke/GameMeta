@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/layout/Breadcrumb.astro';
+import HeroBanner from '../../../components/layout/HeroBanner.astro';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gamemeta.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Games', item: 'https://gamemeta.org/games/' },
+      { '@type': 'ListItem', position: 3, name: 'Command An Army', item: 'https://gamemeta.org/games/command-an-army/' },
+    ],
+  },
+];
+
+const tools = [
+  {
+    href: './tools/star-limit/',
+    icon: 'calculate',
+    title: 'Star Limit Calculator',
+    desc: 'Check whether your army fits the current limit — deterministic arithmetic, no unit database required.',
+  },
+  {
+    href: './tools/why-did-my-army-fail/',
+    icon: 'stethoscope',
+    title: 'Why Did My Army Fail?',
+    desc: 'A quick checklist to identify what to check next — structured self-diagnosis, not battle-log analysis.',
+  },
+];
+
+const guides = [
+  { href: './guides/star-limit/', title: 'Star Limit', desc: 'What the limit is, how to check your army against it, and what to do when you are over.' },
+  { href: './guides/how-to-redeem-codes/', title: 'Codes', desc: 'Where to redeem codes in game, and how to read GameMeta evidence levels.' },
+];
+---
+
+<BaseLayout
+  title="Command An Army — Decision Guides & Tools | GameMeta"
+  description="Decision guides and tools for Command An Army: Star Limit Calculator, Why Did My Army Fail? diagnosis, and evidence-leveled codes."
+  path="/games/command-an-army/"
+  active="games"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-md">
+    <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Games', href: '/games/' }, { label: 'Command An Army' }]} />
+  </div>
+
+  <HeroBanner image="/images/bg-army.jpg">
+    <div class="max-w-2xl space-y-space-md">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container/80 backdrop-blur border border-outline-variant text-on-surface-variant">
+          <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+          <span class="font-label-sm text-label-sm">Strategy / Tactical · Live</span>
+        </span>
+      </div>
+      <div class="space-y-space-sm">
+        <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold">Command An Army</h1>
+        <p class="font-headline-sm text-headline-sm text-on-surface-variant">Decision Guides &amp; Tools</p>
+      </div>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
+        Build smarter armies. Understand what went wrong. Make your next move with evidence.
+      </p>
+      <div class="flex flex-wrap gap-space-md pt-space-xs">
+        <a href="./tools/star-limit/" class="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-surface-tint transition-colors min-h-[52px]">
+          Star Limit Calculator
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a href="./tools/why-did-my-army-fail/" class="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-xl bg-surface-container/80 backdrop-blur border border-outline-variant text-on-surface font-headline-sm text-headline-sm font-semibold hover:bg-surface-hover transition-colors min-h-[52px]">
+          Why Did My Army Fail?
+        </a>
+      </div>
+    </div>
+  </HeroBanner>
+
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-2xl pb-space-xl">
+    <!-- Codes 入口（SEO 桥梁，§8 第二部分） -->
+    <section class="mb-space-xl">
+      <div class="rounded-xl bg-surface-container border border-outline-variant p-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-lg">
+        <div class="max-w-xl">
+          <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold">Command An Army Codes</h2>
+          <p class="font-body-lg text-body-lg text-on-surface-variant mt-2">
+            Find currently reported codes and check their evidence status — we show what is verified, what is only reported, and where sources disagree.
+          </p>
+        </div>
+        <a href="./codes/" class="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-surface-tint transition-colors min-h-[52px] shrink-0">
+          View Codes
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Decision Tools -->
+    <section class="mb-space-xl">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-md">Decision Tools</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+        {tools.map((t) => (
+          <a href={t.href} class="rounded-xl bg-surface-container border border-outline-variant p-space-lg hover:bg-surface-hover hover:border-border-strong transition-colors group">
+            <div class="flex items-baseline justify-between mb-space-sm">
+              <span class="material-symbols-outlined text-primary-container text-[22px]" aria-hidden="true">{t.icon}</span>
+            </div>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold group-hover:text-primary transition-colors">{t.title}</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-2 leading-relaxed">{t.desc}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Quick Guides -->
+    <section>
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-md">Quick Guides</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+        {guides.map((g) => (
+          <a href={g.href} class="rounded-xl bg-surface-container border border-outline-variant p-space-md flex items-center justify-between gap-space-md hover:bg-surface-hover hover:border-border-strong transition-colors group">
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold group-hover:text-primary transition-colors">{g.title}</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant mt-1">{g.desc}</p>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0 group-hover:translate-x-0.5 transition-transform" aria-hidden="true">arrow_forward</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    if (typeof window.gtag === 'function') window.gtag('event', 'game_view', { game: 'command-an-army' });
+  </script>
+</BaseLayout>

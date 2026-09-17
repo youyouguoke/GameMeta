@@ -11,6 +11,13 @@ export const ANALYTICS_EVENTS = {
   INSUFFICIENT_INFORMATION: 'escape_insufficient_information',
   BOTH_VIABLE: 'escape_both_viable',
   INPUT_CONFLICT: 'escape_input_conflict',
+  // V1.1 Command An Army（Release §36）：tool_view/tool_start 复用上方既有事件（带 game 属性），其余新增
+  GAME_VIEW: 'game_view',
+  CODES_VIEW: 'codes_view',
+  CODE_COPY: 'code_copy',
+  TOOL_COMPLETE: 'tool_complete',
+  DIAGNOSIS_START: 'diagnosis_start',
+  DIAGNOSIS_COMPLETE: 'diagnosis_complete',
 } as const;
 
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[keyof typeof ANALYTICS_EVENTS];

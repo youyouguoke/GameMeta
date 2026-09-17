@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../../components/layout/Breadcrumb.astro';
+import HeroBanner from '../../../../../components/layout/HeroBanner.astro';
+import ArmyFailDiagnosis from '../../../../../components/diagnosis/ArmyFailDiagnosis';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gamemeta.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Games', item: 'https://gamemeta.org/games/' },
+      { '@type': 'ListItem', position: 3, name: 'Command An Army', item: 'https://gamemeta.org/games/command-an-army/' },
+      { '@type': 'ListItem', position: 4, name: 'Why Did My Army Fail?', item: 'https://gamemeta.org/games/command-an-army/tools/why-did-my-army-fail/' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Why Did My Army Fail? — Command An Army Diagnosis | GameMeta"
+  description="A quick 5-question checklist to identify what to check next after a loss in Command An Army. Deterministic logic, unknowns preserved, structured next check."
+  path="/games/command-an-army/tools/why-did-my-army-fail/"
+  active="games"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-md">
+    <Breadcrumb crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Games', href: '/games/' },
+      { label: 'Command An Army', href: '/games/command-an-army/' },
+      { label: 'Why Did My Army Fail?' },
+    ]} />
+  </div>
+
+  <HeroBanner image="/images/bg-army-tools.jpg" compact>
+    <div class="max-w-2xl space-y-space-md">
+      <p class="font-label-sm text-label-sm text-primary">Command An Army · Tool</p>
+      <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold">Why Did My Army Fail?</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
+        5 questions. Deterministic logic. A structured next check — not a vague “you need a better team.”
+      </p>
+    </div>
+  </HeroBanner>
+
+  <div class="max-w-[880px] mx-auto px-margin-mobile lg:px-margin pt-space-2xl pb-space-xl flex flex-col gap-space-xl">
+    <ArmyFailDiagnosis client:load />
+
+    <section class="rounded-xl bg-surface-container border border-outline-variant p-space-lg">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">Read First</h2>
+      <ul class="flex flex-col gap-2">
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-primary shrink-0" aria-hidden="true">check</span>This is a checklist, not a log analyzer — we don’t access your game data.</li>
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-primary shrink-0" aria-hidden="true">check</span>When uncertain, choose Not sure — the tool does not guess.</li>
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-warning shrink-0" aria-hidden="true">warning</span>Real loss reasons can be complex. This tool produces structured Next Checks — an entry point, not the final answer.</li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

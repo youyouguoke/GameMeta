@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../../components/layout/Breadcrumb.astro';
+import HeroBanner from '../../../../../components/layout/HeroBanner.astro';
+import StarLimitCalculator from '../../../../../components/tools/StarLimitCalculator';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gamemeta.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Games', item: 'https://gamemeta.org/games/' },
+      { '@type': 'ListItem', position: 3, name: 'Command An Army', item: 'https://gamemeta.org/games/command-an-army/' },
+      { '@type': 'ListItem', position: 4, name: 'Star Limit Calculator', item: 'https://gamemeta.org/games/command-an-army/tools/star-limit/' },
+    ],
+  },
+];
+
+const steps = [
+  { title: 'Enter the current Star Limit', desc: 'The limit is shown in game when building your army. Enter that number here — no unit database is used, only your numbers.' },
+  { title: 'Add units with their Star cost', desc: 'List each unit you plan to use and its Star value. You can add or remove rows as you build.' },
+  { title: 'Check the result', desc: 'Valid means your army fits. Over Limit tells you exactly how many Stars you need to cut. If something still fails, run the failure diagnosis.' },
+];
+---
+
+<BaseLayout
+  title="Command An Army Star Limit Calculator | GameMeta"
+  description="Check whether your Command An Army fits the star limit — deterministic arithmetic, clear over-limit result, and a next step when your army still fails."
+  path="/games/command-an-army/tools/star-limit/"
+  active="games"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-md">
+    <Breadcrumb crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Games', href: '/games/' },
+      { label: 'Command An Army', href: '/games/command-an-army/' },
+      { label: 'Star Limit Calculator' },
+    ]} />
+  </div>
+
+  <HeroBanner image="/images/bg-army-tools.jpg" compact>
+    <div class="max-w-2xl space-y-space-md">
+      <p class="font-label-sm text-label-sm text-primary">Command An Army · Tool</p>
+      <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold">Star Limit Calculator</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
+        Enter your Star Limit and each unit’s Star value. We do the arithmetic — you make the call.
+      </p>
+    </div>
+  </HeroBanner>
+
+  <div class="max-w-[880px] mx-auto px-margin-mobile lg:px-margin pt-space-2xl pb-space-xl flex flex-col gap-space-xl">
+    <StarLimitCalculator client:load />
+
+    <section>
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-md">How It Works</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+        {steps.map((s, i) => (
+          <div class="rounded-xl bg-surface-container border border-outline-variant p-space-md">
+            <p class="font-mono text-data-metric text-primary text-[14px] mb-space-xs">{String(i + 1).padStart(2, '0')}</p>
+            <h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">{s.title}</h3>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-2 leading-relaxed">{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="rounded-xl bg-surface-container border border-outline-variant p-space-lg">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">Read First</h2>
+      <ul class="flex flex-col gap-2">
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-primary shrink-0" aria-hidden="true">check</span>Result = Arithmetic only. It does not judge strength, formation, or matchup.</li>
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-primary shrink-0" aria-hidden="true">check</span>Your inputs are processed locally in the browser — nothing is uploaded.</li>
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-warning shrink-0" aria-hidden="true">warning</span>Real failure can still exist even when your army is under the limit. When the result is confusing, run the failure diagnosis.</li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

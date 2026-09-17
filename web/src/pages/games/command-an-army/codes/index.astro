@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../components/layout/Breadcrumb.astro';
+import HeroBanner from '../../../../components/layout/HeroBanner.astro';
+import { codes, expiredCodes, redeemFirstRecommendation, CODE_SOURCES } from '../../../../data/games/command-an-army/codes';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gamemeta.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Games', item: 'https://gamemeta.org/games/' },
+      { '@type': 'ListItem', position: 3, name: 'Command An Army', item: 'https://gamemeta.org/games/command-an-army/' },
+      { '@type': 'ListItem', position: 4, name: 'Codes', item: 'https://gamemeta.org/games/command-an-army/codes/' },
+    ],
+  },
+];
+
+const rec = redeemFirstRecommendation();
+
+const statusStyle: Record<string, string> = {
+  reported_active: 'text-secondary',
+  reported_expired: 'text-outline',
+  unknown: 'text-warning',
+};
+const statusLabel: Record<string, string> = {
+  reported_active: 'Reported Active',
+  reported_expired: 'Reported Expired',
+  unknown: 'Unknown',
+};
+const evLabel: Record<string, string> = {
+  verified: 'Verified',
+  corroborated: 'Corroborated',
+  reported: 'Reported',
+  unknown: 'Unknown',
+};
+---
+
+<BaseLayout
+  title="Command An Army Codes (September 2026) — Evidence-Checked List | GameMeta"
+  description="Command An Army codes with evidence levels: verified vs reported vs unknown, source conflicts flagged, last-verified dates. No unverified list copying."
+  path="/games/command-an-army/codes/"
+  active="games"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-md">
+    <Breadcrumb crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Games', href: '/games/' },
+      { label: 'Command An Army', href: '/games/command-an-army/' },
+      { label: 'Codes' },
+    ]} />
+  </div>
+
+  <HeroBanner image="/images/bg-army.jpg" compact>
+    <div class="max-w-2xl space-y-space-md">
+      <p class="font-label-sm text-label-sm text-primary">Command An Army · Codes</p>
+      <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold">Command An Army Codes</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
+        Currently reported codes, each with its evidence status. Public code lists disagree with each other — so verification itself is the product here.
+      </p>
+    </div>
+  </HeroBanner>
+
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-2xl pb-space-xl flex flex-col gap-space-xl">
+
+    <!-- Redeem First（§13 轻量决策卡，非 Tier List） -->
+    <section class="rounded-xl bg-surface-container border border-primary-container/30 p-space-lg flex flex-col gap-space-sm">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold">What Should I Redeem First?</h2>
+      {rec.kind === 'reported_max' ? (
+        <>
+          <p class="font-body-lg text-body-lg text-on-surface">
+            If you can redeem only one: the highest reported reward is <strong class="text-primary">{rec.reward}</strong> → <strong>{rec.codes.join(' / ')}</strong>
+          </p>
+          <p class="font-body-md text-body-md text-outline">
+            Based on reported rewards only — GameMeta has not independently verified any code yet. When in doubt, redeem all currently reported active codes.
+          </p>
+        </>
+      ) : (
+        <p class="font-body-lg text-body-lg text-on-surface-variant">
+          No reliable priority can be determined from current evidence. Redeem all currently reported active codes when possible.
+        </p>
+      )}
+    </section>
+
+    <!-- Codes 表 -->
+    <section>
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-md">Reported Codes</h2>
+      <div class="flex flex-col gap-space-md">
+        {codes.map((c) => (
+          <article class="rounded-xl bg-surface-container border border-outline-variant p-space-md">
+            <div class="flex flex-wrap items-center justify-between gap-space-md">
+              <div class="min-w-0">
+                <p class="font-mono text-data-metric text-on-surface text-[18px]">{c.code}</p>
+                <p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                  {c.reward ?? 'Reward unknown'}
+                  {c.rewardNote && <span class="text-warning"> — {c.rewardNote}</span>}
+                </p>
+              </div>
+              <button
+                data-code={c.code}
+                class="copy-btn inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-lg bg-surface-container-high border border-outline-variant text-on-surface font-label-sm text-label-sm hover:bg-surface-hover transition-colors shrink-0"
+              >
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">content_copy</span>
+                Copy
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-space-lg gap-y-1 mt-space-sm font-label-sm text-label-sm">
+              <span class={statusStyle[c.status]}>{statusLabel[c.status]}</span>
+              <span class="text-outline">Evidence: {evLabel[c.evidenceLevel]}</span>
+              <span class="text-outline">Last checked: {c.lastVerified}</span>
+            </div>
+            <p class="font-body-sm text-body-sm text-outline mt-1.5">{c.evidence}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Expired -->
+    <section>
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-md">Reported Expired</h2>
+      <div class="rounded-xl bg-surface-container-lowest border border-outline-variant p-space-md flex flex-wrap gap-x-space-lg gap-y-2">
+        {expiredCodes.map((c) => (
+          <span class="font-mono text-data-metric text-outline text-[14px] line-through decoration-outline-variant">{c.code}</span>
+        ))}
+      </div>
+      <p class="font-body-sm text-body-sm text-outline mt-2">
+        Codes are case-sensitive and one-time per account. A rejected code has simply gone stale — move to the next one.
+      </p>
+    </section>
+
+    <!-- Sources -->
+    <section class="border-t border-outline-variant pt-space-lg">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">Sources &amp; Method</h2>
+      <div class="flex flex-col gap-space-sm">
+        {Object.entries(CODE_SOURCES).map(([id, desc]) => (
+          <p class="font-body-md text-body-md text-on-surface-variant"><span class="font-mono text-[13px] text-primary">{id}</span> — {desc}</p>
+        ))}
+        <p class="font-body-md text-body-md text-on-surface-variant">
+          GameMeta does not mark any code "Working" or "Guaranteed" without corresponding evidence (Release §11). When sources disagree, the disagreement is shown on the code itself.
+        </p>
+      </div>
+    </section>
+
+    <!-- SEO → Tool 桥梁（§14） -->
+    <section class="rounded-xl bg-surface-container border border-primary-container/30 p-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+      <div>
+        <h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Got your rewards?</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant mt-1">Now check your army.</p>
+      </div>
+      <a href="../tools/star-limit/" class="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-surface-tint transition-colors min-h-[52px] shrink-0">
+        Check Your Star Limit
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </section>
+  </div>
+
+  <script is:inline define:vars={{}}>
+    // code_copy 事件 + 剪贴板（无框架依赖）
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const code = btn.getAttribute('data-code') || '';
+        if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'code_copy', { game: 'command-an-army', code });
+        }
+        const label = btn.querySelector('span:last-child');
+        const original = label ? label.textContent : '';
+        if (label) label.textContent = 'Copied';
+        setTimeout(() => { if (label) label.textContent = original || 'Copy'; }, 1500);
+      });
+    });
+    if (typeof window.gtag === 'function') window.gtag('event', 'codes_view', { game: 'command-an-army' });
+  </script>
+</BaseLayout>

@@ -4,8 +4,8 @@ import HeroBanner from '../components/layout/HeroBanner.astro';
 ---
 
 <BaseLayout
-  title="GameMeta.org — Decision Guides for Asymmetrical Horror Games"
-  description="Interactive decision guides for asymmetrical horror games. Turn your current in-game situation into a clear, explainable next action."
+  title="GameMeta.org — Decision Guides for Games"
+  description="Interactive decision guides for games. Turn your current in-game situation into a clear, explainable next action — verified escape routes, failure diagnosis, evidence-leveled codes."
   path="/"
   active="games"
 >
@@ -17,13 +17,13 @@ import HeroBanner from '../components/layout/HeroBanner.astro';
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-60"></span>
           <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
         </span>
-        <span class="font-label-sm text-label-sm text-on-surface-variant">Game decision guides</span>
+        <span class="font-label-sm text-label-sm text-on-surface-variant">Decision guides for games</span>
       </span>
       <h1 class="font-headline-xl text-headline-xl sm:text-[3.25rem] sm:leading-[3.75rem] text-on-surface tracking-tight font-semibold">
         Make Better Decisions<br />In-Game
       </h1>
       <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl leading-[1.7]">
-        Interactive decision guides for asymmetrical horror games. Turn your current in-game situation into a clear, explainable next action.
+        Interactive decision guides for games. Turn your current in-game situation into a clear, explainable next action.
       </p>
       <div class="flex flex-wrap items-center gap-space-md pt-space-xs">
         <a href="/games/halloween-the-game/escape-decision/" class="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-surface-tint transition-colors min-h-[52px]">
@@ -57,9 +57,9 @@ import HeroBanner from '../components/layout/HeroBanner.astro';
     </div>
   </section>
 
-  <!-- Games -->
+  <!-- Featured Games（Release §7：双游戏 + 明确数量 + 证据承诺） -->
   <section class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pb-space-xl">
-    <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-md">Games</h2>
+    <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-md">Featured Games</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
       <a href="/games/halloween-the-game/" class="rounded-xl bg-surface-container border border-outline-variant p-space-lg hover:bg-surface-hover hover:border-border-strong transition-colors group">
         <div class="flex items-center justify-between mb-space-sm">
@@ -70,17 +70,29 @@ import HeroBanner from '../components/layout/HeroBanner.astro';
           <span class="font-label-sm text-label-sm text-outline">PATCH 1.0.2</span>
         </div>
         <h3 class="font-headline-md text-headline-md text-on-surface font-semibold group-hover:text-primary transition-colors">Halloween: The Game</h3>
-        <p class="font-body-md text-body-md text-on-surface-variant mt-2">Escape decisions, failure diagnosis, and practical game intelligence.</p>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-2">Asymmetrical horror — escape decisions, failure diagnosis, verified game intelligence.</p>
         <span class="inline-flex items-center gap-1.5 mt-space-sm font-label-sm text-label-sm text-primary">
           Explore decisions
           <span class="material-symbols-outlined text-[14px] group-hover:translate-x-0.5 transition-transform" aria-hidden="true">arrow_forward</span>
         </span>
       </a>
-      <div class="rounded-xl bg-surface-container-lowest border border-outline-variant p-space-lg flex flex-col justify-center">
-        <p class="font-body-md text-body-md text-outline">Coming later</p>
-        <p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Decision tools for more asymmetrical horror games are on the roadmap — guided by real usage data, not speculation.</p>
-      </div>
+      <a href="/games/command-an-army/" class="rounded-xl bg-surface-container border border-outline-variant p-space-lg hover:bg-surface-hover hover:border-border-strong transition-colors group">
+        <div class="flex items-center justify-between mb-space-sm">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-secondary">
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+            LIVE
+          </span>
+          <span class="font-label-sm text-label-sm text-outline">ROBLOX</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface font-semibold group-hover:text-primary transition-colors">Command An Army</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-2">Strategy / tactical — star limit checks, loss diagnosis, evidence-leveled codes.</p>
+        <span class="inline-flex items-center gap-1.5 mt-space-sm font-label-sm text-label-sm text-primary">
+          Explore tools
+          <span class="material-symbols-outlined text-[14px] group-hover:translate-x-0.5 transition-transform" aria-hidden="true">arrow_forward</span>
+        </span>
+      </a>
     </div>
+    <p class="font-body-md text-body-md text-outline mt-space-lg">2 games covered. More are added only when we can maintain the same evidence standard — not before.</p>
   </section>
 
   <!-- How GameMeta Works -->
