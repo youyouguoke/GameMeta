@@ -126,32 +126,32 @@ export const routes: RouteDef[] = [
 
 export const evidence: Evidence[] = [
   {
-    id: 'EV-01', level: 'E2', source: 'Gameplay Reference (multiple corroborating sources)',
+    id: 'EV-01', level: 'E3', source: 'E3 Corroborated — multiple independent reliable sources',
     verifies: 'Storm Cellar opening-tool requirement (Escape Key / Bolt Cutters)',
     patch: '1.0.2', date: '2026-09-16',
   },
   {
-    id: 'EV-02', level: 'E2', source: 'Gameplay Reference (multiple corroborating sources)',
+    id: 'EV-02', level: 'E3', source: 'E3 Corroborated — multiple independent reliable sources',
     verifies: 'Sedan three-item requirement (Repair Kit / Gas Can / Sedan Keys)',
     patch: '1.0.2', date: '2026-09-16',
   },
   {
-    id: 'EV-03', level: 'E2', source: 'Gameplay Reference (multiple corroborating sources)',
+    id: 'EV-03', level: 'E3', source: 'E3 Corroborated — multiple independent reliable sources',
     verifies: 'Outer Gate fuse + opening-tool requirement',
     patch: '1.0.2', date: '2026-09-16',
   },
   {
-    id: 'EV-04', level: 'E3', source: 'Gameplay Reference (single reliable source)',
+    id: 'EV-04', level: 'E4', source: 'E4 Community — single reliable source, not independently verified',
     verifies: 'Police Wagon conditional chain and Police Car conditional mechanics',
     patch: '1.0.2', date: '2026-09-16',
   },
   {
-    id: 'EV-05', level: 'E4', source: 'Community Observation',
+    id: 'EV-05', level: 'E4', source: 'E4 Community — community observation',
     verifies: 'Auxiliary mechanic descriptions for Storm Cellar / Sedan (not decision-critical)',
     patch: '1.0.2', date: '2026-09-16',
   },
   {
-    id: 'EV-06', level: 'E2', source: 'Gameplay Reference (multiple corroborating sources)',
+    id: 'EV-06', level: 'E3', source: 'E3 Corroborated — multiple independent reliable sources',
     verifies: 'Obstacle-clearing prerequisite (vines / wooden boards) before opening Storm Cellar or Outer Gate',
     patch: '1.0.2', date: '2026-09-16',
   },

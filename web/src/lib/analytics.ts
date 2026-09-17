@@ -18,6 +18,8 @@ export const ANALYTICS_EVENTS = {
   TOOL_COMPLETE: 'tool_complete',
   DIAGNOSIS_START: 'diagnosis_start',
   DIAGNOSIS_COMPLETE: 'diagnosis_complete',
+  // V1.2：Guide → Tool 转化（方案 §34 KPI：Guide → Tool CTR）
+  GUIDE_TOOL_CLICK: 'guide_tool_click',
 } as const;
 
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[keyof typeof ANALYTICS_EVENTS];

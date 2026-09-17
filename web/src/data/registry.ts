@@ -1,0 +1,107 @@
+/**
+ * GameMeta 内容节点注册表 — V1.2 §23 核心模型。
+ * 单一 canonical URL + metadata 分类（decision_question/phase/decision_type），
+ * 不再开双重 URL 路径；筛选与标签均读此注册表。
+ * evidenceLevel 为该节点核心主张的最低证据等级（木桶原则）。
+ */
+
+import type { ContentNode } from '../lib/evidence';
+
+export const CONTENT_NODES: ContentNode[] = [
+  {
+    id: 'escape-decision',
+    game: 'halloween-the-game',
+    type: 'tool',
+    url: '/games/halloween-the-game/escape-decision/',
+    decisionQuestion: 'Should I escape now?',
+    phase: 'during',
+    decisionType: 'decide',
+    evidenceLevel: 'E3',
+    lastVerified: '2026-09-16',
+    relatedTools: [],
+    relatedGuides: ['escapes'],
+    nextAction: '/games/halloween-the-game/escapes/',
+  },
+  {
+    id: 'escapes',
+    game: 'halloween-the-game',
+    type: 'reference',
+    url: '/games/halloween-the-game/escapes/',
+    decisionQuestion: 'Which escape routes can I realistically run with what I have?',
+    phase: 'during',
+    evidenceLevel: 'E3',
+    lastVerified: '2026-09-16',
+    relatedTools: ['escape-decision'],
+    relatedGuides: [],
+    nextAction: '/games/halloween-the-game/escape-decision/',
+  },
+  {
+    id: 'star-limit',
+    game: 'command-an-army',
+    type: 'tool',
+    url: '/games/command-an-army/tools/star-limit/',
+    decisionQuestion: 'Is my army within the Star Limit?',
+    phase: 'preparation',
+    decisionType: 'calculate',
+    evidenceLevel: 'E3',
+    lastVerified: '2026-09-17',
+    relatedTools: [],
+    relatedGuides: ['how-to-stay-under-star-limit'],
+    nextAction: '/games/command-an-army/guides/star-limit/',
+  },
+  {
+    id: 'why-did-my-army-fail',
+    game: 'command-an-army',
+    type: 'tool',
+    url: '/games/command-an-army/tools/why-did-my-army-fail/',
+    decisionQuestion: 'What should I check first after losing?',
+    phase: 'after',
+    decisionType: 'diagnose',
+    evidenceLevel: 'E5',
+    lastVerified: '2026-09-17',
+    relatedTools: ['star-limit'],
+    relatedGuides: ['how-to-stay-under-star-limit'],
+    nextAction: null,
+  },
+  {
+    id: 'how-to-stay-under-star-limit',
+    game: 'command-an-army',
+    type: 'guide',
+    url: '/games/command-an-army/guides/star-limit/',
+    decisionQuestion: 'Does my army fit the limit, and what do I change first if not?',
+    phase: 'preparation',
+    evidenceLevel: 'E3',
+    lastVerified: '2026-09-17',
+    relatedTools: ['star-limit'],
+    relatedGuides: [],
+    nextAction: '/games/command-an-army/tools/star-limit/',
+  },
+  {
+    id: 'how-to-redeem-codes',
+    game: 'command-an-army',
+    type: 'guide',
+    url: '/games/command-an-army/guides/how-to-redeem-codes/',
+    decisionQuestion: 'How do I redeem a code in game?',
+    phase: 'during',
+    evidenceLevel: 'E3',
+    lastVerified: '2026-09-17',
+    relatedTools: [],
+    relatedGuides: [],
+    nextAction: '/games/command-an-army/codes/',
+  },
+  {
+    id: 'codes',
+    game: 'command-an-army',
+    type: 'reference',
+    url: '/games/command-an-army/codes/',
+    decisionQuestion: 'Which codes are currently reported active, and what evidence backs each?',
+    phase: 'during',
+    evidenceLevel: 'E3',
+    lastVerified: '2026-09-17',
+    relatedTools: ['star-limit'],
+    relatedGuides: ['how-to-redeem-codes', 'how-to-stay-under-star-limit'],
+    nextAction: '/games/command-an-army/tools/star-limit/',
+  },
+];
+
+export const getNode = (id: string): ContentNode | undefined => CONTENT_NODES.find((n) => n.id === id);

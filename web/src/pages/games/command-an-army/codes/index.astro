@@ -2,7 +2,7 @@
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../../../components/layout/Breadcrumb.astro';
 import HeroBanner from '../../../../components/layout/HeroBanner.astro';
-import { codes, expiredCodes, redeemFirstRecommendation, CODE_SOURCES } from '../../../../data/games/command-an-army/codes';
+import { codes, expiredCodes, redeemFirstRecommendation, redeemNextStep, CODES_LAST_VERIFIED, CODE_SOURCES } from '../../../../data/games/command-an-army/codes';
 
 const jsonLd = [
   {
@@ -30,9 +30,11 @@ const statusLabel: Record<string, string> = {
   unknown: 'Unknown',
 };
 const evLabel: Record<string, string> = {
-  verified: 'Verified',
-  corroborated: 'Corroborated',
-  reported: 'Reported',
+  E1: 'E1 · Official',
+  E2: 'E2 · Verified',
+  E3: 'E3 · Corroborated',
+  E4: 'E4 · Community',
+  E5: 'E5 · Inference',
   unknown: 'Unknown',
 };
 ---
@@ -82,6 +84,38 @@ const evLabel: Record<string, string> = {
           No reliable priority can be determined from current evidence. Redeem all currently reported active codes when possible.
         </p>
       )}
+    </section>
+
+    <!-- Codes → Decision Entry（V1.2 Experiment A，方案 §10）：按奖励类型确定性分流，Unknown 不产推荐 -->
+    <section class="border-t border-outline-variant pt-space-lg flex flex-col gap-space-md">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold">What Should I Check After Redeeming a Code?</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7] max-w-2xl">
+        Codes are not the decision — what you do with the reward is. The next step depends on the reward type, and it is routed deterministically:
+      </p>
+      <div class="grid md:grid-cols-3 gap-space-md">
+        <div class="rounded-xl border border-outline-variant p-space-md flex flex-col gap-space-xs">
+          <p class="font-label-sm text-label-sm text-primary">Resource reward</p>
+          <p class="font-headline-sm text-headline-sm text-on-surface font-semibold">Gems / Gold / Credits</p>
+          <p class="font-body-md text-body-md text-on-surface-variant leading-[1.6]">Feeds army costs. Confirm your army still fits the Star Limit before spending.</p>
+          <a href="../tools/star-limit/" class="mt-auto inline-flex items-center gap-1.5 font-headline-sm text-headline-sm text-primary font-semibold hover:underline pt-2">
+            Open Star Limit Calculator <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+        <div class="rounded-xl border border-outline-variant p-space-md flex flex-col gap-space-xs">
+          <p class="font-label-sm text-label-sm text-primary">Unit-related reward</p>
+          <p class="font-headline-sm text-headline-sm text-on-surface font-semibold">New units</p>
+          <p class="font-body-md text-body-md text-on-surface-variant leading-[1.6]">Changes your roster — re-check that your formation still fits the Star Limit. No dedicated setup tool exists yet; this page does not invent one.</p>
+          <a href="../guides/star-limit/" class="mt-auto inline-flex items-center gap-1.5 font-headline-sm text-headline-sm text-primary font-semibold hover:underline pt-2">
+            Read the Star Limit guide <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+        <div class="rounded-xl border border-outline-variant p-space-md flex flex-col gap-space-xs">
+          <p class="font-label-sm text-label-sm text-outline">Unknown reward</p>
+          <p class="font-headline-sm text-headline-sm text-on-surface-variant font-semibold">No recommendation</p>
+          <p class="font-body-md text-body-md text-on-surface-variant leading-[1.6]">No reliable priority can be determined from the available evidence. Redeem it, then check what actually arrived in game.</p>
+        </div>
+      </div>
+      <p class="font-body-sm text-body-sm text-outline">Routing is deterministic and rule-based — no ranking, no "best code" claims. Codes whose rewards are disputed (e.g. SORRY) fall into the reward type that is confirmed; if nothing is confirmed, they fall into Unknown.</p>
     </section>
 
     <!-- Codes 表 -->
@@ -146,6 +180,7 @@ const evLabel: Record<string, string> = {
         <p class="font-body-md text-body-md text-on-surface-variant">
           New to codes? Read the <a href="../guides/how-to-redeem-codes/" class="text-primary hover:underline">How to Redeem Codes</a> guide.
         </p>
+        <p class="font-body-sm text-body-sm text-outline">Last verified: {CODES_LAST_VERIFIED} · Sources re-checked automatically every Monday (gamemeta-codes-weekly-verify).</p>
       </div>
     </section>
 

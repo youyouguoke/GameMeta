@@ -3,7 +3,7 @@
  * FACT LAYER 与 UI 分离；unknown 是独立状态，不等于 false（PRD §19）。
  */
 
-export type EvidenceLevel = 'E1' | 'E2' | 'E3' | 'E4';
+export type EvidenceLevel = 'E1' | 'E2' | 'E3' | 'E4' | 'E5' | 'unknown';
 
 export interface Evidence {
   id: string;

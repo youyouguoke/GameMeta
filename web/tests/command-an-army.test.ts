@@ -2,7 +2,8 @@
 import { describe, it, expect } from 'vitest';
 import { evaluateStarLimit } from '../src/lib/tools/star-limit';
 import { diagnose } from '../src/lib/diagnosis/army-fail';
-import { redeemFirstRecommendation } from '../src/data/games/command-an-army/codes';
+import { codes, redeemFirstRecommendation, redeemNextStep } from '../src/data/games/command-an-army/codes';
+import { NEXT_CHECK_META } from '../src/lib/diagnosis/army-fail';
 
 const none = { overLimit: 'no', frontlineCollapsed: 'no', objectiveLost: 'no', engagementProblem: 'no', stillUnsure: 'no' } as const;
 
@@ -82,5 +83,49 @@ describe('What Should I Redeem First?（§13，禁止猜测）', () => {
     const r = redeemFirstRecommendation();
     expect(r.codes).not.toContain('credits');
     expect(r.codes).not.toContain('SORRY');
+  });
+});
+
+// ── V1.2 Experiment A：Codes → Decision Entry ──────────────────────────────
+describe('redeemNextStep（方案 §10 确定性分流）', () => {
+  it('资源奖励（Gems/Gold/Credits）→ Star Limit Calculator', () => {
+    const c = codes.find((x) => x.code === 'RELEASE')!;
+    const s = redeemNextStep(c);
+    expect(s.kind).toBe('resource');
+    if (s.kind === 'resource') expect(s.href).toBe('/games/command-an-army/tools/star-limit/');
+  });
+
+  it('奖励未知/缺失 → No recommendation + 方案原文兜底文案', () => {
+    const c = codes.find((x) => x.reward === null)!;
+    const s = redeemNextStep(c);
+    expect(s.kind).toBe('unknown');
+    expect(s.note).toBe('No reliable priority can be determined from the available evidence.');
+  });
+
+  it('当前码表全部落入 resource 或 unknown（无 unit 类奖励）', () => {
+    for (const c of codes) {
+      expect(['resource', 'unknown']).toContain(redeemNextStep(c).kind);
+    }
+  });
+});
+
+// ── V1.2 Evidence Chain：诊断 Next Check 全部挂证据等级 ─────────────────────
+describe('NEXT_CHECK_META 证据链（方案 §4/§13）', () => {
+  it('每个 Next Check 都有 evidenceLevel + evidenceNote', () => {
+    for (const k of ['star_limit', 'frontline_coverage', 'objective_control', 'formation_command', 'insufficient'] as const) {
+      expect(NEXT_CHECK_META[k].evidenceLevel).toBeTruthy();
+      expect(NEXT_CHECK_META[k].evidenceNote.length).toBeGreaterThan(20);
+    }
+  });
+
+  it('frontline/objective/formation 为 E5 Inference 并明示无可靠来源', () => {
+    for (const k of ['frontline_coverage', 'objective_control', 'formation_command'] as const) {
+      expect(NEXT_CHECK_META[k].evidenceLevel).toBe('E5');
+      expect(NEXT_CHECK_META[k].evidenceNote).toMatch(/cannot currently be confirmed from reliable sources/);
+    }
+  });
+
+  it('star_limit 为 E3 Corroborated', () => {
+    expect(NEXT_CHECK_META.star_limit.evidenceLevel).toBe('E3');
   });
 });

@@ -14,7 +14,7 @@
  */
 
 export type CodeStatus = 'reported_active' | 'reported_expired' | 'unknown';
-export type EvidenceLevel = 'verified' | 'corroborated' | 'reported' | 'unknown';
+export type EvidenceLevel = 'E1' | 'E2' | 'E3' | 'E4' | 'E5' | 'unknown';
 
 export interface ArmyCode {
   code: string;
@@ -48,7 +48,7 @@ export const codes: ArmyCode[] = [
     code: 'RELEASE',
     reward: '500 Gems',
     status: 'reported_active',
-    evidenceLevel: 'corroborated',
+    evidenceLevel: 'E3',
     evidence: 'Eight independent sources agree it is active; S1 also reports it listed on the official Roblox game page. Strongest evidence short of in-game verification.',
     lastVerified: '2026-09-17',
     sources: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'],
@@ -58,7 +58,7 @@ export const codes: ArmyCode[] = [
     reward: '1,000 Gems',
     rewardNote: 'Reward disputed — S4/S2/S5 report 1,000 Gems, S7 reports 500 Gems. Actual amount verify in game.',
     status: 'reported_active',
-    evidenceLevel: 'corroborated',
+    evidenceLevel: 'E3',
     evidence: 'Active status agreed by S2, S4, S5 and S7; only the reward amount conflicts.',
     lastVerified: '2026-09-17',
     sources: ['S2', 'S4', 'S5', 'S7'],
@@ -67,7 +67,7 @@ export const codes: ArmyCode[] = [
     code: 'WAR',
     reward: '500 Gems',
     status: 'reported_active',
-    evidenceLevel: 'corroborated',
+    evidenceLevel: 'E3',
     evidence: 'Six independent sources agree (S1-S8 subset).',
     lastVerified: '2026-09-17',
     sources: ['S1', 'S2', 'S3', 'S4', 'S6', 'S7'],
@@ -76,7 +76,7 @@ export const codes: ArmyCode[] = [
     code: 'OPTIMIZE',
     reward: '700 Gems',
     status: 'reported_active',
-    evidenceLevel: 'corroborated',
+    evidenceLevel: 'E3',
     evidence: 'S2, S4 and S7 agree.',
     lastVerified: '2026-09-17',
     sources: ['S2', 'S4', 'S7'],
@@ -85,7 +85,7 @@ export const codes: ArmyCode[] = [
     code: 'SHIELDBREAKER',
     reward: '700 Gems',
     status: 'reported_active',
-    evidenceLevel: 'corroborated',
+    evidenceLevel: 'E3',
     evidence: 'S2 (marked NEW 09-14), S4 and S7 agree.',
     lastVerified: '2026-09-17',
     sources: ['S2', 'S4', 'S7'],
@@ -94,7 +94,7 @@ export const codes: ArmyCode[] = [
     code: 'CONQUER',
     reward: '500 Gems',
     status: 'reported_active',
-    evidenceLevel: 'corroborated',
+    evidenceLevel: 'E3',
     evidence: 'S2 and S4 agree; total of S5\'s six-code list (3,900 Gems) is consistent with it.',
     lastVerified: '2026-09-17',
     sources: ['S2', 'S4', 'S5'],
@@ -103,7 +103,7 @@ export const codes: ArmyCode[] = [
     code: '1MVISITS',
     reward: '1,000 Gems',
     status: 'reported_active',
-    evidenceLevel: 'reported',
+    evidenceLevel: 'E4',
     evidence: 'Single source (S1, "widely reported working"); absent from all other lists — could not be corroborated.',
     lastVerified: '2026-09-17',
     sources: ['S1'],
@@ -113,7 +113,7 @@ export const codes: ArmyCode[] = [
     reward: '1,000 Gems',
     rewardNote: 'Reward disputed — S1 says sources disagree on the exact amount. Verify in game.',
     status: 'reported_active',
-    evidenceLevel: 'reported',
+    evidenceLevel: 'E4',
     evidence: 'Single source (S1) with an internally disputed reward.',
     lastVerified: '2026-09-17',
     sources: ['S1'],
@@ -123,7 +123,7 @@ export const codes: ArmyCode[] = [
     reward: null,
     rewardNote: 'Reward amount not published by the source.',
     status: 'reported_active',
-    evidenceLevel: 'reported',
+    evidenceLevel: 'E4',
     evidence: 'Single source (S2) lists the code without a reward amount.',
     lastVerified: '2026-09-17',
     sources: ['S2'],
@@ -163,4 +163,42 @@ export function redeemFirstRecommendation(): { kind: 'reported_max'; reward: str
   const max = Math.max(...reported.map((c) => toValue(c.reward!)));
   const top = reported.filter((c) => toValue(c.reward!) === max);
   return { kind: 'reported_max', reward: top[0].reward!, codes: top.map((c) => c.code) };
+}
+
+/** 全量证据复核基准日（gamemeta-codes-weekly-verify cron 每周一更新） */
+export const CODES_LAST_VERIFIED = '2026-09-17';
+
+/**
+ * Codes → Decision Entry（V1.2 Experiment A，方案 §10）。
+ * 按奖励类型确定性分流；Unknown 不产推荐。
+ * 不写 "use this code first because it is the best" 类无依据文案。
+ */
+export type RewardNextStep =
+  | { kind: 'resource'; title: string; href: string; note: string }
+  | { kind: 'unit'; title: string; href: null; note: string }
+  | { kind: 'unknown'; title: 'No recommendation'; note: string };
+
+export function redeemNextStep(code: ArmyCode): RewardNextStep {
+  const r = code.reward ?? '';
+  if (/gems|gold|credits/i.test(r)) {
+    return {
+      kind: 'resource',
+      title: 'Check the Star Limit',
+      href: '/games/command-an-army/tools/star-limit/',
+      note: 'Resource rewards feed army costs. Confirm your current army still fits the Star Limit before spending them on units.',
+    };
+  }
+  if (/unit|soldier|troop/i.test(r)) {
+    return {
+      kind: 'unit',
+      title: 'Check your army setup',
+      href: null,
+      note: 'A unit-related reward changes your roster. Re-check that your formation still fits the Star Limit. No dedicated setup tool exists yet — this page does not invent one.',
+    };
+  }
+  return {
+    kind: 'unknown',
+    title: 'No recommendation',
+    note: 'No reliable priority can be determined from the available evidence.',
+  };
 }

@@ -110,7 +110,7 @@ const jsonLd = [
 
     <section class="border-t border-outline-variant pt-space-lg mb-space-xl">
       <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">Evidence Ledger</h2>
-      <p class="font-body-lg text-body-lg text-on-surface-variant mb-space-md">Items and routes reference these sources. Evidence levels: E1 official documentation · E2 official stream/footage · E3 multiple independent players · E4 single community source.</p>
+      <p class="font-body-lg text-body-lg text-on-surface-variant mb-space-md">Items and routes reference these sources. Evidence levels (V1.2 taxonomy): E1 official · E2 GameMeta-verified · E3 multiple independent sources · E4 single community source · E5 GameMeta inference (flagged) · Unknown never enters rules.</p>
       <div class="flex flex-col gap-space-sm">
         {evidence.map((e) => {
           const ev = getEvidence(e.id)!;

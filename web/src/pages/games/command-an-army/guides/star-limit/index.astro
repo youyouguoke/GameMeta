@@ -11,38 +11,15 @@ const jsonLd = [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gamemeta.org/' },
       { '@type': 'ListItem', position: 2, name: 'Games', item: 'https://gamemeta.org/games/' },
       { '@type': 'ListItem', position: 3, name: 'Command An Army', item: 'https://gamemeta.org/games/command-an-army/' },
-      { '@type': 'ListItem', position: 4, name: 'Star Limit', item: 'https://gamemeta.org/games/command-an-army/guides/star-limit/' },
+      { '@type': 'ListItem', position: 4, name: 'How to Stay Under the Star Limit', item: 'https://gamemeta.org/games/command-an-army/guides/star-limit/' },
     ],
-  },
-];
-
-const sections = [
-  {
-    id: 'what',
-    title: 'What is the Star Limit?',
-    body: 'The Star Limit is the budget cap for the army you bring into a match in Command An Army. Every unit has a Star cost; the sum of your selected units must not exceed the current limit. The limit is displayed in game when you build your army — check it there before each match, since balance updates can change unit costs and limits.',
-  },
-  {
-    id: 'how',
-    title: 'How do I check my army against it?',
-    body: 'Add up the Star cost of every unit you selected and compare it to the limit shown in game. Under or equal is valid; over is not deployable. The fastest way is the calculator below — enter the limit and each unit’s cost, and it does the arithmetic for you.',
-  },
-  {
-    id: 'over',
-    title: 'What happens when I am over the limit?',
-    body: 'You need to remove Star value until your total fits. Start by cutting the most expensive units, or swap high-cost units for cheaper ones that serve a similar role. The calculator tells you exactly how many Stars you must cut, which removes the guesswork.',
-  },
-  {
-    id: 'still',
-    title: 'Under the limit but still losing?',
-    body: 'Being under the limit only means your army fits — it does not guarantee it wins. If your army is legal and still fails, run the failure diagnosis for structured next checks instead of guessing.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Command An Army Star Limit Guide | GameMeta"
-  description="What the Star Limit is in Command An Army, how to check your army against it, what to do when over the limit, and what to check when you are under it but still losing."
+  title="How to Stay Under the Star Limit — Command An Army Decision Guide | GameMeta"
+  description="A decision guide for Command An Army: how to decide whether your army fits the Star Limit, what to change when it does not, and what this constraint can and cannot tell you about winning. Evidence-graded."
   path="/games/command-an-army/guides/star-limit/"
   active="guides"
   jsonLd={jsonLd}
@@ -52,47 +29,140 @@ const sections = [
       { label: 'Home', href: '/' },
       { label: 'Games', href: '/games/' },
       { label: 'Command An Army', href: '/games/command-an-army/' },
-      { label: 'Star Limit Guide' },
+      { label: 'How to Stay Under the Star Limit' },
     ]} />
   </div>
 
   <HeroBanner image="/images/bg-army.jpg" compact>
     <div class="max-w-2xl space-y-space-md">
-      <p class="font-label-sm text-label-sm text-primary">Command An Army · Guide</p>
-      <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold">Star Limit Guide</h1>
+      <div class="flex flex-wrap gap-2">
+        <span class="rounded-full border border-primary-container/40 px-3 py-1 font-label-sm text-label-sm text-primary">Preparation</span>
+        <span class="rounded-full border border-primary-container/40 px-3 py-1 font-label-sm text-label-sm text-primary">Decision</span>
+        <span class="rounded-full border border-outline-variant px-3 py-1 font-label-sm text-label-sm text-on-surface-variant">Command An Army</span>
+      </div>
+      <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold">How to Stay Under the Star Limit</h1>
       <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
-        The budget cap behind every match — what it is, how to check it, and what to do when your army doesn’t fit.
+        The budget cap behind every match — when this decision matters, how to make it, and exactly what it can and cannot tell you.
       </p>
     </div>
   </HeroBanner>
 
   <div class="max-w-[880px] mx-auto px-margin-mobile lg:px-margin pt-space-2xl pb-space-xl flex flex-col gap-space-xl">
-    {sections.map((s) => (
-      <section>
-        <h2 id={s.id} class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">{s.title}</h2>
-        <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">{s.body}</p>
-      </section>
-    ))}
 
+    <!-- 1 · Quick Answer -->
+    <section>
+      <h2 id="quick" class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">1 · Quick Answer</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
+        This guide does not choose your army for you. It answers one decision question: <strong class="text-on-surface">does my current army fit the Star Limit, and if not, what do I change first?</strong> Sum the Star cost of every unit you selected. Under or equal to the limit shown in game → your army is legal, deploy it. Over → cut or swap units until it fits, starting with the most expensive. That is the whole rule; everything below explains when and why to apply it.
+      </p>
+    </section>
+
+    <!-- 2 · When This Decision Matters -->
+    <section>
+      <h2 id="when" class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">2 · When This Decision Matters</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
+        Only at one moment: <strong class="text-on-surface">after you have picked units and before you deploy.</strong> It is a preparation-phase gate, not a mid-match call. It also matters again after every balance update — unit costs and limits can change, and an army that fit last week may not fit today. If you are mid-match or already lost, this guide is not the right tool; use the failure diagnosis instead.
+      </p>
+    </section>
+
+    <!-- 3 · Decision Flow -->
+    <section>
+      <h2 id="flow" class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">3 · Decision Flow</h2>
+      <div class="rounded-xl border border-outline-variant p-space-lg flex flex-col gap-space-sm font-body-md text-body-md">
+        <div class="flex items-start gap-3"><span class="font-mono text-[13px] text-primary shrink-0 mt-0.5 w-20">START</span><span class="text-on-surface">Your units are selected; the limit is shown in game.</span></div>
+        <div class="flex items-start gap-3"><span class="font-mono text-[13px] text-primary shrink-0 mt-0.5 w-20">SUM</span><span class="text-on-surface">Add every unit's Star cost: total = cost₁ + cost₂ + …</span></div>
+        <div class="flex items-start gap-3"><span class="font-mono text-[13px] text-primary shrink-0 mt-0.5 w-20">CHECK</span><span class="text-on-surface">Is total ≤ limit?</span></div>
+        <div class="flex items-start gap-3"><span class="font-mono text-[13px] text-secondary shrink-0 mt-0.5 w-20">YES</span><span class="text-on-surface">Army is legal. Deploy. The limit question is closed — strength is a different question (see section 8).</span></div>
+        <div class="flex items-start gap-3"><span class="font-mono text-[13px] text-warning shrink-0 mt-0.5 w-20">NO</span><span class="text-on-surface">Cut the most expensive unit first, or swap a high-cost unit for a cheaper one serving a similar role.</span></div>
+        <div class="flex items-start gap-3"><span class="font-mono text-[13px] text-primary shrink-0 mt-0.5 w-20">LOOP</span><span class="text-on-surface">Re-sum after each change. Repeat until total ≤ limit.</span></div>
+        <div class="flex items-start gap-3"><span class="font-mono text-[13px] text-outline shrink-0 mt-0.5 w-20">END</span><span class="text-on-surface">Legal army, or you run the calculator to see exactly how many Stars to cut.</span></div>
+      </div>
+      <p class="font-body-md text-body-md text-outline mt-space-sm">The flow is deterministic: same inputs, same answer, every time. No ranking, no "best army".</p>
+    </section>
+
+    <!-- 4 · Why This Decision Works -->
+    <section>
+      <h2 id="why" class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">4 · Why This Decision Works</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
+        The rule works because it checks a <strong class="text-on-surface">hard constraint before soft factors</strong>. An over-limit army is not deployable (or starts at a structural disadvantage — sources describe it as a cap, check the exact behavior in game), so no judgment about strength, formation, or matchup matters until the constraint is satisfied. Ordering decisions by "eliminate hard failures first" is not a game insight — it is how constraint checking works everywhere. That is why this is the first check in the failure diagnosis tool as well.
+      </p>
+    </section>
+
+    <!-- 5 · Game Mechanism / Background -->
+    <section>
+      <h2 id="mechanism" class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">5 · Game Mechanism / Background</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
+        The Star Limit is the budget cap for the army you bring into a match in Command An Army. Every unit has a Star cost; the sum of your selected units must not exceed the current limit. The limit and each unit's cost are displayed in game while you build your army. Treat the in-game display as the authoritative number — secondary sources disagree or go stale after balance patches, and GameMeta does not maintain a unit-cost database.
+      </p>
+    </section>
+
+    <!-- 6 · Evidence -->
+    <section>
+      <h2 id="evidence" class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">6 · Evidence</h2>
+      <div class="rounded-xl border border-outline-variant divide-y divide-outline-variant">
+        <div class="p-space-md flex flex-col gap-1">
+          <p class="font-headline-sm text-headline-sm text-on-surface font-semibold">Claim: a Star Limit budget mechanic exists</p>
+          <p class="font-body-md text-body-md text-on-surface-variant leading-[1.6]">Graded <span class="font-mono text-[13px] text-primary">E3 · Corroborated</span> — described consistently by multiple independent game guides. Not GameMeta-verified in game.</p>
+        </div>
+        <div class="p-space-md flex flex-col gap-1">
+          <p class="font-headline-sm text-headline-sm text-on-surface font-semibold">Claim: the exact limit value and unit costs</p>
+          <p class="font-body-md text-body-md text-on-surface-variant leading-[1.6]">Graded <span class="font-mono text-[13px] text-primary">E1 · Official</span> — the in-game build screen itself. This guide deliberately does not restate numbers that the game displays authoritatively and patches can change.</p>
+        </div>
+        <div class="p-space-md flex flex-col gap-1">
+          <p class="font-headline-sm text-headline-sm text-on-surface font-semibold">Claim: the sum-and-compare procedure</p>
+          <p class="font-body-md text-body-md text-on-surface-variant leading-[1.6]">Not a game fact — pure arithmetic over values you provide. Carries no evidence risk.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · Common Misinterpretations -->
+    <section>
+      <h2 id="misreadings" class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">7 · Common Misinterpretations</h2>
+      <ul class="flex flex-col gap-space-sm">
+        <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[18px] mt-0.5 text-warning shrink-0" aria-hidden="true">close</span><span class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]"><strong class="text-on-surface">"Under the limit means my army is strong."</strong> No. Legal ≠ good. The limit only gates deployability; it says nothing about unit quality, synergy, formation, or matchup.</span></li>
+        <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[18px] mt-0.5 text-warning shrink-0" aria-hidden="true">close</span><span class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]"><strong class="text-on-surface">"I should spend every Star available."</strong> Unverified. Whether a full-budget army outperforms a cheaper one is a claim no reliable source currently supports here — so GameMeta does not make it.</span></li>
+        <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[18px] mt-0.5 text-warning shrink-0" aria-hidden="true">close</span><span class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]"><strong class="text-on-surface">"The calculator judges my army."</strong> It does one comparison: total ≤ limit. It will not tell you what to cut beyond cost, and it never ranks units.</span></li>
+      </ul>
+    </section>
+
+    <!-- 8 · What This Guide Cannot Tell You -->
+    <section>
+      <h2 id="limits" class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">8 · What This Guide Cannot Tell You</h2>
+      <ul class="flex flex-col gap-2">
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-outline shrink-0" aria-hidden="true">remove</span>Which units are strong, or which to cut for reasons other than cost.</li>
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-outline shrink-0" aria-hidden="true">remove</span>Formation, positioning, or command timing — formation impact on battle outcomes cannot currently be confirmed from reliable sources.</li>
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-outline shrink-0" aria-hidden="true">remove</span>Exact numeric limits or unit costs after a balance patch — check the in-game build screen.</li>
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-outline shrink-0" aria-hidden="true">remove</span>Why you lost a specific match. For that, use the failure diagnosis — it structures what you observed without pretending to know the cause.</li>
+      </ul>
+    </section>
+
+    <!-- 9 · Related Tool -->
     <section class="rounded-xl bg-surface-container border border-primary-container/30 p-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md">
       <div>
-        <h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Check your army now</h2>
-        <p class="font-body-lg text-body-lg text-on-surface-variant mt-1">Deterministic arithmetic, no account access.</p>
+        <h2 class="font-headline-md text-headline-md text-on-surface font-semibold">9 · Related Tool</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant mt-1 max-w-md">Star Limit Calculator — deterministic arithmetic over the limit and costs you enter. No account access, no rankings.</p>
       </div>
-      <a href="../../tools/star-limit/" class="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-surface-tint transition-colors min-h-[52px] shrink-0">
+      <a href="../../tools/star-limit/" data-cta="guide-to-tool" class="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-surface-tint transition-colors min-h-[52px] shrink-0">
         Open Calculator
         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
       </a>
     </section>
 
-    <section class="rounded-xl bg-surface-container border border-outline-variant p-space-lg">
-      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">Scope of this guide</h2>
-      <ul class="flex flex-col gap-2">
-        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-secondary shrink-0" aria-hidden="true">check</span>Explains how the Star Limit works as a system.</li>
-        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-secondary shrink-0" aria-hidden="true">check</span>Points to the calculator for exact arithmetic.</li>
-        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-secondary shrink-0" aria-hidden="true">check</span>Explains what the calculator does not judge (strength, formation, matchup).</li>
-        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-warning shrink-0" aria-hidden="true">warning</span>GameMeta does not maintain unit databases or hidden pay-to-win tips. If unit costs change in a balance patch, check the limit in game.</li>
-      </ul>
+    <!-- 10 · Sources / Last Verified -->
+    <section class="border-t border-outline-variant pt-space-lg">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">10 · Sources / Last Verified</h2>
+      <div class="flex flex-col gap-space-sm">
+        <p class="font-body-md text-body-md text-on-surface-variant leading-[1.6]"><span class="font-mono text-[13px] text-primary">E1</span> — In-game build screen (unit costs and limit display). Authoritative; re-check after patches.</p>
+        <p class="font-body-md text-body-md text-on-surface-variant leading-[1.6]"><span class="font-mono text-[13px] text-primary">E3</span> — Multiple independent game guides describing the Star Limit mechanic (same guide ecosystem listed on the <a href="../../codes/" class="text-primary hover:underline">Codes page</a> source ledger).</p>
+        <p class="font-body-md text-body-md text-on-surface-variant leading-[1.6]"><span class="font-mono text-[13px] text-primary">n/a</span> — Arithmetic procedure; no factual claim.</p>
+        <p class="font-body-sm text-body-sm text-outline">Last verified: Sep 17, 2026 · Guide re-reviewed whenever the codes source ledger is re-checked (weekly, automated).</p>
+      </div>
     </section>
   </div>
+
+  <script is:inline>
+    document.querySelector('[data-cta="guide-to-tool"]')?.addEventListener('click', () => {
+      if (typeof window.gtag === 'function') window.gtag('event', 'guide_tool_click', { game: 'command-an-army', guide: 'star-limit', to: '/games/command-an-army/tools/star-limit/' });
+    });
+  </script>
 </BaseLayout>

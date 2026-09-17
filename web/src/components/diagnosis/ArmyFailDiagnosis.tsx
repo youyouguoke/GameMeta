@@ -142,6 +142,9 @@ export default function ArmyFailDiagnosis() {
           <p className="font-body-md text-body-md text-outline">Based on your answer: “{r.basedOn.question}” → Yes</p>
         )}
         <p className="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">{meta.whyPrefix}</p>
+        <p className={`font-body-sm text-body-sm leading-[1.6] border-l-2 pl-3 ${meta.evidenceLevel === 'E5' ? 'border-tertiary/60 text-on-surface-variant' : 'border-outline-variant text-outline'}`}>
+          {meta.evidenceNote}
+        </p>
         {r.checks.length > 0 && (
           <ul className="flex flex-col gap-1.5 mt-1">
             {r.checks.map((c) => (
