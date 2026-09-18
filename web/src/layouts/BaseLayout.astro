@@ -66,6 +66,8 @@ const jsonLdOutput = [org, website, ...jsonLd];
     <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
     <!-- Plausible（self-hosted, shipsolo） -->
     <script defer data-domain="gamemeta.org" src="https://plausible.shipsolo.io/js/script.js"></script>
+    <!-- Feedback Hub widget（自托管；主题 obsidian-telemetry 与站点色板一致） -->
+    <script defer src="https://feedback-hub.youyouguoke.workers.dev/widget.js" data-site-id="gamemeta"></script>
     <script is:inline define:vars={{ gaId }}>
       // 显式挂 window（define:vars IIFE 陷阱：不挂 window.gtag 自定义事件会静默丢失）
       window.dataLayer = window.dataLayer || [];
