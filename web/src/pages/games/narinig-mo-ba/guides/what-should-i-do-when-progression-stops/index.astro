@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../../components/layout/Breadcrumb.astro';
+import HeroBanner from '../../../../../components/layout/HeroBanner.astro';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gamemeta.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Games', item: 'https://gamemeta.org/games/' },
+      { '@type': 'ListItem', position: 3, name: 'Narinig Mo Ba?', item: 'https://gamemeta.org/games/narinig-mo-ba/' },
+      { '@type': 'ListItem', position: 4, name: 'What Should I Do When Progression Stops?', item: 'https://gamemeta.org/games/narinig-mo-ba/guides/what-should-i-do-when-progression-stops/' },
+    ],
+  },
+];
+
+const gates = [
+  { q: 'Current interaction complete?', hint: 'Order handed over, price handled, change returned.' },
+  { q: 'Dialogue complete?', hint: 'Text, animation, and audio fully finished — no rapid clicking.' },
+  { q: 'Latest request complete?', hint: 'Right item, price checked, payment and change handled.' },
+  { q: 'Recent event triggered?', hint: 'Give the scene transition a moment; quiet scenes are often the game changing tone.' },
+];
+---
+
+<BaseLayout
+  title="What Should I Do When Progression Stops in Narinig Mo Ba? | GameMeta"
+  description="Narinig Mo Ba? stuck or not progressing? Check the current interaction, dialogue state, latest request, and recent transition before assuming the game is broken — with evidence levels and version notes (v1.1.1 softlock fix)."
+  path="/games/narinig-mo-ba/guides/what-should-i-do-when-progression-stops/"
+  active="guides"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-md">
+    <Breadcrumb crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Games', href: '/games/' },
+      { label: 'Narinig Mo Ba?', href: '/games/narinig-mo-ba/' },
+      { label: 'What Should I Do When Progression Stops?' },
+    ]} />
+  </div>
+
+  <HeroBanner image="/images/bg-nmb.jpg" compact>
+    <div class="max-w-2xl space-y-space-md">
+      <div class="flex flex-wrap gap-2">
+        <span class="rounded-full border border-primary-container/40 px-3 py-1 font-label-sm text-label-sm text-primary">During</span>
+        <span class="rounded-full border border-primary-container/40 px-3 py-1 font-label-sm text-label-sm text-primary">Recovery</span>
+        <span class="rounded-full border border-outline-variant px-3 py-1 font-label-sm text-label-sm text-on-surface-variant">Narinig Mo Ba?</span>
+      </div>
+      <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold">What Should I Do When Progression Stops?</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">Four gates to check before concluding the game is stuck — and the version note that matters.</p>
+    </div>
+  </HeroBanner>
+
+  <div class="max-w-[880px] mx-auto px-margin-mobile lg:px-margin pt-space-2xl pb-space-xl flex flex-col gap-space-xl">
+
+    <!-- 1 Quick Answer -->
+    <section>
+      <h2 id="quick" class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">1 · Quick Answer</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
+        Don't immediately assume the game is stuck. First check the current interaction, dialogue state,
+        latest request, and recent transition — in that order. Most "stuck" reports in story games mean the
+        current interaction has not finished, and Narinig Mo Ba?'s scenes advance on completed conversations.
+      </p>
+    </section>
+
+    <!-- 2 Decision Flow -->
+    <section>
+      <h2 id="flow" class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">2 · The Decision Flow</h2>
+      <div class="rounded-xl border border-outline-variant p-space-lg flex flex-col gap-space-sm">
+        {gates.map((g, i) => (
+          <>
+            {i > 0 && <div class="flex justify-center" aria-hidden="true"><span class="material-symbols-outlined text-outline text-[18px]">arrow_downward</span></div>}
+            <div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-space-md">
+              <p class="font-headline-sm text-headline-sm text-on-surface font-semibold">{i + 1}. {g.q}</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">{g.hint}</p>
+            </div>
+          </>
+        ))}
+        <div class="flex justify-center" aria-hidden="true"><span class="material-symbols-outlined text-outline text-[18px]">arrow_downward</span></div>
+        <div class="rounded-lg bg-surface-container border border-primary-container/30 p-space-md">
+          <p class="font-headline-sm text-headline-sm text-on-surface font-semibold">Still no progress?</p>
+          <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Check for known version-specific issues (see Version Notes below), then re-run the gates once more while letting the scene play without clicking.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Why These Checks Matter -->
+    <section>
+      <h2 id="why" class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">3 · Why These Checks Matter</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
+        Narinig Mo Ba? presents itself as a cozy sari-sari store simulator, but it is a story-driven visual
+        novel (E1 — official description). Its progression runs on a small set of structures:
+      </p>
+      <ul class="flex flex-col gap-2 mt-space-sm">
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-primary shrink-0" aria-hidden="true">chevron_right</span><strong class="text-on-surface shrink-0">Interaction structure.</strong>Each customer visit is a self-contained transaction: request → item → price → counter → payment/change. An open transaction blocks the scene. (E3)</li>
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-primary shrink-0" aria-hidden="true">chevron_right</span><strong class="text-on-surface shrink-0">Dialogue progression.</strong>Scenes advance on conversation completion; clicking through text early can leave a scene half-finished. (E3)</li>
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-primary shrink-0" aria-hidden="true">chevron_right</span><strong class="text-on-surface shrink-0">Customer requests.</strong>Change-making is intentional design, not a bug — overpayment is part of the transaction. (E3)</li>
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-primary shrink-0" aria-hidden="true">chevron_right</span><strong class="text-on-surface shrink-0">Transitions.</strong>When the routine is complete, the next story beat needs room to trigger. (E3)</li>
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-primary shrink-0" aria-hidden="true">chevron_right</span><strong class="text-on-surface shrink-0">Known bugs.</strong>It shipped as a 4-day jam entry (E1); progression bugs are possible, and one late-story softlock was real enough to fix in v1.1.1. (E1)</li>
+      </ul>
+    </section>
+
+    <!-- 4 Evidence -->
+    <section>
+      <h2 id="evidence" class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">4 · Evidence</h2>
+      <div class="rounded-xl border border-outline-variant divide-y divide-outline-variant">
+        <div class="p-space-md">
+          <p class="font-headline-sm text-headline-sm text-on-surface font-semibold">Game structure (store sim / visual novel, story-driven)</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1"><span class="font-mono text-[13px] text-primary">E1</span> — Official itch.io description and tags. Verified 2026-09-17.</p>
+        </div>
+        <div class="p-space-md">
+          <p class="font-headline-sm text-headline-sm text-on-surface font-semibold">Interaction / dialogue / request / transition checks for stuck scenes</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1"><span class="font-mono text-[13px] text-primary">E3</span> — Corroborated across independent walkthroughs grounded in official itch.io comments. No official progression manual exists, so these cannot be E1/E2.</p>
+        </div>
+        <div class="p-space-md">
+          <p class="font-headline-sm text-headline-sm text-on-surface font-semibold">Controls (click take/place, hold return, right-click price, edge-look)</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1"><span class="font-mono text-[13px] text-primary">E3</span> — Community-documented, consistent across guides; the developer has not published a formal controls manual.</p>
+        </div>
+        <div class="p-space-md">
+          <p class="font-headline-sm text-headline-sm text-on-surface font-semibold">v1.1.1 fixed a late-story softlock; v1.1.0 added official touchscreen support</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1"><span class="font-mono text-[13px] text-primary">E1</span> — Official devlog, 2026-09-17.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Version Notes -->
+    <section>
+      <h2 id="version" class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">5 · Version Notes</h2>
+      <div class="rounded-xl bg-surface-container border border-primary-container/30 p-space-md flex flex-col gap-2">
+        <p class="font-body-md text-body-md text-on-surface"><span class="font-mono text-[13px] text-primary">v1.1.1 · 2026-09-17</span> — Small bugfix that fixes a softlock towards the end of the story. If the game stopped progressing near the ending, refresh the itch.io page to pull the updated browser build. (E1)</p>
+        <p class="font-body-md text-body-md text-on-surface"><span class="font-mono text-[13px] text-primary">v1.1.0 · 2026-09-17</span> — Official and improved touchscreen device support (tablets, iPads, phones). The original build was mouse-and-keyboard first. (E1)</p>
+        <p class="font-body-md text-body-md text-on-surface"><span class="font-mono text-[13px] text-primary">post-jam · 2026-07-25</span> — Browser build released on the itch.io page after Game Jam Los Baños 2026. (E1)</p>
+      </div>
+    </section>
+
+    <!-- 6 What This Guide Cannot Determine -->
+    <section>
+      <h2 id="limits" class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">6 · What This Guide Cannot Determine</h2>
+      <ul class="flex flex-col gap-2">
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-outline shrink-0" aria-hidden="true">remove</span>Whether a missed dialogue detail is required for a specific story event.</li>
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-outline shrink-0" aria-hidden="true">remove</span>Which dialogue choice to pick, or whether choices branch the ending. No official route map is published — be cautious with guides that claim one.</li>
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-outline shrink-0" aria-hidden="true">remove</span>Whether an unusual detail is a confirmed progression trigger. Observation may help; GameMeta does not treat every strange moment as a mechanic.</li>
+      </ul>
+    </section>
+
+    <!-- 7 Related Tool -->
+    <section class="rounded-xl bg-surface-container border border-primary-container/30 p-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+      <div>
+        <h2 class="font-headline-md text-headline-md text-on-surface font-semibold">7 · Related Tool</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant mt-1 max-w-md">Run the deterministic check: report what is happening right now, get a Next Check with its evidence level.</p>
+      </div>
+      <a href="../../tools/what-should-i-check-next/" data-cta="guide-to-tool" class="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-surface-tint transition-colors min-h-[52px] shrink-0">
+        What Should I Check Next?
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </section>
+  </div>
+
+  <script is:inline>
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'guide_view', { game: 'narinig-mo-ba', guide: 'what-should-i-do-when-progression-stops' });
+      document.querySelector('[data-cta="guide-to-tool"]')?.addEventListener('click', () => {
+        window.gtag('event', 'guide_tool_click', { game: 'narinig-mo-ba', guide: 'what-should-i-do-when-progression-stops', to: '/games/narinig-mo-ba/tools/what-should-i-check-next/' });
+      });
+    }
+  </script>
+</BaseLayout>

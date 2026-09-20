@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../../components/layout/Breadcrumb.astro';
+import HeroBanner from '../../../../../components/layout/HeroBanner.astro';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gamemeta.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Games', item: 'https://gamemeta.org/games/' },
+      { '@type': 'ListItem', position: 3, name: 'Narinig Mo Ba?', item: 'https://gamemeta.org/games/narinig-mo-ba/' },
+      { '@type': 'ListItem', position: 4, name: 'How to Know What to Check Next', item: 'https://gamemeta.org/games/narinig-mo-ba/guides/how-to-know-what-to-check-next/' },
+    ],
+  },
+];
+
+const steps = [
+  { q: 'What just changed?', hint: 'Name the most recent visible event before anything else.' },
+  { q: 'Was there a customer interaction?', hint: 'Someone arrived, asked, paid, or left?' },
+  { q: 'Was there dialogue?', hint: 'Did text or a conversation advance — and did it finish?' },
+  { q: 'Was there a new request?', hint: 'A new item, quantity, or price expectation?' },
+  { q: 'Did an object or event change?', hint: 'A moved item, a new sound, a different ambience?' },
+  { q: 'What was the latest unfinished action?', hint: 'That — not the clock — is where to look first.' },
+];
+
+const observations = [
+  'Repeated names', 'Repeated requests', 'Dialogue changes', 'Customer information',
+  'Unusual events', 'Newly available interactions',
+];
+---
+
+<BaseLayout
+  title="How to Know What to Check Next in Narinig Mo Ba? | GameMeta"
+  description="An observation framework for Narinig Mo Ba?: what just changed, and why that tells you where to look next. Observation beats speed in a game about listening — with evidence grades and honest limits."
+  path="/games/narinig-mo-ba/guides/how-to-know-what-to-check-next/"
+  active="guides"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-md">
+    <Breadcrumb crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Games', href: '/games/' },
+      { label: 'Narinig Mo Ba?', href: '/games/narinig-mo-ba/' },
+      { label: 'How to Know What to Check Next' },
+    ]} />
+  </div>
+
+  <HeroBanner image="/images/bg-nmb.jpg" compact>
+    <div class="max-w-2xl space-y-space-md">
+      <div class="flex flex-wrap gap-2">
+        <span class="rounded-full border border-primary-container/40 px-3 py-1 font-label-sm text-label-sm text-primary">During</span>
+        <span class="rounded-full border border-outline-variant px-3 py-1 font-label-sm text-label-sm text-on-surface-variant">Narinig Mo Ba?</span>
+      </div>
+      <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold">How to Know What to Check Next</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">You don&rsquo;t know where to look. Instead of a day-by-day walkthrough, here is an observation loop that tells you what to check — without spoiling the story.</p>
+    </div>
+  </HeroBanner>
+
+  <div class="max-w-[880px] mx-auto px-margin-mobile lg:px-margin pt-space-2xl pb-space-xl flex flex-col gap-space-xl">
+
+    <section>
+      <h2 id="quick" class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">Quick Answer</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
+        Work backwards from the most recent change, not forwards from a task list. Ask what just changed —
+        an interaction, a dialogue, a request, an object — and check the latest <em>unfinished</em> action first.
+        In a game built around listening (E1: its title asks "did you hear?"), observation is more important than speed.
+      </p>
+    </section>
+
+    <section>
+      <h2 id="flow" class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">The Observation Flow</h2>
+      <div class="rounded-xl border border-outline-variant p-space-lg flex flex-col gap-space-sm">
+        {steps.map((s, i) => (
+          <>
+            {i > 0 && <div class="flex justify-center" aria-hidden="true"><span class="material-symbols-outlined text-outline text-[18px]">arrow_downward</span></div>}
+            <div class="rounded-lg bg-surface-container-lowest border border-outline-variant p-space-md">
+              <p class="font-headline-sm text-headline-sm text-on-surface font-semibold">{i + 1}. {s.q}</p>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">{s.hint}</p>
+            </div>
+          </>
+        ))}
+      </div>
+      <p class="font-body-md text-body-md text-outline mt-space-sm">This is a decision framework, not a script. If every answer is "nothing changed", you are probably mid-transition — wait, watch, and listen before clicking.</p>
+    </section>
+
+    <section>
+      <h2 id="why" class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">Why Observation Beats Speed</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
+        The game&rsquo;s official premise is that neighborhood gossip leads toward a tragic, whispered truth (E1).
+        That means conversations are not optional flavor — they carry the information the story is built on.
+        Skipping dialogue to save thirty seconds can cost more context than it saves (E3 — guide consensus).
+        Guides that describe the game consistently emphasize reading, observing, and following the conversation
+        rather than optimizing clicks — GameMeta reorganizes that consensus into a decision framework instead
+        of copying their walkthroughs.
+      </p>
+    </section>
+
+    <section>
+      <h2 id="pay" class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">What to Pay Attention To</h2>
+      <div class="flex flex-wrap gap-2">
+        {observations.map((o) => (
+          <span class="rounded-full border border-outline-variant bg-surface-container-lowest px-3.5 py-1.5 font-body-md text-body-md text-on-surface-variant">{o}</span>
+        ))}
+      </div>
+      <p class="font-body-md text-body-md text-on-surface-variant leading-[1.7] mt-space-md border-l-2 border-tertiary/60 pl-3">
+        These observations may help you understand progression, but GameMeta does not treat every unusual
+        detail as a confirmed progression trigger. Flagging an observation as &ldquo;possibly important&rdquo;
+        without evidence is exactly what this site refuses to do.
+      </p>
+    </section>
+
+    <section>
+      <h2 id="evidence" class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">Evidence</h2>
+      <div class="rounded-xl border border-outline-variant divide-y divide-outline-variant">
+        <div class="p-space-md">
+          <p class="font-headline-sm text-headline-sm text-on-surface font-semibold">Premise: conversations carry the story (listening matters)</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1"><span class="font-mono text-[13px] text-primary">E1</span> — Official description. Verified 2026-09-17.</p>
+        </div>
+        <div class="p-space-md">
+          <p class="font-headline-sm text-headline-sm text-on-surface font-semibold">Skipping dialogue costs context; reading requests first prevents wrong-item mistakes</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1"><span class="font-mono text-[13px] text-primary">E3</span> — Corroborated across independent guides; no official manual exists.</p>
+        </div>
+        <div class="p-space-md">
+          <p class="font-headline-sm text-headline-sm text-on-surface font-semibold">The observation list above (repeated names, changed objects, etc.)</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1"><span class="font-mono text-[13px] text-primary">E5</span> — GameMeta inference from the premise plus guide consensus. Explicitly labeled; not a confirmed mechanic list.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="limits" class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">What This Guide Cannot Tell You</h2>
+      <ul class="flex flex-col gap-2">
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-outline shrink-0" aria-hidden="true">remove</span>Which specific clue is required for which story event.</li>
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-outline shrink-0" aria-hidden="true">remove</span>Whether paying attention to a detail changes the outcome — no official route map exists.</li>
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-outline shrink-0" aria-hidden="true">remove</span>The story itself. This framework deliberately avoids the day-by-day route.</li>
+      </ul>
+    </section>
+
+    <section class="rounded-xl bg-surface-container border border-primary-container/30 p-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+      <div>
+        <h2 class="font-headline-md text-headline-md text-on-surface font-semibold">Related Tool</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant mt-1 max-w-md">Already stuck right now? Skip the framework and run the deterministic check.</p>
+      </div>
+      <a href="../../tools/what-should-i-check-next/" data-cta="guide-to-tool" class="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-surface-tint transition-colors min-h-[52px] shrink-0">
+        What Should I Check Next?
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </section>
+  </div>
+
+  <script is:inline>
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'guide_view', { game: 'narinig-mo-ba', guide: 'how-to-know-what-to-check-next' });
+      document.querySelector('[data-cta="guide-to-tool"]')?.addEventListener('click', () => {
+        window.gtag('event', 'guide_tool_click', { game: 'narinig-mo-ba', guide: 'how-to-know-what-to-check-next', to: '/games/narinig-mo-ba/tools/what-should-i-check-next/' });
+      });
+    }
+  </script>
+</BaseLayout>

@@ -60,7 +60,7 @@ import HeroBanner from '../components/layout/HeroBanner.astro';
   <!-- Featured Games（Release §7：双游戏 + 明确数量 + 证据承诺） -->
   <section class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pb-space-xl">
     <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-md">Featured Games</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
       <a href="/games/halloween-the-game/" class="rounded-xl bg-surface-container border border-outline-variant p-space-lg hover:bg-surface-hover hover:border-border-strong transition-colors group">
         <div class="flex items-center justify-between mb-space-sm">
           <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-secondary">
@@ -88,6 +88,21 @@ import HeroBanner from '../components/layout/HeroBanner.astro';
         <p class="font-body-md text-body-md text-on-surface-variant mt-2">Strategy / tactical — star limit checks, loss diagnosis, evidence-leveled codes.</p>
         <span class="inline-flex items-center gap-1.5 mt-space-sm font-label-sm text-label-sm text-primary">
           Explore tools
+          <span class="material-symbols-outlined text-[14px] group-hover:translate-x-0.5 transition-transform" aria-hidden="true">arrow_forward</span>
+        </span>
+      </a>
+      <a href="/games/narinig-mo-ba/" class="rounded-xl bg-surface-container border border-outline-variant p-space-lg hover:bg-surface-hover hover:border-border-strong transition-colors group">
+        <div class="flex items-center justify-between mb-space-sm">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-secondary">
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+            LIVE
+          </span>
+          <span class="font-label-sm text-label-sm text-outline">V1.1.1 · ITCH.IO</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface font-semibold group-hover:text-primary transition-colors">Narinig Mo Ba?</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-2">Story / observation — what to check next when progression stops, evidence-graded.</p>
+        <span class="inline-flex items-center gap-1.5 mt-space-sm font-label-sm text-label-sm text-primary">
+          Check what&rsquo;s next
           <span class="material-symbols-outlined text-[14px] group-hover:translate-x-0.5 transition-transform" aria-hidden="true">arrow_forward</span>
         </span>
       </a>

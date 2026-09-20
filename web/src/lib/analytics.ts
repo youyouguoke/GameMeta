@@ -20,6 +20,12 @@ export const ANALYTICS_EVENTS = {
   DIAGNOSIS_COMPLETE: 'diagnosis_complete',
   // V1.2：Guide → Tool 转化（方案 §34 KPI：Guide → Tool CTR）
   GUIDE_TOOL_CLICK: 'guide_tool_click',
+  GUIDE_VIEW: 'guide_view',
+  NEXT_ACTION_CLICK: 'next_action_click',
+  // V1.3 Narinig Mo Ba?（方案 §37）
+  NMB_STUCK_REASON: 'nmb_stuck_reason_selected',
+  NMB_NEXT_CHECK: 'nmb_next_check_selected',
+  NMB_UNKNOWN_RESULT: 'nmb_unknown_result',
 } as const;
 
 export type AnalyticsEvent = (typeof ANALYTICS_EVENTS)[keyof typeof ANALYTICS_EVENTS];

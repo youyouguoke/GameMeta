@@ -162,7 +162,7 @@ export default function ArmyFailDiagnosis() {
         {meta.guideHref && (
           <a
             href={meta.guideHref}
-            onClick={() => track(ANALYTICS_EVENTS.NEXT_ACTION_CLICK, { game: 'command-an-army', from: 'why-did-my-army-fail', to: meta.guideHref })}
+            onClick={() => track(ANALYTICS_EVENTS.NEXT_ACTION_CLICK, { game: 'command-an-army', from: 'why-did-my-army-fail', to: meta.guideHref ?? '' })}
             className="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-surface-tint transition-colors min-h-[52px]"
           >
             Open Star Limit Calculator

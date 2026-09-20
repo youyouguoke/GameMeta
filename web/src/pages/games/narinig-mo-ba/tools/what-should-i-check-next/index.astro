@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../../../components/layout/Breadcrumb.astro';
+import HeroBanner from '../../../../../components/layout/HeroBanner.astro';
+import WhatShouldICheckNext from '../../../../../components/progression/WhatShouldICheckNext';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gamemeta.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Games', item: 'https://gamemeta.org/games/' },
+      { '@type': 'ListItem', position: 3, name: 'Narinig Mo Ba?', item: 'https://gamemeta.org/games/narinig-mo-ba/' },
+      { '@type': 'ListItem', position: 4, name: 'What Should I Check Next?', item: 'https://gamemeta.org/games/narinig-mo-ba/tools/what-should-i-check-next/' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Narinig Mo Ba? — What Should I Check Next? | GameMeta"
+  description="Stuck in Narinig Mo Ba? Report what is happening right now and get a deterministic Next Check: complete the interaction, finish the dialogue, re-check the request, or check the transition — with evidence levels."
+  path="/games/narinig-mo-ba/tools/what-should-i-check-next/"
+  active="tools"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-md">
+    <Breadcrumb crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Games', href: '/games/' },
+      { label: 'Narinig Mo Ba?', href: '/games/narinig-mo-ba/' },
+      { label: 'What Should I Check Next?' },
+    ]} />
+  </div>
+
+  <HeroBanner image="/images/bg-nmb-tools.jpg" compact>
+    <div class="max-w-2xl space-y-space-md">
+      <div class="flex flex-wrap gap-2">
+        <span class="rounded-full border border-primary-container/40 px-3 py-1 font-label-sm text-label-sm text-primary">Decide</span>
+        <span class="rounded-full border border-primary-container/40 px-3 py-1 font-label-sm text-label-sm text-primary">During</span>
+        <span class="rounded-full border border-outline-variant px-3 py-1 font-label-sm text-label-sm text-on-surface-variant">Fact risk: Mid · E3 rules, E5 flagged</span>
+      </div>
+      <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold">What Should I Check Next?</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
+        I don't know what to do next. Tell the tool what is happening right now — it returns a Next Check, not a diagnosis, and never spoils the story.
+      </p>
+    </div>
+  </HeroBanner>
+
+  <div class="max-w-[880px] mx-auto px-margin-mobile lg:px-margin pt-space-2xl pb-space-xl flex flex-col gap-space-xl">
+    <WhatShouldICheckNext client:load />
+
+    <section class="rounded-xl bg-surface-container border border-outline-variant p-space-lg">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">Read first</h2>
+      <ul class="flex flex-col gap-2">
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-secondary shrink-0" aria-hidden="true">check</span>This tool structures what you already observed. It cannot read your game state.</li>
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-secondary shrink-0" aria-hidden="true">check</span>Every rule shows its evidence level. Community-consensus checks are E3 — useful, but not official.</li>
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-secondary shrink-0" aria-hidden="true">check</span>"Not sure" is a first-class answer. Unknown results are tracked, not hidden.</li>
+        <li class="flex items-start gap-2 font-body-md text-body-md text-on-surface-variant"><span class="material-symbols-outlined text-[16px] mt-0.5 text-warning shrink-0" aria-hidden="true">warning</span>Version note: v1.1.1 (2026-09-17) fixed a late-story softlock. On an older build, refresh the itch.io page before concluding the game is stuck.</li>
+      </ul>
+    </section>
+
+    <section class="border-t border-outline-variant pt-space-lg">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">Why this tool is built this way</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
+        Narinig Mo Ba? is observation-driven: the story advances through customer interactions, dialogue, and
+        requests — not through a day-by-day task list. This tool mirrors that structure with a deterministic
+        rule tree, so the same inputs always produce the same Next Check. It deliberately does not tell you
+        which choice to make, which clue matters, or how the story ends.
+      </p>
+      <p class="font-body-md text-body-md mt-space-sm">
+        Deep dive: <a href="../../guides/what-should-i-do-when-progression-stops/" class="text-primary hover:underline">What Should I Do When Progression Stops?</a> ·
+        <a href="../../guides/how-to-know-what-to-check-next/" class="text-primary hover:underline">How to Know What to Check Next</a>
+      </p>
+    </section>
+  </div>
+</BaseLayout>

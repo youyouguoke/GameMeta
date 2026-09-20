@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../../components/layout/Breadcrumb.astro';
+import HeroBanner from '../../../components/layout/HeroBanner.astro';
+import { game } from '../../../data/games/narinig-mo-ba/game';
+import { NMB_FACTS } from '../../../data/games/narinig-mo-ba/facts';
+import { NMB_SOURCES } from '../../../data/games/narinig-mo-ba/sources';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://gamemeta.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Games', item: 'https://gamemeta.org/games/' },
+      { '@type': 'ListItem', position: 3, name: 'Narinig Mo Ba?', item: 'https://gamemeta.org/games/narinig-mo-ba/' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Narinig Mo Ba? Decision Guides — What to Check Next | GameMeta"
+  description="Narinig Mo Ba? observation and progression decision guides. Not another walkthrough — know what to check when you don't know what to do next, with evidence-graded rules."
+  path="/games/narinig-mo-ba/"
+  active="games"
+  jsonLd={jsonLd}
+>
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-md">
+    <Breadcrumb crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Games', href: '/games/' },
+      { label: 'Narinig Mo Ba?' },
+    ]} />
+  </div>
+
+  <HeroBanner image="/images/bg-nmb.jpg" compact>
+    <div class="max-w-2xl space-y-space-md">
+      <div class="flex flex-wrap gap-2">
+        <span class="rounded-full border border-primary-container/40 px-3 py-1 font-label-sm text-label-sm text-primary">Observation</span>
+        <span class="rounded-full border border-outline-variant px-3 py-1 font-label-sm text-label-sm text-on-surface-variant">Story · Visual Novel</span>
+        <span class="rounded-full border border-outline-variant px-3 py-1 font-label-sm text-label-sm text-on-surface-variant">v1.1.1 verified</span>
+      </div>
+      <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold">Narinig Mo Ba?</h1>
+      <p class="font-headline-sm text-headline-sm text-primary font-semibold">Observation &amp; Progression Decision Guides</p>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">{game.heroLine}</p>
+      <div class="flex flex-wrap gap-space-md pt-1">
+        <a href="./tools/what-should-i-check-next/" class="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold hover:bg-surface-tint transition-colors min-h-[52px]">
+          What Should I Check Next?
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a href="./guides/what-should-i-do-when-progression-stops/" class="inline-flex items-center justify-center gap-2 px-space-lg py-3 rounded-xl border border-outline-variant text-on-surface font-headline-sm text-headline-sm font-semibold hover:bg-surface-hover transition-colors min-h-[52px]">
+          Progression Guides
+        </a>
+      </div>
+    </div>
+  </HeroBanner>
+
+  <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-2xl pb-space-xl flex flex-col gap-space-xl">
+
+    <!-- Decision Tools -->
+    <section>
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-md">Decision Tools</h2>
+      <a href="./tools/what-should-i-check-next/" class="rounded-xl bg-surface-container border border-primary-container/30 p-space-lg flex items-center justify-between gap-space-md hover:bg-surface-hover transition-colors group">
+        <div>
+          <h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold group-hover:text-primary transition-colors">What Should I Check Next?</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1 max-w-xl">Stuck in the store? Report what is happening right now and get a deterministic Next Check — never a story spoiler, never a guess.</p>
+        </div>
+        <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors shrink-0" aria-hidden="true">arrow_forward</span>
+      </a>
+    </section>
+
+    <!-- Decision Guides -->
+    <section>
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-md">Decision Guides</h2>
+      <div class="grid md:grid-cols-2 gap-space-md">
+        <a href="./guides/what-should-i-do-when-progression-stops/" class="rounded-xl bg-surface-container border border-outline-variant p-space-lg hover:bg-surface-hover hover:border-border-strong transition-colors group">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold group-hover:text-primary transition-colors">What Should I Do When Progression Stops?</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1">The flagship progression guide: four gates to check before assuming the game is stuck, plus what the guide cannot determine.</p>
+        </a>
+        <a href="./guides/how-to-know-what-to-check-next/" class="rounded-xl bg-surface-container border border-outline-variant p-space-lg hover:bg-surface-hover hover:border-border-strong transition-colors group">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold group-hover:text-primary transition-colors">How to Know What to Check Next</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1">An observation framework for a game about listening: what just changed, and why that tells you where to look.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 边界声明（§28） -->
+    <section class="rounded-xl bg-surface-container border border-outline-variant p-space-lg">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">Looking for a complete story walkthrough?</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant leading-[1.7]">
+        GameMeta intentionally focuses on decision support rather than reproducing the full story route.
+        Narinig Mo Ba? is a short story whose final tonal shift is the experience — walk it yourself first.
+        When you need the full route or endings, use the
+        <a href="https://doppie.itch.io/narinig-mo-ba" class="text-primary hover:underline" rel="noopener" target="_blank">official itch.io page</a> (the only official way to play — E1, developer statement)
+        and established community walkthroughs. When you need to decide what to check next, use the GameMeta tool.
+      </p>
+    </section>
+
+    <!-- Evidence -->
+    <section class="border-t border-outline-variant pt-space-lg">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-sm">Evidence</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+        Every game fact on these pages carries an evidence level, its source, and a last-verified date.
+        {NMB_FACTS.filter((f) => f.evidenceLevel === 'E1').length} of {NMB_FACTS.length} facts are E1 (official). Current version context: v1.1.1 · last verified 2026-09-17.
+      </p>
+      <div class="flex flex-col gap-1.5">
+        {NMB_SOURCES.map((s) => (
+          <p class="font-body-sm text-body-sm text-on-surface-variant">
+            <span class="font-mono text-[13px] text-primary">{s.id}</span> · {s.sourceType} — <a href={s.url} class="text-primary hover:underline" rel="noopener" target="_blank">{s.title}</a> · checked {s.lastChecked}
+          </p>
+        ))}
+      </div>
+      <p class="font-body-sm text-body-sm text-outline mt-space-sm">Third-party guides agree with each other on the store routine — that raises evidence to E3, never to E1. Official statements live on the itch.io page and devlogs.</p>
+    </section>
+
+    <!-- Related Games -->
+    <section class="border-t border-outline-variant pt-space-lg">
+      <h2 class="font-headline-md text-headline-md text-on-surface font-semibold mb-space-md">Related Games</h2>
+      <div class="grid md:grid-cols-2 gap-space-md">
+        <a href="/games/halloween-the-game/" class="rounded-xl bg-surface-container border border-outline-variant p-space-lg hover:bg-surface-hover transition-colors group">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold group-hover:text-primary transition-colors">Halloween: The Game</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1">Survival Decision — should I escape?</p>
+        </a>
+        <a href="/games/command-an-army/" class="rounded-xl bg-surface-container border border-outline-variant p-space-lg hover:bg-surface-hover transition-colors group">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold group-hover:text-primary transition-colors">Command An Army</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1">Resource &amp; Tactical Decision — what should I change?</p>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    if (typeof window.gtag === 'function') window.gtag('event', 'game_view', { game: 'narinig-mo-ba' });
+  </script>
+</BaseLayout>

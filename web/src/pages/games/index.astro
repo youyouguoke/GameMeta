@@ -5,7 +5,7 @@ import Breadcrumb from '../../components/layout/Breadcrumb.astro';
 
 <BaseLayout
   title="Games | GameMeta"
-  description="All games covered by GameMeta decision guides: Halloween (asymmetrical horror) and Command An Army (strategy)."
+  description="All games covered by GameMeta decision guides: Halloween (asymmetrical horror), Command An Army (strategy), and Narinig Mo Ba? (observation-driven story game)."
   path="/games/"
   active="games"
 >
@@ -14,7 +14,7 @@ import Breadcrumb from '../../components/layout/Breadcrumb.astro';
   </div>
   <div class="max-w-[1120px] mx-auto px-margin-mobile lg:px-margin pt-space-lg pb-space-xl">
     <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-semibold mb-space-md">Games</h1>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
       <a href="/games/halloween-the-game/" class="rounded-xl bg-surface-container border border-outline-variant p-space-lg hover:bg-surface-hover hover:border-border-strong transition-colors group">
         <div class="flex items-center justify-between mb-space-sm">
           <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-secondary">
@@ -36,6 +36,17 @@ import Breadcrumb from '../../components/layout/Breadcrumb.astro';
         </div>
         <h2 class="font-headline-md text-headline-md text-on-surface font-semibold group-hover:text-primary transition-colors">Command An Army</h2>
         <p class="font-body-md text-body-md text-on-surface-variant mt-2">Strategy / tactical — star limit checks, loss diagnosis, evidence-leveled codes.</p>
+      </a>
+      <a href="/games/narinig-mo-ba/" class="rounded-xl bg-surface-container border border-outline-variant p-space-lg hover:bg-surface-hover hover:border-border-strong transition-colors group">
+        <div class="flex items-center justify-between mb-space-sm">
+          <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-secondary">
+            <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+            Live
+          </span>
+          <span class="font-label-sm text-label-sm text-outline">v1.1.1 · itch.io</span>
+        </div>
+        <h2 class="font-headline-md text-headline-md text-on-surface font-semibold group-hover:text-primary transition-colors">Narinig Mo Ba?</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-2">Story / observation — what to check next when progression stops, evidence-graded.</p>
       </a>
     </div>
     <p class="font-body-md text-body-md text-outline mt-space-lg">More games are added only when we can maintain the same evidence standard — not before.</p>
