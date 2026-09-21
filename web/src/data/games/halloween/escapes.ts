@@ -33,6 +33,7 @@ export const items: ItemDef[] = [
 export const routes: RouteDef[] = [
   {
     id: 'storm-cellar',
+    slug: 'storm-cellar',
     name: 'Storm Cellar',
     status: 'verified',
     requirements: [
@@ -52,6 +53,7 @@ export const routes: RouteDef[] = [
   },
   {
     id: 'sedan',
+    slug: 'sedan',
     name: 'Sedan',
     status: 'verified',
     requirements: [
@@ -67,6 +69,7 @@ export const routes: RouteDef[] = [
   },
   {
     id: 'outer-gate',
+    slug: 'outer-gate',
     name: 'Outer Gate',
     status: 'verified',
     requirements: [
@@ -87,6 +90,7 @@ export const routes: RouteDef[] = [
   },
   {
     id: 'police-wagon',
+    slug: 'police-wagon',
     name: 'Police Wagon',
     status: 'limited',
     requirements: [
@@ -108,6 +112,7 @@ export const routes: RouteDef[] = [
   },
   {
     id: 'police-car',
+    slug: 'police-car',
     name: 'Police Car',
     status: 'limited',
     avoidDefault: true,

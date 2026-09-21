@@ -61,9 +61,10 @@ describe('Why Did My Army Fail?（§24-30）', () => {
     expect(r.basedOn?.question).toMatch(/still unsure/i);
   });
   it('每个分支带 checks 清单（可解释）', () => {
-    for (const patch of [
+    const patches: Partial<import('../src/lib/diagnosis/army-fail').ArmyFailInput>[] = [
       { overLimit: 'yes' }, { frontlineCollapsed: 'yes' }, { objectiveLost: 'yes' }, { engagementProblem: 'yes' },
-    ]) {
+    ];
+    for (const patch of patches) {
       const r = diagnose({ ...none, ...patch });
       expect(r.checks.length).toBeGreaterThan(0);
       expect(r.basedOn?.answer).toBe('yes');
@@ -75,12 +76,14 @@ describe('What Should I Redeem First?（§13，禁止猜测）', () => {
   it('返回最高 reported 奖励（1,000 Gems，可能并列）', () => {
     const r = redeemFirstRecommendation();
     expect(r.kind).toBe('reported_max');
+    if (r.kind !== 'reported_max') throw new Error('expected reported_max');
     expect(r.reward).toBe('1,000 Gems');
     expect(r.codes.length).toBeGreaterThanOrEqual(1);
     expect(r.codes).toContain('1MVISITS');
   });
   it('带争议标注的奖励（credits / SORRY）不参与最大奖励判定', () => {
     const r = redeemFirstRecommendation();
+    if (r.kind !== 'reported_max') throw new Error('expected reported_max');
     expect(r.codes).not.toContain('credits');
     expect(r.codes).not.toContain('SORRY');
   });

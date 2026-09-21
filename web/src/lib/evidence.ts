@@ -42,7 +42,7 @@ export interface ToolAdmission {
 /** 内容节点模型（Plan §23）——单一 canonical URL + metadata 分类，不再开双重路径 */
 export interface ContentNode {
   id: string;
-  game: 'halloween-the-game' | 'command-an-army';
+  game: 'halloween-the-game' | 'command-an-army' | 'narinig-mo-ba';
   type: 'tool' | 'guide' | 'reference';
   url: string;
   decisionQuestion: string;
