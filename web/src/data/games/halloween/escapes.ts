@@ -10,6 +10,15 @@ import type { RouteDef, ItemDef, Evidence } from '../../../lib/decision/escape/t
  *
  * PATCH: 1.0.2 · LAST VERIFIED: 2026-09-16
  * empiricalValidation is false across the board (no large real-match dataset, PRD §25).
+ *
+ * 2026-09-28 cron note: patches 1.0.3 (09-22, balance: civilian melee rebalance,
+ * Downed-Michael buffs, weapon power tuning, challenge tracking fixes) and
+ * 1.0.4 (09-25, console 1.013: grab-struggle fixes, Loomis crash fix, Xbox
+ * stability) have shipped since this data was verified. Neither patch notes
+ * document changes to escape-route requirements, but route facts below have
+ * NOT been re-verified against 1.0.3/1.0.4 — re-verification is pending.
+ * PATCH_VERSION stays '1.0.2' until that re-check happens; do not read it as
+ * "current game patch".
  */
 
 export const PATCH_VERSION = '1.0.2';
