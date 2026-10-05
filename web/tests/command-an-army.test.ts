@@ -87,6 +87,14 @@ describe('What Should I Redeem First?（§13，禁止猜测）', () => {
     expect(r.codes).not.toContain('credits');
     expect(r.codes).not.toContain('SORRY');
   });
+  it('混合单位奖励（Gems + Skill Crystals）不可比，不参与数值排序（非伪精确）', () => {
+    const r = redeemFirstRecommendation();
+    if (r.kind !== 'reported_max') throw new Error('expected reported_max');
+    expect(r.reward).toBe('1,000 Gems');
+    expect(r.codes).not.toContain('MONGOLS');
+    expect(r.codes).not.toContain('UPDATE3');
+    expect(r.codes).not.toContain('LAESTRYGONIAN');
+  });
 });
 
 // ── V1.2 Experiment A：Codes → Decision Entry ──────────────────────────────
