@@ -7,20 +7,25 @@
  * - 两个以上独立信源一致 → corroborated；单一信源 → reported；信源互相矛盾 → 冲突写在该条 code 上。
  * - GameMeta 无游戏内访问权限，verified 级暂不可达——这是事实，不是偷懒。
  *
- * 多源矩阵（2026-10-05 联网复核，Update 3 = Mongol update 窗口周）：
- * S1 commandanarmy.me 09-06 | S2 Beebom 09-14 | S3 TryHardGuides 09-07
- * S4 GamesRadar+（09-22 更新；索引标题 10-01 显示 October，但正文仍是 Update 2 前旧列表 → 按 stale 处理）
- * S5 games.gg 09-14 | S6 ProGameGuides 09-06 | S7 Destructoid（9月上旬）
- * S8 commandanarmygame.wiki（粉丝 wiki） | S9 commandanarmycodes.wiki 09-12
- * S10 Radio Times（10 月索引版新增 OCTOBER3/SATURDAY；服务端旧缓存仍显示 9 月列表）
- * S11 GameRant（09-26 更新） | S12 Eurogamer（10 月索引版新增 UPDATE3/MONGOLS/LAESTRYGONIAN；正文缓存仍为 09-11）
- * S13 command-an-army.com（09-23；仍把 Update 2 后已 expired 的 SORRY/CONQUER/SHIELDBREAKER/COMMANDER 列为 active，与更新的 S11/S12/S14 冲突 → stale）
- * S14 Pocket Tactics（09-29 更新：新增 SATURDAY/OCTOBER3 各 1k Gems；expired 表与 S11/S12 一致）
- * S15 YouTube 创作者视频（10 月初，社区源）：提及 MONGOLS/UPDATE3/LAESTRYGONIAN/SKILLTREE 码存在，未列奖励金额
- * 注：S2/S3/S5/S9 及 PCGamesN 仍停留在 Update 2 之前的老列表（stale，不再逐条引用）。
- * 本周结论：Update 3（Mongol update）窗口新码 SATURDAY/OCTOBER3（S14+S10 两源一致，E3）；
- * UPDATE3/MONGOLS/LAESTRYGONIAN（S12 独源列奖励 + S15 社区佐证存在，E4）；
- * SKILLTREE（仅 S15，奖励未报）；COMMANDER 的 expired 状态本周由 S14 佐证升级（E3）。
+ * 多源矩阵（2026-10-12 联网复核，Update 3 窗口第三周）：
+ * S1 commandanarmy.me 09-06（stale，不再逐条引用）
+ * S2 Beebom —— 10-10 刷新（不再 stale）：新增 COSMETIC/GUILDFIX(NEW)；RELEASE/WAR/OPTIMIZE/RANKED/GUILD/PARRY/RAPIER 仍列 active
+ * S3 TryHardGuides —— 10 月 [Mongols] 版上线，但是 grab-bag（仍把 SORRY/CONQUER/SHIELDBREAKER/@D0ggy103/CONQUEST/LEBALANCE/BUGFIX 列 active）→ 仅用于佐证 GUILDFIX/UPDATE3/MONGOLS/SKILLTREE 存在
+ * S4 GamesRadar+ —— ~10-06 刷新（不再 stale）：搜索索引确认 GUILDFIX(new)/LAESTRYGONIAN/UPDATE3
+ * S5 games.gg 09-14 | S6 ProGameGuides 09-06 | S7 Destructoid 9月上旬（均 stale）
+ * S8 commandanarmygame.wiki（stale）| S9 commandanarmycodes.wiki 09-12（stale）
+ * S10 Radio Times —— 服务端 10-06 版已生效：GUILDFIX(NEW)/SKILLTREE 5 SC；RELEASE…RAPIER 仍列 active
+ * S11 GameRant —— ~10-11/12 更新（12 小时前）；正文被反爬拦截，搜索摘要确认 working 列表含 COSMETIC/UPDATE3/LAESTRYGONIAN/MONGOLS/SKILLTREE/OCTOBER3/SATURDAY
+ * S12 Eurogamer —— 服务端 10-10 版已生效：COSMETIC=2,500 Gems+10 SC（与 S2/S14 的 5,000 冲突→rewardNote）；把 GUILDFIX 列入 expired（与 5 源冲突）；把 RELEASE/WAR/OPTIMIZE/RANKED/GUILD/PARRY/RAPIER 翻为 expired（与 S14 一致，与 S2/S10/S3 冲突）
+ * S13 command-an-army.com 09-23（stale）| S14 Pocket Tactics —— 10-11 更新：10-10 加 COSMETIC；把 RELEASE/WAR/OPTIMIZE/RAPIER/PARRY/GUILD/RANKED 全部翻为 expired（与 S12 两源一致，与 S2/S10/S3 冲突→不裁决）
+ * S15 YouTube 创作者视频（10 月初，社区源）| S16 YouTube 创作者视频（本周）：GUILDFIX=5,000 Gems+10 SC；SKILLTREE=5 Skill Crystals
+ * 本周结论：
+ * 新增 COSMETIC（5,000 Gems+10 SC；S2/S14 金额一致，S12 报 2,500 → 冲突记 rewardNote；存在性 E3）；
+ * 新增 GUILDFIX（5,000 Gems+10 SC；S10/S14/S2/S3/S4/S16 六源 active，S12 独列 expired → 维持 active 记冲突；E3）；
+ * SKILLTREE 奖励补全为 5 Skill Crystals（S2/S10/S12/S14 四源一致 → 升级 E3）；
+ * UPDATE3/MONGOLS/LAESTRYGONIAN 由 E4 升级 E3（本周 5+ 独立编辑源一致，金额无冲突）；
+ * RELEASE/WAR/OPTIMIZE/RANKED/GUILD/PARRY/RAPIER 状态争议（S12+S14=expired vs S2+S10+S3=active）→ 不裁决，维持 reported_active 并在 evidence 写明，下周复核；
+ * 1MVISITS/credits/Humvi 仍无任何现源收录，无变化。
  */
 
 export type CodeStatus = 'reported_active' | 'reported_expired' | 'unknown';
@@ -43,148 +48,168 @@ export interface ExpiredCode {
 }
 
 export const CODE_SOURCES = {
-  S1: 'commandanarmy.me — independent fan guide, self-reported verification 2026-09-06',
-  S2: 'Beebom codes list — updated 2026-09-14 (stale: still pre-Update 2)',
-  S3: 'Try Hard Guides — published 2026-09-07 (stale: still pre-Update 2)',
-  S4: 'GamesRadar+ — body last shows pre-Update 2 list; index title claims October 2026 update, treated as stale this week',
+  S1: 'commandanarmy.me — independent fan guide, self-reported verification 2026-09-06 (stale)',
+  S2: 'Beebom codes list — updated 2026-10-10 (fresh again): adds COSMETIC + GUILDFIX as NEW; still lists RELEASE/WAR/OPTIMIZE/RANKED/GUILD/PARRY/RAPIER as active',
+  S3: 'Try Hard Guides — October 2026 [Mongols] edition live; grab-bag list still carries pre-Update 2 codes as active, so used only for existence cross-checks (GUILDFIX/UPDATE3/MONGOLS/SKILLTREE)',
+  S4: 'GamesRadar+ — refreshed ~2026-10-06 (search index): confirms GUILDFIX (new), LAESTRYGONIAN, UPDATE3',
   S5: 'games.gg — 2026-09-14 (stale: still pre-Update 2)',
-  S6: 'Pro Game Guides — updated 2026-09-06',
-  S7: 'Destructoid — early September 2026',
-  S8: 'commandanarmygame.wiki — fan wiki, September 2026',
-  S9: 'commandanarmycodes.wiki — cross-checks nine trackers, last checked 2026-09-12 (stale: still pre-Update 2)',
-  S10: 'Radio Times codes list — October 2026 update (search-indexed), adds OCTOBER3 + SATURDAY as NEW; served page cache may still show the September list',
-  S11: 'GameRant — updated 2026-09-26',
-  S12: 'Eurogamer — October 2026 update (search-indexed), adds UPDATE3/MONGOLS/LAESTRYGONIAN with Skill Crystal rewards; served page cache may still show the 09-11 list',
-  S13: 'command-an-army.com — updated 2026-09-23; still lists SORRY/CONQUER/SHIELDBREAKER/COMMANDER as active, conflicting with newer S11/S12/S14 — treated as stale on conflict',
-  S14: 'Pocket Tactics — updated 2026-09-29, adds SATURDAY + OCTOBER3 (1k Gems each); expired table agrees with S11/S12',
+  S6: 'Pro Game Guides — updated 2026-09-06 (stale)',
+  S7: 'Destructoid — early September 2026 (stale)',
+  S8: 'commandanarmygame.wiki — fan wiki, September 2026 (stale)',
+  S9: 'commandanarmycodes.wiki — cross-checks nine trackers, last checked 2026-09-12 (stale)',
+  S10: 'Radio Times — served page now 2026-10-06: GUILDFIX marked NEW (5k Gems, 10x Skill Crystals); SKILLTREE 5x Skill Crystals; still lists RELEASE/WAR/OPTIMIZE/RANKED/GUILD/PARRY/RAPIER as active',
+  S11: 'GameRant — updated ~2026-10-11/12; body blocked by anti-bot, search snippet confirms working list includes COSMETIC, UPDATE3, LAESTRYGONIAN, MONGOLS, SKILLTREE, OCTOBER3, SATURDAY',
+  S12: 'Eurogamer — served page now 2026-10-10: COSMETIC at 2,500 Gems + 10 Skill Crystals (conflicts with S2/S14); lists GUILDFIX as expired (conflicts with five sources); moved RELEASE/WAR/OPTIMIZE/RANKED/GUILD/PARRY/RAPIER to expired (agrees with S14 only)',
+  S13: 'command-an-army.com — updated 2026-09-23; still lists SORRY/CONQUER/SHIELDBREAKER/COMMANDER as active — treated as stale on conflict',
+  S14: 'Pocket Tactics — updated 2026-10-11: added COSMETIC (10-10); moved RELEASE/WAR/OPTIMIZE/RAPIER/PARRY/GUILD/RANKED to expired (agrees with S12 only); expired table now 15 codes',
   S15: 'YouTube creator videos, early October 2026 (community source) — mention MONGOLS/UPDATE3/LAESTRYGONIAN/SKILLTREE code existence; no reward amounts given',
+  S16: 'YouTube creator video, week of 2026-10-12 (community source) — GUILDFIX gives 5,000 Gems + 10 Skill Crystals; SKILLTREE gives 5 Skill Crystals',
 } as const;
 
 export const codes: ArmyCode[] = [
   {
-    code: 'RELEASE',
-    reward: '500 Gems',
+    code: 'COSMETIC',
+    reward: '5,000 Gems, 10 Skill Crystals',
+    rewardNote: 'Reward amount in conflict — S2 (Beebom, 10-10) and S14 (Pocket Tactics, 10-11) print 5,000 Gems + 10 Skill Crystals; S12 (Eurogamer, 10-10) prints 2,500 Gems + 10 Skill Crystals. The 10 Skill Crystals part agrees everywhere; the Gems amount does not. Not adjudicated.',
     status: 'reported_active',
     evidenceLevel: 'E3',
-    evidence: 'Re-confirmed by S14 (09-29). Earlier post-Update 2 agreement from S4 (09-22), S11 (09-26), S12 (09-26); pre-update agreement from S1-S3, S5-S10. Strongest evidence short of in-game verification.',
-    lastVerified: '2026-10-05',
-    sources: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'S11', 'S12', 'S14'],
+    evidence: 'New this week. Existence corroborated by S2 (10-10, NEW), S14 (10-10/11, new!), S12 (10-10, NEW) and S11 (10-11/12 snippet). Reward bundle follows the new Skill Crystals currency introduced in Update 3.',
+    lastVerified: '2026-10-12',
+    sources: ['S2', 'S12', 'S14', 'S11'],
   },
   {
-    code: 'WAR',
-    reward: '500 Gems',
+    code: 'GUILDFIX',
+    reward: '5,000 Gems, 10 Skill Crystals',
     status: 'reported_active',
     evidenceLevel: 'E3',
-    evidence: 'Re-confirmed by S14 (09-29). Earlier post-Update 2 agreement from S4 (09-22), S11 (09-26), S12 (09-26); earlier agreement from S1, S3, S6, S7, S9.',
-    lastVerified: '2026-10-05',
-    sources: ['S1', 'S3', 'S4', 'S6', 'S7', 'S9', 'S11', 'S12', 'S14'],
-  },
-  {
-    code: 'OPTIMIZE',
-    reward: '700 Gems',
-    status: 'reported_active',
-    evidenceLevel: 'E3',
-    evidence: 'Re-confirmed by S14 (09-29). Earlier post-Update 2 agreement from S4 (09-22), S11 (09-26), S12 (09-26); earlier agreement from S2, S7.',
-    lastVerified: '2026-10-05',
-    sources: ['S2', 'S4', 'S7', 'S11', 'S12', 'S14'],
-  },
-  {
-    code: 'RANKED',
-    reward: '300 Gems',
-    status: 'reported_active',
-    evidenceLevel: 'E3',
-    evidence: 'Update 2 code (Ranked mode). Re-confirmed by S14 (09-29). Three independent post-update sources agreed: S4 (09-22, marked new), S11 (09-26, marked NEW), S12 (09-26). 300 Gems amount corroborated by S4 and S12.',
-    lastVerified: '2026-10-05',
-    sources: ['S4', 'S11', 'S12', 'S14'],
-  },
-  {
-    code: 'GUILD',
-    reward: '300 Gems',
-    status: 'reported_active',
-    evidenceLevel: 'E3',
-    evidence: 'Update 2 code (Guilds). Re-confirmed by S14 (09-29). Three independent post-update sources agreed: S4 (09-22, marked new), S11 (09-26, marked NEW), S12 (09-26). 300 Gems amount corroborated by S4 and S12.',
-    lastVerified: '2026-10-05',
-    sources: ['S4', 'S11', 'S12', 'S14'],
-  },
-  {
-    code: 'PARRY',
-    reward: '300 Gems',
-    status: 'reported_active',
-    evidenceLevel: 'E3',
-    evidence: 'Update 2 code (Parry mechanic). Re-confirmed by S14 (09-29). Three independent post-update sources agreed: S4 (09-22, marked new), S11 (09-26, marked NEW), S12 (09-26). 300 Gems amount corroborated by S4 and S12.',
-    lastVerified: '2026-10-05',
-    sources: ['S4', 'S11', 'S12', 'S14'],
-  },
-  {
-    code: 'RAPIER',
-    reward: '300 Gems',
-    status: 'reported_active',
-    evidenceLevel: 'E3',
-    evidence: 'Update 2 code (Rapier class). Re-confirmed by S14 (09-29). Three independent post-update sources agreed: S4 (09-22, marked new), S11 (09-26, marked NEW), S12 (09-26). 300 Gems amount corroborated by S4 and S12.',
-    lastVerified: '2026-10-05',
-    sources: ['S4', 'S11', 'S12', 'S14'],
+    evidence: 'New this week. Six independent sources list it active: S10 (Radio Times, 10-06, marked NEW!), S14 (10-11), S2 (10-10, NEW), S3 (October edition, NEW), S4 (~10-06, new) and S16 (YouTube, 5,000 Gems + 10 Skill Crystals). Conflict: S12 (Eurogamer, 10-10) lists GUILDFIX as expired — contradicted by five sources including both 10-11 trackers; treated as an outlier, noted not adjudicated.',
+    lastVerified: '2026-10-12',
+    sources: ['S2', 'S3', 'S4', 'S10', 'S12', 'S14', 'S16'],
   },
   {
     code: 'SATURDAY',
     reward: '1,000 Gems',
     status: 'reported_active',
     evidenceLevel: 'E3',
-    evidence: 'Update 3-window code. Two independent sources agree, both marked new: S14 (Pocket Tactics, 09-29) and S10 (Radio Times, October update). 1,000 Gems amount reported by both.',
-    lastVerified: '2026-10-05',
-    sources: ['S10', 'S14'],
+    evidence: 'Update 3-window code. Re-confirmed this week by S2 (10-10), S10 (10-06), S14 (10-11) and S11 (10-11/12); amount 1,000 Gems consistent across all four.',
+    lastVerified: '2026-10-12',
+    sources: ['S2', 'S10', 'S11', 'S14'],
   },
   {
     code: 'OCTOBER3',
     reward: '1,000 Gems',
     status: 'reported_active',
     evidenceLevel: 'E3',
-    evidence: 'Update 3-window code. Two independent sources agree, both marked new: S14 (Pocket Tactics, 09-29) and S10 (Radio Times, October update). 1,000 Gems amount reported by both.',
-    lastVerified: '2026-10-05',
-    sources: ['S10', 'S14'],
+    evidence: 'Update 3-window code. Re-confirmed this week by S2 (10-10), S10 (10-06), S14 (10-11) and S11 (10-11/12); amount 1,000 Gems consistent across all four.',
+    lastVerified: '2026-10-12',
+    sources: ['S2', 'S10', 'S11', 'S14'],
   },
   {
     code: 'UPDATE3',
     reward: '700 Gems, 2 Skill Crystals',
     status: 'reported_active',
-    evidenceLevel: 'E4',
-    evidence: 'Update 3 code. Existence corroborated by S12 (Eurogamer, October update, marked NEW) and S15 (YouTube creators, early Oct); the 700 Gems + 2 Skill Crystals amount comes from S12 alone. Note: introduces Skill Crystals, a new reward type not seen in earlier codes.',
-    lastVerified: '2026-10-05',
-    sources: ['S12', 'S15'],
+    evidenceLevel: 'E3',
+    evidence: 'Update 3 code. Upgraded from E4 to E3 this week: five-plus independent editorial sources now agree on existence and amount — S12 (10-10), S2 (10-10), S10 (10-06), S14 (10-11), S11 (10-11/12), with S3/S4 concurring. No amount conflict. Introduces Skill Crystals, a reward type not seen in earlier codes.',
+    lastVerified: '2026-10-12',
+    sources: ['S2', 'S3', 'S4', 'S10', 'S11', 'S12', 'S14', 'S15'],
   },
   {
     code: 'MONGOLS',
     reward: '1,000 Gems, 2 Skill Crystals',
     status: 'reported_active',
-    evidenceLevel: 'E4',
-    evidence: 'Update 3 code (Mongol update — S15 video titles reference the MONGOL UPDATE). Existence corroborated by S12 (Eurogamer, October update, marked NEW) and S15; the 1,000 Gems + 2 Skill Crystals amount comes from S12 alone.',
-    lastVerified: '2026-10-05',
-    sources: ['S12', 'S15'],
+    evidenceLevel: 'E3',
+    evidence: 'Update 3 code (Mongol update). Upgraded from E4 to E3 this week: five-plus independent editorial sources agree on existence and amount — S12 (10-10), S2 (10-10), S10 (10-06), S14 (10-11), S11 (10-11/12), with S3/S4 concurring. No amount conflict.',
+    lastVerified: '2026-10-12',
+    sources: ['S2', 'S3', 'S4', 'S10', 'S11', 'S12', 'S14', 'S15'],
   },
   {
     code: 'LAESTRYGONIAN',
     reward: '700 Gems, 2 Skill Crystals',
     status: 'reported_active',
-    evidenceLevel: 'E4',
-    evidence: 'Update 3 code. Existence corroborated by S12 (Eurogamer, October update, marked NEW) and S15 (YouTube creators, early Oct); the 700 Gems + 2 Skill Crystals amount comes from S12 alone.',
-    lastVerified: '2026-10-05',
-    sources: ['S12', 'S15'],
+    evidenceLevel: 'E3',
+    evidence: 'Update 3 code. Upgraded from E4 to E3 this week: five-plus independent editorial sources agree on existence and amount — S12 (10-10), S2 (10-10), S10 (10-06), S14 (10-11), S11 (10-11/12), with S3/S4 concurring. No amount conflict.',
+    lastVerified: '2026-10-12',
+    sources: ['S2', 'S3', 'S4', 'S10', 'S11', 'S12', 'S14', 'S15'],
   },
   {
     code: 'SKILLTREE',
-    reward: null,
+    reward: '5 Skill Crystals',
     status: 'reported_active',
-    evidenceLevel: 'E4',
-    evidence: 'Single community source (S15, YouTube creators, early Oct) lists SKILLTREE among codes that give free gems; no reward amount reported and no editorial tracker carries it yet. Reported active, reward unknown.',
-    lastVerified: '2026-10-05',
-    sources: ['S15'],
+    evidenceLevel: 'E3',
+    evidence: 'Reward reported for the first time this week: 5 Skill Crystals per S2 (10-10), S10 (10-06), S12 (10-10) and S14 (10-11) — four independent editorial sources agree, corroborated by S16 (YouTube). No Gems component reported anywhere. Upgraded from single-community-source E4 to E3.',
+    lastVerified: '2026-10-12',
+    sources: ['S2', 'S10', 'S12', 'S14', 'S15', 'S16'],
+  },
+  {
+    code: 'RELEASE',
+    reward: '500 Gems',
+    status: 'reported_active',
+    evidenceLevel: 'E3',
+    evidence: 'STATUS CONTESTED as of 2026-10-12 — not adjudicated. S14 (Pocket Tactics, 10-11) and S12 (Eurogamer, 10-10) moved RELEASE to expired; S2 (Beebom, 10-10), S10 (Radio Times, 10-06) and S3 still list it active. Two sources vs three; the two expired-side sources are the newest but the field is split. Kept reported_active; flagged for next week\'s re-check.',
+    lastVerified: '2026-10-12',
+    sources: ['S2', 'S3', 'S10', 'S12', 'S14'],
+  },
+  {
+    code: 'WAR',
+    reward: '500 Gems',
+    status: 'reported_active',
+    evidenceLevel: 'E3',
+    evidence: 'STATUS CONTESTED as of 2026-10-12 — not adjudicated. S14 (10-11) and S12 (10-10) moved WAR to expired; S2 (10-10), S10 (10-06) and S3 still list it active. Kept reported_active; flagged for next week\'s re-check.',
+    lastVerified: '2026-10-12',
+    sources: ['S2', 'S3', 'S10', 'S12', 'S14'],
+  },
+  {
+    code: 'OPTIMIZE',
+    reward: '700 Gems',
+    status: 'reported_active',
+    evidenceLevel: 'E3',
+    evidence: 'STATUS CONTESTED as of 2026-10-12 — not adjudicated. S14 (10-11) and S12 (10-10) moved OPTIMIZE to expired; S2 (10-10), S10 (10-06) and S3 still list it active. Kept reported_active; flagged for next week\'s re-check.',
+    lastVerified: '2026-10-12',
+    sources: ['S2', 'S3', 'S10', 'S12', 'S14'],
+  },
+  {
+    code: 'RANKED',
+    reward: '300 Gems',
+    status: 'reported_active',
+    evidenceLevel: 'E3',
+    evidence: 'Update 2 code (Ranked mode). STATUS CONTESTED as of 2026-10-12 — not adjudicated. S14 (10-11) and S12 (10-10) moved RANKED to expired; S2 (10-10), S10 (10-06) and S3 still list it active. Kept reported_active; flagged for next week\'s re-check.',
+    lastVerified: '2026-10-12',
+    sources: ['S2', 'S3', 'S10', 'S12', 'S14'],
+  },
+  {
+    code: 'GUILD',
+    reward: '300 Gems',
+    status: 'reported_active',
+    evidenceLevel: 'E3',
+    evidence: 'Update 2 code (Guilds). STATUS CONTESTED as of 2026-10-12 — not adjudicated. S14 (10-11) and S12 (10-10) moved GUILD to expired; S2 (10-10), S10 (10-06) and S3 still list it active. Kept reported_active; flagged for next week\'s re-check.',
+    lastVerified: '2026-10-12',
+    sources: ['S2', 'S3', 'S10', 'S12', 'S14'],
+  },
+  {
+    code: 'PARRY',
+    reward: '300 Gems',
+    status: 'reported_active',
+    evidenceLevel: 'E3',
+    evidence: 'Update 2 code (Parry mechanic). STATUS CONTESTED as of 2026-10-12 — not adjudicated. S14 (10-11) and S12 (10-10) moved PARRY to expired; S2 (10-10), S10 (10-06) and S3 still list it active. Kept reported_active; flagged for next week\'s re-check.',
+    lastVerified: '2026-10-12',
+    sources: ['S2', 'S3', 'S10', 'S12', 'S14'],
+  },
+  {
+    code: 'RAPIER',
+    reward: '300 Gems',
+    status: 'reported_active',
+    evidenceLevel: 'E3',
+    evidence: 'Update 2 code (Rapier class). STATUS CONTESTED as of 2026-10-12 — not adjudicated. S14 (10-11) and S12 (10-10) moved RAPIER to expired; S2 (10-10), S10 (10-06) and S3 still list it active. Kept reported_active; flagged for next week\'s re-check.',
+    lastVerified: '2026-10-12',
+    sources: ['S2', 'S3', 'S10', 'S12', 'S14'],
   },
   {
     code: '1MVISITS',
     reward: '1,000 Gems',
     status: 'reported_active',
     evidenceLevel: 'E4',
-    evidence: 'Single source (S1, "widely reported working"); still uncorroborated — absent from every other list including this week\'s checks (S10, S12, S14).',
-    lastVerified: '2026-10-05',
+    evidence: 'Single source (S1, "widely reported working"); still uncorroborated — absent from every current list checked this week (S2, S10, S12, S14, S11).',
+    lastVerified: '2026-10-12',
     sources: ['S1'],
   },
   {
@@ -193,8 +218,8 @@ export const codes: ArmyCode[] = [
     rewardNote: 'Reward disputed — S1 says sources disagree on the exact amount. Verify in game.',
     status: 'reported_active',
     evidenceLevel: 'E4',
-    evidence: 'Single source (S1) with an internally disputed reward; absent from this week\'s checks (S10, S12, S14).',
-    lastVerified: '2026-10-05',
+    evidence: 'Single source (S1) with an internally disputed reward; absent from every current list checked this week (S2, S10, S12, S14, S11).',
+    lastVerified: '2026-10-12',
     sources: ['S1'],
   },
   {
@@ -202,22 +227,22 @@ export const codes: ArmyCode[] = [
     reward: null,
     status: 'unknown',
     evidenceLevel: 'unknown',
-    evidence: 'Appears in S1 with no status or reward — we do not guess. Still unlisted by all other sources as of 2026-10-05.',
-    lastVerified: '2026-10-05',
+    evidence: 'Appears in S1 with no status or reward — we do not guess. Still unlisted by all other sources as of 2026-10-12.',
+    lastVerified: '2026-10-12',
     sources: ['S1'],
   },
 ];
 
 export const expiredCodes: ExpiredCode[] = [
-  { code: 'SORRY', note: 'Flipped to expired in the Update 2 window: S11 (GameRant, 09-26) and S12 (Eurogamer, 09-26) both list it as expired, and S14 (Pocket Tactics, 09-29) re-confirms. Pre-update sources had it active at 1,000 Gems (reward disputed — S7 said 500 Gems). S13 (09-23) still lists it active but predates the flip sources — treated as stale. Two-plus independent post-update sources agree; E3.' },
-  { code: 'CONQUER', note: 'Flipped to expired post-Update 2: S11 (09-26) and S12 (09-26) both list it as expired, re-confirmed by S14 (09-29). S13 (09-23) still lists it active — stale. Previously active per S2/S4/S5/S9/S10. E3.' },
-  { code: 'SHIELDBREAKER', note: 'Flipped to expired post-Update 2: S11 (09-26) and S12 (09-26) both list it as expired, re-confirmed by S14 (09-29). S13 (09-23) still lists it active — stale. Previously active per S2/S4/S7/S10. E3.' },
-  { code: 'COMMANDER', note: 'Expired per S11 (GameRant, 09-26) AND S14 (Pocket Tactics, 09-29) — upgraded this week from single-source to two independent post-Update 2 sources; E3. S13 (09-23) still lists it active — stale. Previously active per S2/S10 (09-14/09-18).' },
-  { code: 'BUGFIX', note: 'S2 (09-14) and S9 (09-12, nine-tracker cross-check) both reported expired; S6/S7 still listed it as active in early September — most likely expired between 09-07 and 09-14. Re-confirmed expired by S11 (09-26) and S14 (09-29).' },
-  { code: 'LEBALANCE', note: 'Same conflict pattern as BUGFIX: active per S6/S7 (early Sept), expired per S2 (09-14) and S9 (09-12). Re-confirmed expired by S11 (09-26) and S14 (09-29).' },
-  { code: 'D0ggy103', note: 'S2 (09-14) and S9 (09-12) say expired; S7 and S8 still list it as active — conflicting reports, newer-dated sources win. Re-confirmed expired by S11 (09-26) and S14 (09-29). Note: S3 (TryHardGuides) still lists it active but its page is stale 09-07 content.' },
-  { code: 'CONQUEST', note: 'S2 (09-14) and S9 (09-12) say expired; S7 and S8 still list it as active — conflicting reports, newer-dated sources win. Re-confirmed expired by S11 (09-26) and S14 (09-29). Note: S3 (TryHardGuides) still lists it active but its page is stale 09-07 content.' },
-  { code: '10KGoal', note: 'Status conflict: S2 (09-14) reported expired, while Game Rant (09-09, via S9) reported it as a newly active code and allthings.how still lists it active. Keeping expired per the newest dated source; S11 (09-26) re-confirms expired. No new information this week.' },
+  { code: 'SORRY', note: 'Flipped to expired in the Update 2 window: S11 (GameRant, 09-26) and S12 (Eurogamer, 09-26) both list it as expired. Re-confirmed expired this week by S14 (10-11) and S12 (10-10). Pre-update sources had it active at 1,000 Gems (reward disputed — S7 said 500 Gems). S13 (09-23) and S3 still list it active but both are stale/grab-bag. Two-plus independent post-update sources agree; E3.' },
+  { code: 'CONQUER', note: 'Flipped to expired post-Update 2: S11 (09-26) and S12 (09-26) both list it as expired. Re-confirmed expired this week by S14 (10-11) and S12 (10-10). S13 (09-23) and S3 still list it active — stale/grab-bag. E3.' },
+  { code: 'SHIELDBREAKER', note: 'Flipped to expired post-Update 2: S11 (09-26) and S12 (09-26) both list it as expired. Re-confirmed expired this week by S14 (10-11) and S12 (10-10). S13 (09-23) and S3 still list it active — stale/grab-bag. E3.' },
+  { code: 'COMMANDER', note: 'Expired per S11 (GameRant, 09-26) and S14 (Pocket Tactics, 09-29 and again 10-11). S12 (10-10) omits it from the expired list (its list stops at SHIELDBREAKER) — no source lists it active this week. S13 (09-23) and S3 still list it active — stale/grab-bag. E3.' },
+  { code: 'BUGFIX', note: 'S2 (09-14) and S9 (09-12, nine-tracker cross-check) both reported expired; S6/S7 still listed it as active in early September — most likely expired between 09-07 and 09-14. Re-confirmed expired by S11 (09-26), S14 (09-29 and 10-11). S3 still lists it active — grab-bag.' },
+  { code: 'LEBALANCE', note: 'Same conflict pattern as BUGFIX: active per S6/S7 (early Sept), expired per S2 (09-14) and S9 (09-12). Re-confirmed expired by S11 (09-26), S14 (09-29 and 10-11). S3 still lists it active — grab-bag.' },
+  { code: 'D0ggy103', note: 'S2 (09-14) and S9 (09-12) say expired; S7 and S8 still list it as active — conflicting reports, newer-dated sources win. Re-confirmed expired by S11 (09-26), S14 (09-29 and 10-11). S3 still lists it active — grab-bag.' },
+  { code: 'CONQUEST', note: 'S2 (09-14) and S9 (09-12) say expired; S7 and S8 still list it as active — conflicting reports, newer-dated sources win. Re-confirmed expired by S11 (09-26), S14 (09-29 and 10-11). S3 still lists it active — grab-bag.' },
+  { code: '10KGoal', note: 'Status conflict: S2 (09-14) reported expired, while Game Rant (09-09, via S9) reported it as a newly active code and allthings.how still lists it active. Kept expired per the newest dated source; S11 (09-26) and S14 (10-11) re-confirm expired. No new information this week.' },
   { code: 'Trooper', note: 'Expired per S1; single source. No new information this week.' },
   { code: 'FIXED7', note: 'Expired per S1; single source. No new information this week.' },
   { code: 'U1TRAS3CR3T', note: 'Expired per S1; single source. No new information this week.' },
@@ -243,7 +268,7 @@ export function redeemFirstRecommendation(): { kind: 'reported_max'; reward: str
 }
 
 /** 全量证据复核基准日（gamemeta-codes-weekly-verify cron 每周一更新） */
-export const CODES_LAST_VERIFIED = '2026-10-05';
+export const CODES_LAST_VERIFIED = '2026-10-12';
 
 /**
  * Codes → Decision Entry（V1.2 Experiment A，方案 §10）。

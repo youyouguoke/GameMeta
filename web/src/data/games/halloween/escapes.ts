@@ -19,6 +19,8 @@ import type { RouteDef, ItemDef, Evidence } from '../../../lib/decision/escape/t
  * NOT been re-verified against 1.0.3/1.0.4 — re-verification is pending.
  * 2026-10-05 cron re-check: no patch newer than 1.0.4 found (official news page,
  * SteamDB and MP1st all stop at 1.0.4 / 09-25).
+ * 2026-10-12 cron re-check: still no patch newer than 1.0.4 (official news index,
+ * halloween-thegame.wiki patch log and MP1st all stop at 1.0.4 / 09-26).
  * PATCH_VERSION stays '1.0.2' until that re-check happens; do not read it as
  * "current game patch".
  */
