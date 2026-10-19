@@ -21,6 +21,12 @@ import type { RouteDef, ItemDef, Evidence } from '../../../lib/decision/escape/t
  * SteamDB and MP1st all stop at 1.0.4 / 09-25).
  * 2026-10-12 cron re-check: still no patch newer than 1.0.4 (official news index,
  * halloween-thegame.wiki patch log and MP1st all stop at 1.0.4 / 09-26).
+ * 2026-10-19 cron re-check: NEWER PATCHES FOUND — 1.1.0 (10-06, QoL/performance
+ * update, SteamDB build 25745427) and hotfix 1.1.1 (10-16, crash fixes; console
+ * update 1.017 per MP1st) have shipped. First DLC "Tower Farm" (free map)
+ * announced for 10-27. Neither patch's published notes document escape-route
+ * requirement changes, but route facts below have NOT been re-verified against
+ * 1.1.x — re-verification is pending.
  * PATCH_VERSION stays '1.0.2' until that re-check happens; do not read it as
  * "current game patch".
  */
