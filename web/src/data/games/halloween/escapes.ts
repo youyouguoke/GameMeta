@@ -29,6 +29,10 @@ import type { RouteDef, ItemDef, Evidence } from '../../../lib/decision/escape/t
  * 1.1.x — re-verification is pending.
  * PATCH_VERSION stays '1.0.2' until that re-check happens; do not read it as
  * "current game patch".
+ * 2026-10-26 cron re-check: no patch newer than 1.1.1 (10-16) found — official
+ * news index, SteamDB and web search all stop at 1.1.1; first DLC "Tower Farm"
+ * (free map) is due 2026-10-27 per the 1.1.0 announcement, so expect movement
+ * next week. PATCH_VERSION unchanged.
  */
 
 export const PATCH_VERSION = '1.0.2';
