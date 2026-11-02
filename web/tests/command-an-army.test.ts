@@ -73,13 +73,13 @@ describe('Why Did My Army Fail?（§24-30）', () => {
 });
 
 describe('What Should I Redeem First?（§13，禁止猜测）', () => {
-  it('返回最高 reported 奖励（1,000 Gems，可能并列）', () => {
+  it('返回最高 reported 奖励（ROME 3,000 Gems，2026-11-02 复核窗口）', () => {
     const r = redeemFirstRecommendation();
     expect(r.kind).toBe('reported_max');
     if (r.kind !== 'reported_max') throw new Error('expected reported_max');
-    expect(r.reward).toBe('1,000 Gems');
+    expect(r.reward).toBe('3,000 Gems');
     expect(r.codes.length).toBeGreaterThanOrEqual(1);
-    expect(r.codes).toContain('1MVISITS');
+    expect(r.codes).toContain('ROME');
   });
   it('带争议标注的奖励（credits / SORRY）不参与最大奖励判定', () => {
     const r = redeemFirstRecommendation();
@@ -90,10 +90,11 @@ describe('What Should I Redeem First?（§13，禁止猜测）', () => {
   it('混合单位奖励（Gems + Skill Crystals）不可比，不参与数值排序（非伪精确）', () => {
     const r = redeemFirstRecommendation();
     if (r.kind !== 'reported_max') throw new Error('expected reported_max');
-    expect(r.reward).toBe('1,000 Gems');
+    expect(r.reward).toBe('3,000 Gems');
     expect(r.codes).not.toContain('MONGOLS');
     expect(r.codes).not.toContain('UPDATE3');
     expect(r.codes).not.toContain('LAESTRYGONIAN');
+    expect(r.codes).not.toContain('HALLOWEEN'); // mixed-unit (Gems + Souls) stays excluded
   });
 });
 
