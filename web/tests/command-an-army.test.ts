@@ -73,7 +73,7 @@ describe('Why Did My Army Fail?（§24-30）', () => {
 });
 
 describe('What Should I Redeem First?（§13，禁止猜测）', () => {
-  it('返回最高 reported 奖励（ROME 3,000 Gems，2026-11-02 复核窗口）', () => {
+  it('返回最高 reported 奖励（ROME 3,000 Gems，2026-11-09 复核窗口）', () => {
     const r = redeemFirstRecommendation();
     expect(r.kind).toBe('reported_max');
     if (r.kind !== 'reported_max') throw new Error('expected reported_max');

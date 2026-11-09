@@ -7,31 +7,34 @@
  * - 两个以上独立信源一致 → corroborated；单一信源 → reported；信源互相矛盾 → 冲突写在该条 code 上。
  * - GameMeta 无游戏内访问权限，verified 级暂不可达——这是事实，不是偷懒。
  *
- * 多源矩阵（2026-11-02 联网复核，ROME/HALLOWEEN 更新窗口第一周）：
+ * 多源矩阵（2026-11-09 联网复核，NAVAL/SPARTANSARESOBACK/BUFFED 更新窗口第一周）：
  * S1 commandanarmy.me 09-06（stale，不再逐条引用）
- * S2 Beebom —— 11-01 刷新：新增 HALLOWEEN (2,500 Gems + 50 Souls, NEW) 与 ROME (3,000 Gems, NEW)；COSMETIC 仍印 5,000、GUILDFIX 仍 active 5k；expired 表仍 9 码；但 active 表回退为 grab-bag——争议七码全部重新列入 active → 争议七码方 holdout 回潮，金额与 GUILDFIX 读数仍有效
+ * S2 Beebom —— 11-07 刷新：新增 NAVAL (2,500 Gems + 10 Skill Crystals, NEW)、SPARTANSARESOBACK (2,500 + 10 SC, NEW)、BUFFED (2,500 + 6 SC, NEW)；其余仍是 grab-bag（CLASSES/COSMETIC 5k/GUILDFIX 5k active、争议七码全列 active）；expired 表 9（含 10KGoal）
  * S3 TryHardGuides —— 仍 9 月版 grab-bag，本周未刷新
- * S4 GamesRadar+ —— 10-19 版仍 served（本周搜索索引复核确认），无变化
+ * S4 GamesRadar+ —— 11-03 刷新（November 2026 版）：11 active（HALLOWEEN/ROME 标 new!、GUILDFIX 仍 active 5,000、COSMETIC 印 2,500——2,500 方新增当周读数）；expired 12 含争议七码、SORRY/CONQUER/SHIELDBREAKER/COMMANDER/@D0ggy103
  * S5 games.gg —— 10-12 版仍 served，无变化
- * S6 ProGameGuides —— 10-31 刷新：11 active（HALLOWEEN NEW 2.5k+50 Souls、ROME NEW 3k、CLASSES、COSMETIC 2,500、GUILDFIX 5k active）；inactive 14 含争议七码
- * S7 Destructoid —— 10-31 刷新（"We looked for new codes!" 本周有收获）：HALLOWEEN (New) 2.5k+50 Souls、ROME (New) 3k；COSMETIC 2,500；GUILDFIX 仍 active 5k
+ * S6 ProGameGuides —— 11-05 刷新：仍 11 active，称 HALLOWEEN 为最新码；列表本体本周被 bot 验证墙挡住，构成 presumed 沿用 10-31 读数（已标注为局限，非逐条复核）
+ * S7 Destructoid —— 11-08 刷新（"We added new codes!"）：新增 NAVAL/SPARTANSARESOBACK/BUFFED（均 New，金额与 S2/S23 一致）；同时将旧九码（CLASSES/COSMETIC/GUILDFIX/LAESTRYGONIAN/UPDATE3/MONGOLS/SKILLTREE/OCTOBER3/SATURDAY）全部翻入 expired——本周唯一报该翻转的源；expired 表 23（COMMANDER 漏列）
  * S8 commandanarmygame.wiki | S9 commandanarmycodes.wiki（均 stale）
- * S10 Radio Times —— 10-30 重发布：active 9（COSMETIC 2.5k 标 NEW!、CLASSES、GUILDFIX 5k active）；expired 11，删去 D0ggy103/LEBALANCE/CONQUEST/BUGFIX/10KGoal（omission，非复活）
- * S11 GameRant —— 10-20 版未变
- * S12 Eurogamer —— 原 URL 本周 404，未复抓；维持 10-21 读数
+ * S10 Radio Times —— 11-02 重发布：active 11（GUILDFIX 5k active、COSMETIC 2.5k）；expired 11
+ * S11 GameRant —— 11-02 刷新：active 含 HALLOWEEN/ROME/CLASSES（"Two new codes"注记）；expired 列 GUILDFIX (5k + 10 SC) 及争议七码与旧码
+ * S12 Eurogamer —— 搜索索引仍 9 月版，未复抓
  * S13 command-an-army.com 09-23（stale）
- * S14 Pocket Tactics —— 11-01 刷新：新增 HALLOWEEN (new!)、ROME (new!)；COSMETIC 仍 5k；GUILDFIX 仍 expired；expired 16
+ * S14 Pocket Tactics —— 维持 11-01 读数（页面未再更新）：HALLOWEEN/ROME 入列；COSMETIC 仍 5k；GUILDFIX 仍 expired；expired 16
  * S15/S16 YouTube 创作者视频（社区源，aging）
- * S17 PCGamesN —— 直连仍抓到 10-06 陈旧缓存（GUILDFIX 印 new active，与 live 索引矛盾）；live 索引已翻 November 2026 并显示 HALLOWEEN/ROME → 维持 10-18 全量读数（GUILDFIX expired），待复抓
+ * S17 PCGamesN —— 11-01 刷新，本周本体可抓：active 9（HALLOWEEN 2.5k+50 souls、ROME 3k、CLASSES、SKILLTREE、MONGOLS、UPDATE3、LAESTRYGONIAN、SATURDAY、OCTOBER3）——COSMETIC 双表除名（omission，非翻转）；expired 16 含 GUILDFIX、COMMANDER、BUGFIX、LEBALANCE、CONQUEST、D0ggy103
  * S18 Roblox Den 未复抓，维持 10 月版读数
- * S19 commandanarmy.cc —— 页面仍显示 last updated 10/22，未变
- * S20 RoCodes 未复抓，维持 10-23 grab-bag 读数
- * S21 commandanarmydb.wiki —— 本周新浮出聚合源（"9 Active Codes (October 2026)"），未深读，登记为候选
+ * S19 commandanarmy.cc —— 未复抓，维持 10-22 读数
+ * S20 RoCodes —— 11-03 核查：仍 25 码 grab-bag，尚未收录 NAVAL/SPARTANSARESOBACK/BUFFED；仅作存在性交叉核对
+ * S21 commandanarmydb.wiki —— 候选源，本周未深读
+ * S22 Insider Gaming —— 本周新浮出（约 11-07）：纯 grab-bag（SORRY/CONQUER/OPTIMIZE/SHIELDBREAKER/WAR/RELEASE 全列 active，expired 表为空）——登记为 holdout 型，仅作存在性交叉核对
+ * S23 CenárioMT（巴西）—— 本周新浮出（11-07）：印证 NAVAL/SPARTANSARESOBACK/BUFFED 为 11 月新码；明印 SPARTANSARESOBACK 2,500 Gems + 10 Skill Crystals、BUFFED 2,500 + 6 Skill Crystals
  * 本周结论：
- * 新增两码——HALLOWEEN（2,500 Gems + 50 Souls）与 ROME（3,000 Gems）：S2(11-01)/S6(10-31)/S7(10-31)/S14(11-01) 四家一致，独立 owner 三方（Beebom / ProGameGuides / Destructoid / Network N），E3 corroborated；ROME 读数暗示 Rome 更新窗口，50 Souls 为新币种（此前无源印过 Souls）；
- * 争议七码维持 reported_expired：fresh 编辑源（S4 10-19、S6 10-31、S7 10-31、S10 10-30、S11 10-20、S14 11-01）一致 expired；S2(11-01) 本周回退 grab-bag 全列 active，记为 holdout；
- * GUILDFIX 僵局第四周：active 方 = S2(11-01)/S6(10-31)/S7(10-31)/S10(10-30)；expired 方 = S11(10-20)/S12(10-21)/S14(11-01)/S17(10-18)/S19(10-22)。本周双方新鲜度打平（各有 10-31~11-01 读数），日期裁决失效，维持 reported_active 并逐条记录，下周续查；
- * COSMETIC 金额冲突延续：5,000 方 = S2(11-01)、S14(11-01)、S17(10-18)；2,500 方本周新增 S6(10-31)、S7(10-31)、S10(10-30) 三个当周读数（连同旧读数共十余家）。rewardNote 更新，不裁决；
+ * 新增三码——NAVAL（2,500 Gems + 10 Skill Crystals）、SPARTANSARESOBACK（2,500 + 10 SC）、BUFFED（2,500 + 6 SC）：S2(11-07)/S7(11-08)/S23(11-07) 三家独立 owner 金额逐字一致 → E3 corroborated；更新窗口锁定 11-06~11-07（S6 11-05 尚无、S2 11-07 已收录）；11-07 YouTube 创作者视频侧面印证（社区源，E4 纹理）；
+ * S7(11-08) 将旧九码全部翻 expired——单源翻转，不裁决：九码维持 reported_active，逐条记录冲突，列为下周复核重点；
+ * GUILDFIX 僵局第五周：active 方 = S2(11-07)/S4(11-03)/S6(11-05)/S10(11-02)；expired 方 = S7(11-08)/S11(11-02)/S14(11-01)/S17(11-01)——4v4 新鲜度打平；expired 方现握最新单笔读数（11-08），但单笔最新不裁决，维持 reported_active 并逐条记录；
+ * COSMETIC 金额冲突延续：5,000 方当周读数 = S2(11-07)/S14(11-01)；2,500 方当周读数 = S4(11-03)/S7(11-08)；S17(11-01) 双表除名（omission）。rewardNote 更新，不裁决；
+ * HALLOWEEN/ROME 进入第二周：全部新鲜源续报，S7 已摘 New 标记（自然老化），无新冲突；
  * 1MVISITS/credits/Humvi 仍无任何现源收录，无变化。
  */
 
@@ -56,64 +59,93 @@ export interface ExpiredCode {
 
 export const CODE_SOURCES = {
   S1: 'commandanarmy.me — independent fan guide, self-reported verification 2026-09-06 (stale)',
-  S2: 'Beebom codes list — refreshed 2026-11-01: adds HALLOWEEN (2,500 Gems + 50 Souls, NEW) and ROME (3,000 Gems, NEW); still prints COSMETIC at 5,000 and GUILDFIX active at 5k; expired table still 9 codes — but its active table regressed to grab-bag, re-listing all seven contested codes (RANKED/GUILD/PARRY/RAPIER/OPTIMIZE/WAR/RELEASE) as active',
+  S2: 'Beebom codes list — refreshed 2026-11-07: adds NAVAL (2,500 Gems + 10 Skill Crystals, NEW), SPARTANSARESOBACK (2,500 + 10 SC, NEW) and BUFFED (2,500 + 6 SC, NEW); below the new five it is still a full grab-bag (CLASSES, COSMETIC 5k, GUILDFIX 5k active, the contested seven active); expired table 9 (SHIELDBREAKER/CONQUER/COMMANDER/SORRY/BUGFIX/LEBALANCE/10KGoal/D0ggy103/CONQUEST)',
   S3: 'Try Hard Guides — refreshed 2026-10-18/19; still a full grab-bag (23 codes listed "active" incl. SHIELDBREAKER/CONQUER/SORRY, zero in its expired table) — existence cross-checks only',
-  S4: 'GamesRadar+ — refreshed 2026-10-19: adds CLASSES (2,500 Gems + 10 Skill Crystals, new!); COSMETIC at 2,500; the contested seven moved to expired (the last large tracker to flip); GUILDFIX still listed active at 5,000; COMMANDER and @D0ggy103 explicitly expired',
-  S5: 'games.gg — October 2026 version (working list dated 2026-10-12, retrieved this week): 7 working (COSMETIC 2,500 marked newest; CLASSES not yet listed); 17 expired including GUILDFIX and the contested seven — now fresh, and on the expired side for GUILDFIX',
-  S6: 'Pro Game Guides — refreshed 2026-10-31: 11 active (HALLOWEEN 2.5k Gems + 50 Souls NEW, ROME 3k NEW, CLASSES, COSMETIC 2,500, GUILDFIX 5k active, plus the Update-3-window codes); 14 inactive including the contested seven',
-  S7: 'Destructoid — refreshed 2026-10-31 (freshest source this week, and its "we looked for new codes" check found the two new codes): HALLOWEEN 2.5k Gems + 50 Souls (New); ROME 3k Gems (New); CLASSES 2.5k Gems + 10 Skill Crystals; COSMETIC at 2,500; GUILDFIX still listed active at 5k Gems + 10 Skill Crystals; the contested seven expired',
+  S4: 'GamesRadar+ — refreshed 2026-11-03 (November 2026 edition): 11 active (HALLOWEEN and ROME marked new!, GUILDFIX still listed active at 5,000, COSMETIC at 2,500 — a fresh read on the 2,500 side); expired 12 incl the contested seven, SORRY/CONQUER/SHIELDBREAKER/COMMANDER/@D0ggy103',
+  S5: 'games.gg — October 2026 version (working list dated 2026-10-12, not re-dated this week): 7 working (COSMETIC 2,500 marked newest; CLASSES not yet listed); 17 expired including GUILDFIX and the contested seven',
+  S6: 'Pro Game Guides — refreshed 2026-11-05: still 11 active codes, HALLOWEEN called the latest; the code table body sat behind a bot-verification wall this week, so composition is presumed unchanged from the 10-31 read (flagged as a limitation, not line-by-line re-confirmed)',
+  S7: 'Destructoid — refreshed 2026-11-08 ("We added new codes!"): adds NAVAL, SPARTANSARESOBACK and BUFFED (all marked New, amounts matching S2/S23); ALSO flips every previously active older code (CLASSES, COSMETIC, GUILDFIX, LAESTRYGONIAN, UPDATE3, MONGOLS, SKILLTREE, OCTOBER3, SATURDAY) to expired — the only source reporting that flip this week; expired table 23 (COMMANDER omitted)',
   S8: 'commandanarmygame.wiki — fan wiki, September 2026 (stale)',
   S9: 'commandanarmycodes.wiki — cross-checks nine trackers, last checked 2026-09-12 (stale)',
-  S10: 'Radio Times — republished 2026-10-30: 9 active codes (COSMETIC 2.5k marked NEW!, CLASSES, GUILDFIX 5k active, LAESTRYGONIAN, UPDATE3, MONGOLS, SKILLTREE, OCTOBER3, SATURDAY); expired table trimmed to 11 (the contested seven plus SORRY/CONQUER/SHIELDBREAKER/COMMANDER) — D0ggy103/LEBALANCE/CONQUEST/BUGFIX/10KGoal dropped from the expired table, an omission, not a revival',
-  S11: 'GameRant — refreshed 2026-10-20, body now fully retrievable: working = CLASSES (2.5k + 10 SC NEW), COSMETIC (prints "2.5k Gems and 10 Orange Gems" — amount agrees, second-currency wording drifts), UPDATE3, LAESTRYGONIAN, MONGOLS, SKILLTREE, OCTOBER3, SATURDAY; expired = GUILDFIX, the contested seven, and every older code (17 total) — GUILDFIX flipped to expired here',
-  S12: 'Eurogamer — refreshed 2026-10-21: working = CLASSES (2,500 + 10 SC NEW), COSMETIC 2,500, LAESTRYGONIAN, UPDATE3, MONGOLS, SKILLTREE, OCTOBER3, SATURDAY; GUILDFIX moved to expired; expired also lists the contested seven plus SORRY/CONQUER/SHIELDBREAKER; COMMANDER/BUGFIX/LEBALANCE/D0ggy103/CONQUEST/10KGoal omitted from both lists',
+  S10: 'Radio Times — republished 2026-11-02: 11 active (HALLOWEEN/ROME new!, COSMETIC 2.5k, CLASSES, GUILDFIX 5k active, LAESTRYGONIAN, UPDATE3, MONGOLS, SKILLTREE, OCTOBER3, SATURDAY); expired 11 (the contested seven plus SORRY/CONQUER/SHIELDBREAKER/COMMANDER)',
+  S11: 'GameRant — refreshed 2026-11-02 ("Two new Command An Army codes have just been released" — HALLOWEEN + ROME): active list includes CLASSES onward; expired lists GUILDFIX (5k Gems + 10 Skill Crystals) plus the contested seven and every older code',
+  S12: 'Eurogamer — refreshed 2026-10-21: working = CLASSES (2,500 + 10 SC NEW), COSMETIC 2,500, LAESTRYGONIAN, UPDATE3, MONGOLS, SKILLTREE, OCTOBER3, SATURDAY; GUILDFIX moved to expired; expired also lists the contested seven plus SORRY/CONQUER/SHIELDBREAKER; COMMANDER/BUGFIX/LEBALANCE/D0ggy103/CONQUEST/10KGoal omitted from both lists (the page has since fallen back to a September edition in search indexes — treated as stale)',
   S13: 'command-an-army.com — updated 2026-09-23; still lists SORRY/CONQUER/SHIELDBREAKER/COMMANDER as active — treated as stale on conflict',
-  S14: 'Pocket Tactics — refreshed 2026-11-01: adds HALLOWEEN (2.5k gems + 50 souls, new!) and ROME (3k gems, new!); COSMETIC still printed at 5k; GUILDFIX still expired; 16 expired including the contested seven, COMMANDER, D0ggy103, LEBALANCE, CONQUEST, BUGFIX',
+  S14: 'Pocket Tactics — refreshed 2026-11-01 (page not re-dated this week): adds HALLOWEEN (2.5k gems + 50 souls, new!) and ROME (3k gems, new!); COSMETIC still printed at 5k; GUILDFIX still expired; expired 16 including the contested seven, COMMANDER, D0ggy103, LEBALANCE, CONQUEST, BUGFIX',
   S15: 'YouTube creator videos, early October 2026 (community source) — mention MONGOLS/UPDATE3/LAESTRYGONIAN/SKILLTREE code existence; no reward amounts given',
-  S16: 'YouTube creator videos, week of 2026-10-12 (community source) — GUILDFIX 5,000 Gems + 10 Skill Crystals; SKILLTREE 5 Skill Crystals; an Archer-class update-window video appeared ~2026-10-17',
-  S17: 'PCGamesN — same Network N owner as S14 (counts once for independence); the direct fetch this week AGAIN returned a stale 2026-10-06 cache (GUILDFIX printed "new" active) while the live index has moved to November 2026 and shows HALLOWEEN/ROME — last full read 2026-10-18 stands (CLASSES new, GUILDFIX expired, contested seven expired); re-fetch pending',
+  S16: 'YouTube creator videos, week of 2026-10-12 (community source) — GUILDFIX 5,000 Gems + 10 Skill Crystals; SKILLTREE 5 Skill Crystals; an Archer-class update-window video appeared ~2026-10-17; a November update-codes video appeared 2026-11-07 covering the NAVAL/SPARTANSARESOBACK/BUFFED window',
+  S17: 'PCGamesN — same Network N owner as S14 (counts once for independence); refreshed 2026-11-01, full body retrievable this week: 9 active (HALLOWEEN 2.5k + 50 souls, ROME 3k, CLASSES, SKILLTREE, MONGOLS, UPDATE3, LAESTRYGONIAN, SATURDAY, OCTOBER3) — COSMETIC dropped from BOTH tables (omission, not a flip); expired 16 incl GUILDFIX, RELEASE, WAR, OPTIMIZE, RAPIER, PARRY, GUILD, RANKED, SORRY, SHIELDBREAKER, CONQUER, COMMANDER, BUGFIX, LEBALANCE, CONQUEST, D0ggy103',
   S18: 'Roblox Den — October 2026 version (not re-fetched this week, extractor 404): 7 active (COSMETIC 2,500; SKILLTREE; UPDATE3; MONGOLS; LAESTRYGONIAN; SATURDAY; OCTOBER3); GUILDFIX and GUILD marked "Check" (uncertain)',
-  S19: 'commandanarmy.cc — refreshed 2026-10-22: 8 active (CLASSES 2,500 new, COSMETIC 2,500, MONGOLS, LAESTRYGONIAN, UPDATE3, SKILLTREE, SATURDAY, OCTOBER3); GUILDFIX expired (citing Eurogamer + Pocket Tactics); the contested seven expired; its per-code source dates are sloppy — used as aggregate corroboration',
-  S20: 'RoCodes — aggregator source, last checked 2026-10-23 (not re-checked this week): 23 "active" codes (full grab-bag including every old code) — existence cross-checks only',
-  S21: 'commandanarmydb.wiki — new aggregator surfaced this week ("9 Active Codes, October 2026"), not yet fully read — registered as a candidate source for next week',
+  S19: 'commandanarmy.cc — refreshed 2026-10-22 (not re-fetched this week): 8 active (CLASSES 2,500 new, COSMETIC 2,500, MONGOLS, LAESTRYGONIAN, UPDATE3, SKILLTREE, SATURDAY, OCTOBER3); GUILDFIX expired (citing Eurogamer + Pocket Tactics); the contested seven expired; its per-code source dates are sloppy — used as aggregate corroboration',
+  S20: 'RoCodes — aggregator, checked 2026-11-03: still a 25-code grab-bag (every old code "active"), does NOT yet list NAVAL/SPARTANSARESOBACK/BUFFED — existence cross-checks only',
+  S21: 'commandanarmydb.wiki — aggregator surfaced last week ("9 Active Codes, October 2026"), not fully read — registered as a candidate source',
+  S22: 'Insider Gaming — new source surfaced this week (~2026-11-07): pure grab-bag (SORRY/CONQUER/OPTIMIZE/SHIELDBREAKER/WAR/RELEASE listed active, expired table empty) — registered as a holdout-style source, existence cross-checks only',
+  S23: 'CenarioMT (Brazilian gaming site) — new source surfaced this week (2026-11-07): corroborates NAVAL/SPARTANSARESOBACK/BUFFED as the November new codes; prints SPARTANSARESOBACK 2,500 Gems + 10 Skill Crystals and BUFFED 2,500 Gems + 6 Skill Crystals',
 } as const;
 
 export const codes: ArmyCode[] = [
+  {
+    code: 'NAVAL',
+    reward: '2,500 Gems, 10 Skill Crystals',
+    status: 'reported_active',
+    evidenceLevel: 'E3',
+    evidence: 'New this week — the NAVAL/SPARTANSARESOBACK/BUFFED update window, first seen between the S6 (11-05) read, which does not have it, and the S2 (11-07) read, which does. Corroborated by three independent owners with identical amounts: S2 (Beebom, 11-07, NEW), S7 (Destructoid, 11-08, New) and S23 (CenarioMT, 11-07, novo), all printing 2,500 Gems + 10 Skill Crystals. A YouTube creator video dated 11-07 also covers the new update codes (community source, E4 texture). The three codes arriving together suggest a naval/Sparta-themed update window; treat the theme as context, not confirmed patch content.',
+    lastVerified: '2026-11-09',
+    sources: ['S2', 'S7', 'S23'],
+  },
+  {
+    code: 'SPARTANSARESOBACK',
+    reward: '2,500 Gems, 10 Skill Crystals',
+    status: 'reported_active',
+    evidenceLevel: 'E3',
+    evidence: 'New this week, same window as NAVAL. Same three independent sources agree on the exact bundle — S2 (11-07, NEW), S7 (11-08, New) and S23 (11-07, which spells out 2,500 Gems + 10 Skill Crystals). The code name plus the joint timing with NAVAL and BUFFED suggests a unit-rebalance or Spartan-themed update window; treat the theme as context, not confirmed patch content.',
+    lastVerified: '2026-11-09',
+    sources: ['S2', 'S7', 'S23'],
+  },
+  {
+    code: 'BUFFED',
+    reward: '2,500 Gems, 6 Skill Crystals',
+    status: 'reported_active',
+    evidenceLevel: 'E3',
+    evidence: 'New this week, same window as NAVAL and SPARTANSARESOBACK. Same three independent sources agree — S2 (11-07, NEW), S7 (11-08, New) and S23 (11-07, which spells out 2,500 Gems + 6 Skill Crystals); all three print 6 Skill Crystals rather than 10, making this the lowest-SC bundle of the window. Same theme caveat as the other two: context, not confirmed patch content.',
+    lastVerified: '2026-11-09',
+    sources: ['S2', 'S7', 'S23'],
+  },
   {
     code: 'HALLOWEEN',
     reward: '2,500 Gems, 50 Souls',
     status: 'reported_active',
     evidenceLevel: 'E3',
-    evidence: 'New this week (ROME/HALLOWEEN update window). Corroborated by every fresh source read — S2 (Beebom, 11-01, NEW), S6 (ProGameGuides, 10-31, NEW), S7 (Destructoid, 10-31, New — freshest editorial read this week) and S14 (Pocket Tactics, 11-01, new!) all print the same 2,500 Gems + 50 Souls bundle; the S17 live index (November 2026 version, body still a stale cache) also shows it. Three independent owners (Beebom / ProGameGuides / Destructoid / Network N). Souls is a currency no prior source has printed — new to this window.',
-    lastVerified: '2026-11-02',
-    sources: ['S2', 'S6', 'S7', 'S14'],
+    evidence: 'Second week. Still corroborated by every fresh source read — S2 (11-07), S4 (11-03, new!), S6 (11-05), S7 (11-08 — the New tag is gone, natural aging), S10 (11-02, NEW!), S11 (11-02), S14 (11-01) and S17 (11-01, "2.5k gems and 50 souls"); the reward wording holds at 2,500 Gems + 50 Souls across all of them. Three-plus independent owners. Souls remains a currency no pre-window source has printed.',
+    lastVerified: '2026-11-09',
+    sources: ['S2', 'S4', 'S6', 'S7', 'S10', 'S11', 'S14', 'S17'],
   },
   {
     code: 'ROME',
     reward: '3,000 Gems',
     status: 'reported_active',
     evidenceLevel: 'E3',
-    evidence: 'New this week, same window as HALLOWEEN. Same four fresh reads agree on 3,000 Gems — S2 (11-01, NEW), S6 (10-31, NEW), S7 (10-31, New), S14 (11-01, new!); the S17 live index shows it too. Three independent owners. The code name plus S7/S6 dating suggests a Rome-themed update window; treat the theme as context, not confirmed patch content.',
-    lastVerified: '2026-11-02',
-    sources: ['S2', 'S6', 'S7', 'S14'],
+    evidence: 'Second week, same window as HALLOWEEN. Same fresh reads agree on 3,000 Gems — S2 (11-07), S4 (11-03, new!), S6 (11-05), S7 (11-08), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01). The Rome theme remains context, not confirmed patch content.',
+    lastVerified: '2026-11-09',
+    sources: ['S2', 'S4', 'S6', 'S7', 'S10', 'S11', 'S14', 'S17'],
   },
   {
     code: 'CLASSES',
     reward: '2,500 Gems, 10 Skill Crystals',
     status: 'reported_active',
     evidenceLevel: 'E3',
-    evidence: 'Third week. Corroborated again by every fresh source this week — S2 (11-01), S6 (10-31), S7 (10-31), S10 (10-30) and S14 (11-01) alongside the standing S4 (10-19), S11 (10-20), S12 (10-21), S17 (10-18) and S19 (10-22) reads; all print the same 2,500 Gems + 10 Skill Crystals bundle. Arrived with the [UPD] class-update window; a YouTube creator video dated ~10-17 references an Archer-class update, corroborating the update window (community source only).',
-    lastVerified: '2026-11-02',
-    sources: ['S2', 'S4', 'S6', 'S7', 'S10', 'S11', 'S12', 'S14', 'S17', 'S19'],
+    evidence: 'Fourth week. Still listed active by every fresh read — S2 (11-07), S4 (11-03), S6 (11-05), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01) — alongside the standing S19 read; amounts still 2,500 Gems + 10 Skill Crystals everywhere. STATUS CONFLICT as of 2026-11-09: S7 (Destructoid, 11-08) flipped CLASSES to expired alongside the NAVAL/SPARTANSARESOBACK/BUFFED window — a single-source flip against seven fresh reads, not adjudicated; flagged for next week.',
+    lastVerified: '2026-11-09',
+    sources: ['S2', 'S4', 'S6', 'S7', 'S10', 'S11', 'S14', 'S17', 'S19'],
   },
   {
     code: 'COSMETIC',
     reward: '5,000 Gems, 10 Skill Crystals',
-    rewardNote: 'Reward amount in conflict — the 5,000-Gems side is now the minority: S2 (Beebom, 11-01), S14 (Pocket Tactics, 11-01) and S17 (PCGamesN, 10-18) print 5,000 Gems + 10 Skill Crystals. The 2,500-Gems side has grown to twelve-plus sources and gained three same-week reads: S6 (10-31), S7 (10-31) and S10 (10-30), alongside S3 (10-18), S4 (10-19), S5 (10-12), S11 (10-20 — amount agrees but prints "Orange Gems" as the second currency), S12 (10-21) and S19 (10-22). The 10 Skill Crystals part agrees everywhere except the S11 currency wording. Kept at the originally reported 5,000 in the reward field; not adjudicated.',
+    rewardNote: 'Reward amount in conflict — the 5,000-Gems side is now the minority: S2 (Beebom, 11-07) and S14 (Pocket Tactics, 11-01) print 5,000 Gems + 10 Skill Crystals this week. The 2,500-Gems side gained two same-week fresh reads: S4 (GamesRadar+, 11-03) and S7 (Destructoid, 11-08 — printed 2,500 in its list while flipping the code to expired), alongside the standing S3, S5, S11, S12, S19 reads. S17 (PCGamesN, 11-01) dropped COSMETIC from BOTH tables — an omission, not a flip. The 10 Skill Crystals part agrees everywhere except the S11 currency wording. Kept at the originally reported 5,000 in the reward field; not adjudicated.',
     status: 'reported_active',
     evidenceLevel: 'E3',
-    evidence: 'Fourth week. Existence and active status corroborated again by every fresh source this week — S2 (11-01), S6 (10-31), S7 (10-31), S10 (10-30) and S14 (11-01), alongside the standing S3, S4 (10-19), S5 (10-12), S11 (10-20), S12 (10-21), S17 (10-18) and S19 (10-22) reads. Reward bundle follows the Skill Crystals currency introduced in Update 3; the amount remains contested (see rewardNote).',
-    lastVerified: '2026-11-02',
+    evidence: 'Fifth week. Existence and active status corroborated again by S2 (11-07), S4 (11-03), S6 (11-05), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01 — omits the code from both tables, an omission), alongside the standing reads. Amount remains contested (see rewardNote). STATUS CONFLICT as of 2026-11-09: S7 (Destructoid, 11-08) flipped COSMETIC to expired — a single-source flip, not adjudicated; flagged for next week.',
+    lastVerified: '2026-11-09',
     sources: ['S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S10', 'S11', 'S12', 'S14', 'S17', 'S19'],
   },
   {
@@ -121,134 +153,134 @@ export const codes: ArmyCode[] = [
     reward: '5,000 Gems, 10 Skill Crystals',
     status: 'reported_active',
     evidenceLevel: 'E3',
-    evidence: 'STATUS CONTESTED as of 2026-11-02 — not adjudicated; the deadlock enters its fourth week and freshness is now TIED, so the newest-dated-source tiebreak no longer resolves it. The active side: S2 (Beebom, 11-01), S6 (ProGameGuides, 10-31), S7 (Destructoid, 10-31 — third consecutive active read across 10-18/10-24/10-31) and S10 (Radio Times, 10-30). The expired side: S14 (Pocket Tactics, 11-01), S19 (commandanarmy.cc, 10-22), S12 (Eurogamer, 10-21), S11 (GameRant, 10-20) and S17 (PCGamesN, 10-18). Both sides carry 10-31~11-01 reads, so the status stays reported_active purely on the prior convention; the conflict is documented here, not adjudicated silently. Flagged again for next week.',
-    lastVerified: '2026-11-02',
-    sources: ['S2', 'S4', 'S6', 'S7', 'S10', 'S11', 'S12', 'S14', 'S17', 'S18', 'S19'],
+    evidence: 'STATUS CONTESTED as of 2026-11-09 — not adjudicated; the deadlock enters its fifth week and now splits 4 vs 4 on fresh reads. The active side: S2 (Beebom, 11-07), S4 (GamesRadar+, 11-03), S6 (ProGameGuides, 11-05) and S10 (Radio Times, 11-02). The expired side: S7 (Destructoid, 11-08 — this week flipped it to expired alongside the nine-code sweep), S11 (GameRant, 11-02), S14 (Pocket Tactics, 11-01) and S17 (PCGamesN, 11-01). The expired side now holds the single freshest read (11-08), but one newest-dated source does not adjudicate a 4v4 split; the status stays reported_active purely on the prior convention. Conflict documented, flagged again for next week.',
+    lastVerified: '2026-11-09',
+    sources: ['S2', 'S4', 'S6', 'S7', 'S10', 'S11', 'S14', 'S17', 'S18', 'S19'],
   },
   {
     code: 'SATURDAY',
     reward: '1,000 Gems',
     status: 'reported_active',
     evidenceLevel: 'E3',
-    evidence: 'Update 3-window code. Re-confirmed this week by S2 (11-01), S4 (10-19), S5 (10-12), S6 (10-31), S7 (10-31), S10 (10-30), S11 (10-20), S12 (10-21), S14 (11-01), S17 (10-18) and S19 (10-22); amount 1,000 Gems consistent across all of them.',
-    lastVerified: '2026-11-02',
-    sources: ['S2', 'S4', 'S5', 'S6', 'S7', 'S10', 'S11', 'S12', 'S14', 'S17', 'S19'],
+    evidence: 'Update 3-window code. Re-confirmed this week by S2 (11-07), S4 (11-03), S6 (11-05), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01); amount 1,000 Gems consistent across all of them. STATUS CONFLICT as of 2026-11-09: S7 (Destructoid, 11-08) flipped SATURDAY to expired with the nine-code sweep — a single-source flip, not adjudicated; flagged for next week.',
+    lastVerified: '2026-11-09',
+    sources: ['S2', 'S4', 'S6', 'S7', 'S10', 'S11', 'S14', 'S17', 'S19'],
   },
   {
     code: 'OCTOBER3',
     reward: '1,000 Gems',
     status: 'reported_active',
     evidenceLevel: 'E3',
-    evidence: 'Update 3-window code. Re-confirmed this week by S2 (11-01), S4 (10-19), S5 (10-12), S6 (10-31), S7 (10-31), S10 (10-30), S11 (10-20), S12 (10-21), S14 (11-01), S17 (10-18) and S19 (10-22); amount 1,000 Gems consistent across all of them.',
-    lastVerified: '2026-11-02',
-    sources: ['S2', 'S4', 'S5', 'S6', 'S7', 'S10', 'S11', 'S12', 'S14', 'S17', 'S19'],
+    evidence: 'Update 3-window code. Re-confirmed this week by S2 (11-07), S4 (11-03), S6 (11-05), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01); amount 1,000 Gems consistent across all of them. STATUS CONFLICT as of 2026-11-09: S7 (Destructoid, 11-08) flipped OCTOBER3 to expired with the nine-code sweep — a single-source flip, not adjudicated; flagged for next week.',
+    lastVerified: '2026-11-09',
+    sources: ['S2', 'S4', 'S6', 'S7', 'S10', 'S11', 'S14', 'S17', 'S19'],
   },
   {
     code: 'UPDATE3',
     reward: '700 Gems, 2 Skill Crystals',
     status: 'reported_active',
     evidenceLevel: 'E3',
-    evidence: 'Update 3 code. Re-confirmed this week by S2 (11-01), S4 (10-19), S5 (10-12), S6 (10-31), S7 (10-31), S10 (10-30), S11 (10-20), S12 (10-21), S14 (11-01), S17 (10-18) and S19 (10-22); amounts consistent everywhere (700 Gems + 2 Skill Crystals).',
-    lastVerified: '2026-11-02',
-    sources: ['S2', 'S4', 'S5', 'S6', 'S7', 'S10', 'S11', 'S12', 'S14', 'S17', 'S19'],
+    evidence: 'Update 3 code. Re-confirmed this week by S2 (11-07), S4 (11-03), S6 (11-05), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01); amounts consistent everywhere (700 Gems + 2 Skill Crystals). STATUS CONFLICT as of 2026-11-09: S7 (Destructoid, 11-08) flipped UPDATE3 to expired with the nine-code sweep — a single-source flip, not adjudicated; flagged for next week.',
+    lastVerified: '2026-11-09',
+    sources: ['S2', 'S4', 'S6', 'S7', 'S10', 'S11', 'S14', 'S17', 'S19'],
   },
   {
     code: 'MONGOLS',
     reward: '1,000 Gems, 2 Skill Crystals',
     status: 'reported_active',
     evidenceLevel: 'E3',
-    evidence: 'Update 3 code (Mongol update). Re-confirmed this week by S2 (11-01), S4 (10-19), S5 (10-12), S6 (10-31), S7 (10-31), S10 (10-30), S11 (10-20), S12 (10-21), S14 (11-01), S17 (10-18) and S19 (10-22); amounts consistent everywhere (1,000 Gems + 2 Skill Crystals).',
-    lastVerified: '2026-11-02',
-    sources: ['S2', 'S4', 'S5', 'S6', 'S7', 'S10', 'S11', 'S12', 'S14', 'S17', 'S19'],
+    evidence: 'Update 3 code (Mongol update). Re-confirmed this week by S2 (11-07), S4 (11-03), S6 (11-05), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01); amounts consistent everywhere (1,000 Gems + 2 Skill Crystals). STATUS CONFLICT as of 2026-11-09: S7 (Destructoid, 11-08) flipped MONGOLS to expired with the nine-code sweep — a single-source flip, not adjudicated; flagged for next week.',
+    lastVerified: '2026-11-09',
+    sources: ['S2', 'S4', 'S6', 'S7', 'S10', 'S11', 'S14', 'S17', 'S19'],
   },
   {
     code: 'LAESTRYGONIAN',
     reward: '700 Gems, 2 Skill Crystals',
     status: 'reported_active',
     evidenceLevel: 'E3',
-    evidence: 'Update 3 code. Re-confirmed this week by S2 (11-01), S4 (10-19), S5 (10-12), S6 (10-31), S7 (10-31), S10 (10-30), S11 (10-20), S12 (10-21), S14 (11-01), S17 (10-18) and S19 (10-22); amounts consistent everywhere (700 Gems + 2 Skill Crystals).',
-    lastVerified: '2026-11-02',
-    sources: ['S2', 'S4', 'S5', 'S6', 'S7', 'S10', 'S11', 'S12', 'S14', 'S17', 'S19'],
+    evidence: 'Update 3 code. Re-confirmed this week by S2 (11-07), S4 (11-03), S6 (11-05), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01); amounts consistent everywhere (700 Gems + 2 Skill Crystals). STATUS CONFLICT as of 2026-11-09: S7 (Destructoid, 11-08) flipped LAESTRYGONIAN to expired with the nine-code sweep — a single-source flip, not adjudicated; flagged for next week.',
+    lastVerified: '2026-11-09',
+    sources: ['S2', 'S4', 'S6', 'S7', 'S10', 'S11', 'S14', 'S17', 'S19'],
   },
   {
     code: 'SKILLTREE',
     reward: '5 Skill Crystals',
     status: 'reported_active',
     evidenceLevel: 'E3',
-    evidence: 'Re-confirmed this week by S2 (11-01), S4 (10-19), S5 (10-12), S6 (10-31), S7 (10-31), S10 (10-30), S11 (10-20), S12 (10-21), S14 (11-01), S17 (10-18) and S19 (10-22); 5 Skill Crystals consistent everywhere. No Gems component reported by any source.',
-    lastVerified: '2026-11-02',
-    sources: ['S2', 'S4', 'S5', 'S6', 'S7', 'S10', 'S11', 'S12', 'S14', 'S17', 'S19'],
+    evidence: 'Re-confirmed this week by S2 (11-07), S4 (11-03), S6 (11-05), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01); 5 Skill Crystals consistent everywhere. No Gems component reported by any source. STATUS CONFLICT as of 2026-11-09: S7 (Destructoid, 11-08) flipped SKILLTREE to expired with the nine-code sweep — a single-source flip, not adjudicated; flagged for next week.',
+    lastVerified: '2026-11-09',
+    sources: ['S2', 'S4', 'S6', 'S7', 'S10', 'S11', 'S14', 'S17', 'S19'],
   },
   {
     code: 'RELEASE',
     reward: '500 Gems',
     status: 'reported_expired',
     evidenceLevel: 'E3',
-    evidence: 'Holding; flipped 2026-10-19. The expired side stays unanimous among fresh editorial sources: S4 (10-19), S5 (10-12), S6 (10-31), S7 (10-31), S10 (10-30), S11 (10-20), S12 (10-21), S14 (11-01), S17 (10-18) and S19 (10-22). This week S2 (Beebom, 11-01) REGRESSED to grab-bag and re-listed all seven as active — downgraded to holdout status alongside S3/S20. Conflict documented, not adjudicated silently.',
-    lastVerified: '2026-11-02',
-    sources: ['S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S10', 'S11', 'S12', 'S14', 'S17', 'S19', 'S20'],
+    evidence: 'Holding; flipped 2026-10-19. The expired side stays unanimous among fresh editorial sources: S4 (11-03), S7 (11-08), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01). Holdouts listing it active: S2 (11-07, still grab-bag) and the S3/S20/S22 grab-bags. Conflict documented, not adjudicated silently.',
+    lastVerified: '2026-11-09',
+    sources: ['S2', 'S3', 'S4', 'S7', 'S10', 'S11', 'S14', 'S17', 'S20', 'S22'],
   },
   {
     code: 'WAR',
     reward: '500 Gems',
     status: 'reported_expired',
     evidenceLevel: 'E3',
-    evidence: 'Same flip as RELEASE (2026-10-19); holding. Expired per S4 (10-19), S5 (10-12), S6 (10-31), S7 (10-31), S10 (10-30), S11 (10-20), S12 (10-21), S14 (11-01), S17 (10-18) and S19 (10-22). Holdouts listing it active: S2 (11-01, regressed to grab-bag this week) and the S3/S20 grab-bags. Conflict documented, not adjudicated silently.',
-    lastVerified: '2026-11-02',
-    sources: ['S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S10', 'S11', 'S12', 'S14', 'S17', 'S19', 'S20'],
+    evidence: 'Same flip as RELEASE (2026-10-19); holding. Expired per S4 (11-03), S7 (11-08), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01). Holdouts listing it active: S2 (11-07, still grab-bag) and the S3/S20/S22 grab-bags. Conflict documented, not adjudicated silently.',
+    lastVerified: '2026-11-09',
+    sources: ['S2', 'S3', 'S4', 'S7', 'S10', 'S11', 'S14', 'S17', 'S20', 'S22'],
   },
   {
     code: 'OPTIMIZE',
     reward: '700 Gems',
     status: 'reported_expired',
     evidenceLevel: 'E3',
-    evidence: 'Same flip as RELEASE (2026-10-19); holding. Expired per S4 (10-19), S5 (10-12), S6 (10-31), S7 (10-31), S10 (10-30), S11 (10-20), S12 (10-21), S14 (11-01), S17 (10-18) and S19 (10-22). Holdouts listing it active: S2 (11-01, regressed to grab-bag this week) and the S3/S20 grab-bags. Conflict documented, not adjudicated silently.',
-    lastVerified: '2026-11-02',
-    sources: ['S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S10', 'S11', 'S12', 'S14', 'S17', 'S19', 'S20'],
+    evidence: 'Same flip as RELEASE (2026-10-19); holding. Expired per S4 (11-03), S7 (11-08), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01). Holdouts listing it active: S2 (11-07, still grab-bag) and the S3/S20/S22 grab-bags. Conflict documented, not adjudicated silently.',
+    lastVerified: '2026-11-09',
+    sources: ['S2', 'S3', 'S4', 'S7', 'S10', 'S11', 'S14', 'S17', 'S20', 'S22'],
   },
   {
     code: 'RANKED',
     reward: '300 Gems',
     status: 'reported_expired',
     evidenceLevel: 'E3',
-    evidence: 'Update 2 code (Ranked mode). Same flip as RELEASE (2026-10-19); holding. Expired per S4 (10-19), S5 (10-12), S6 (10-31), S7 (10-31), S10 (10-30), S11 (10-20), S12 (10-21), S14 (11-01), S17 (10-18) and S19 (10-22). Holdouts listing it active: S2 (11-01, regressed to grab-bag this week) and the S3/S20 grab-bags. Conflict documented, not adjudicated silently.',
-    lastVerified: '2026-11-02',
-    sources: ['S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S10', 'S11', 'S12', 'S14', 'S17', 'S19', 'S20'],
+    evidence: 'Update 2 code (Ranked mode). Same flip as RELEASE (2026-10-19); holding. Expired per S4 (11-03), S7 (11-08), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01). Holdouts listing it active: S2 (11-07, still grab-bag) and the S3/S20/S22 grab-bags. Conflict documented, not adjudicated silently.',
+    lastVerified: '2026-11-09',
+    sources: ['S2', 'S3', 'S4', 'S7', 'S10', 'S11', 'S14', 'S17', 'S20', 'S22'],
   },
   {
     code: 'GUILD',
     reward: '300 Gems',
     status: 'reported_expired',
     evidenceLevel: 'E3',
-    evidence: 'Update 2 code (Guilds). Same flip as RELEASE (2026-10-19); holding. Expired per S4 (10-19), S5 (10-12), S6 (10-31), S7 (10-31), S10 (10-30), S11 (10-20), S12 (10-21), S14 (11-01), S17 (10-18) and S19 (10-22); S18 last read it "Check" (uncertain). Holdouts listing it active: S2 (11-01, regressed to grab-bag this week) and the S3/S20 grab-bags. Conflict documented, not adjudicated silently.',
-    lastVerified: '2026-11-02',
-    sources: ['S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S10', 'S11', 'S12', 'S14', 'S17', 'S18', 'S19', 'S20'],
+    evidence: 'Update 2 code (Guilds). Same flip as RELEASE (2026-10-19); holding. Expired per S4 (11-03), S7 (11-08), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01); S18 last read it "Check" (uncertain). Holdouts listing it active: S2 (11-07, still grab-bag) and the S3/S20/S22 grab-bags. Conflict documented, not adjudicated silently.',
+    lastVerified: '2026-11-09',
+    sources: ['S2', 'S3', 'S4', 'S7', 'S10', 'S11', 'S14', 'S17', 'S18', 'S20', 'S22'],
   },
   {
     code: 'PARRY',
     reward: '300 Gems',
     status: 'reported_expired',
     evidenceLevel: 'E3',
-    evidence: 'Update 2 code (Parry mechanic). Same flip as RELEASE (2026-10-19); holding. Expired per S4 (10-19), S5 (10-12), S6 (10-31), S7 (10-31), S10 (10-30), S11 (10-20), S12 (10-21), S14 (11-01), S17 (10-18) and S19 (10-22). Holdouts listing it active: S2 (11-01, regressed to grab-bag this week) and the S3/S20 grab-bags. Conflict documented, not adjudicated silently.',
-    lastVerified: '2026-11-02',
-    sources: ['S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S10', 'S11', 'S12', 'S14', 'S17', 'S19', 'S20'],
+    evidence: 'Update 2 code (Parry mechanic). Same flip as RELEASE (2026-10-19); holding. Expired per S4 (11-03), S7 (11-08), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01). Holdouts listing it active: S2 (11-07, still grab-bag) and the S3/S20/S22 grab-bags. Conflict documented, not adjudicated silently.',
+    lastVerified: '2026-11-09',
+    sources: ['S2', 'S3', 'S4', 'S7', 'S10', 'S11', 'S14', 'S17', 'S20', 'S22'],
   },
   {
     code: 'RAPIER',
     reward: '300 Gems',
     status: 'reported_expired',
     evidenceLevel: 'E3',
-    evidence: 'Update 2 code (Rapier class). Same flip as RELEASE (2026-10-19); holding. Expired per S4 (10-19), S5 (10-12), S6 (10-31), S7 (10-31), S10 (10-30), S11 (10-20), S12 (10-21), S14 (11-01), S17 (10-18) and S19 (10-22). Holdouts listing it active: S2 (11-01, regressed to grab-bag this week) and the S3/S20 grab-bags. Conflict documented, not adjudicated silently.',
-    lastVerified: '2026-11-02',
-    sources: ['S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S10', 'S11', 'S12', 'S14', 'S17', 'S19', 'S20'],
+    evidence: 'Update 2 code (Rapier class). Same flip as RELEASE (2026-10-19); holding. Expired per S4 (11-03), S7 (11-08), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01). Holdouts listing it active: S2 (11-07, still grab-bag) and the S3/S20/S22 grab-bags. Conflict documented, not adjudicated silently.',
+    lastVerified: '2026-11-09',
+    sources: ['S2', 'S3', 'S4', 'S7', 'S10', 'S11', 'S14', 'S17', 'S20', 'S22'],
   },
   {
     code: '1MVISITS',
     reward: '1,000 Gems',
     status: 'reported_active',
     evidenceLevel: 'E4',
-    evidence: 'Single source (S1, "widely reported working"); still uncorroborated — absent from every current list checked this week (S2, S3, S4, S5, S6, S7, S10, S11, S12, S14, S17, S19, S20), including the four 10-31~11-01 reads that added HALLOWEEN and ROME.',
-    lastVerified: '2026-11-02',
+    evidence: 'Single source (S1, "widely reported working"); still uncorroborated — absent from every current list checked this week (S2, S4, S6, S7, S10, S11, S14, S17, S20), including the three reads that added the NAVAL/SPARTANSARESOBACK/BUFFED window.',
+    lastVerified: '2026-11-09',
     sources: ['S1'],
   },
   {
@@ -257,8 +289,8 @@ export const codes: ArmyCode[] = [
     rewardNote: 'Reward disputed — S1 says sources disagree on the exact amount. Verify in game.',
     status: 'reported_active',
     evidenceLevel: 'E4',
-    evidence: 'Single source (S1) with an internally disputed reward; absent from every current list checked this week (S2, S3, S4, S5, S6, S7, S10, S11, S12, S14, S17, S19, S20), including the four 10-31~11-01 reads that added HALLOWEEN and ROME.',
-    lastVerified: '2026-11-02',
+    evidence: 'Single source (S1) with an internally disputed reward; absent from every current list checked this week (S2, S4, S6, S7, S10, S11, S14, S17, S20), including the three reads that added the NAVAL/SPARTANSARESOBACK/BUFFED window.',
+    lastVerified: '2026-11-09',
     sources: ['S1'],
   },
   {
@@ -266,25 +298,25 @@ export const codes: ArmyCode[] = [
     reward: null,
     status: 'unknown',
     evidenceLevel: 'unknown',
-    evidence: 'Appears in S1 with no status or reward — we do not guess. Still unlisted by all other sources as of 2026-11-02, including the four 10-31~11-01 reads that added HALLOWEEN and ROME.',
-    lastVerified: '2026-11-02',
+    evidence: 'Appears in S1 with no status or reward — we do not guess. Still unlisted by all other sources as of 2026-11-09, including the three reads that added the NAVAL/SPARTANSARESOBACK/BUFFED window.',
+    lastVerified: '2026-11-09',
     sources: ['S1'],
   },
 ];
 
 export const expiredCodes: ExpiredCode[] = [
-  { code: 'SORRY', note: 'Flipped to expired in the Update 2 window: S11 (GameRant, 09-26) and S12 (Eurogamer, 09-26) both list it as expired. Re-confirmed this week by S2 (11-01), S4 (10-19), S5 (10-12), S6 (10-31), S7 (10-31), S10 (10-30), S11 (10-20), S12 (10-21), S14 (11-01) and S19 (10-22). Pre-update sources had it active at 1,000 Gems (reward disputed — S7 said 500 Gems). S13 (09-23), S3 and S20 still list it active — stale/grab-bag. Two-plus independent post-update sources agree; E3.' },
-  { code: 'CONQUER', note: 'Flipped to expired post-Update 2: S11 (09-26) and S12 (09-26) both list it as expired. Re-confirmed this week by S2 (11-01), S4 (10-19), S5 (10-12), S6 (10-31), S7 (10-31), S10 (10-30), S11 (10-20), S12 (10-21), S14 (11-01) and S19 (10-22). S13 (09-23), S3 and S20 still list it active — stale/grab-bag. E3.' },
-  { code: 'SHIELDBREAKER', note: 'Flipped to expired post-Update 2: S11 (09-26) and S12 (09-26) both list it as expired. Re-confirmed this week by S2 (11-01), S4 (10-19), S5 (10-12), S6 (10-31), S7 (10-31), S10 (10-30), S11 (10-20), S12 (10-21), S14 (11-01) and S19 (10-22). S13 (09-23), S3 and S20 still list it active — stale/grab-bag. E3.' },
-  { code: 'COMMANDER', note: 'Expired per S11 (GameRant, 09-26) and S14 (Pocket Tactics, 09-29, then 10-11, 10-18, 10-21). Re-confirmed this week by S2 (11-01, explicit), S4 (10-19, explicit), S5 (10-12), S6 (10-31), S7 (10-31), S10 (10-30, explicit), S11 (10-20) and S14 (11-01). S12 (10-21) omits it from both lists — an omission, not a revival (its URL returned 404 this week, not re-read). S13 (09-23), S3 and S20 still list it active — stale/grab-bag. E3.' },
-  { code: 'BUGFIX', note: 'S2 (09-14) and S9 (09-12, nine-tracker cross-check) both reported expired; S6/S7 still listed it as active in early September — most likely expired between 09-07 and 09-14. Re-confirmed this week by S2 (11-01), S4 (10-19), S5 (10-12), S6 (10-31), S7 (10-31), S10 (10-30), S11 (10-20), S12 (10-21), S14 (11-01) and S19 (10-22). Note: the 10-10 Beebom refresh dropped BUGFIX from its expired table without listing it active — treated as a grab-bag inconsistency, not evidence of revival. S3 and S20 still list it active — grab-bag.' },
-  { code: 'LEBALANCE', note: 'Same conflict pattern as BUGFIX: active per S6/S7 (early Sept), expired per S2 (09-14) and S9 (09-12). Re-confirmed this week by S2 (11-01), S4 (10-19), S5 (10-12), S6 (10-31), S7 (10-31), S10 (10-30), S11 (10-20), S12 (10-21), S14 (11-01) and S19 (10-22). Same Beebom 10-10 expired-table omission as BUGFIX. S3 and S20 still list it active — grab-bag.' },
-  { code: 'D0ggy103', note: 'S2 (09-14) and S9 (09-12) say expired; S7 and S8 still list it as active — conflicting reports, newer-dated sources win. Re-confirmed this week by S2 (11-01), S4 (10-19, explicit @D0ggy103), S5 (10-12), S6 (10-31), S7 (10-31), S11 (10-20), S12 (10-21), S14 (11-01) and S19 (10-22); S10 (10-30) dropped it from its expired table — an omission, not a revival. S3 and S20 still list it active — grab-bag.' },
-  { code: 'CONQUEST', note: 'S2 (09-14) and S9 (09-12) say expired; S7 and S8 still list it as active — conflicting reports, newer-dated sources win. Re-confirmed this week by S2 (11-01), S4 (10-19), S5 (10-12), S6 (10-31), S7 (10-31), S11 (10-20), S12 (10-21), S14 (11-01) and S19 (10-22); S10 (10-30) dropped it from its expired table — an omission, not a revival. S3 and S20 still list it active — grab-bag.' },
-  { code: '10KGoal', note: 'Status conflict: S2 (09-14) reported expired, while Game Rant (09-09, via S9) reported it as a newly active code and allthings.how still lists it active. Kept expired per the newest dated source; re-confirmed this week by S2 (11-01), S5 (10-12), S7 (10-31), S11 (10-20), S14 (11-01) and S19 (10-22). S6 (10-31) lists it inactive; S10 (10-30) dropped it from its expired table — an omission, not a revival. No new information this week.' },
-  { code: 'Trooper', note: 'Expired per S1; single source. No new information this week (checked 2026-11-02).' },
-  { code: 'FIXED7', note: 'Expired per S1; single source. No new information this week (checked 2026-11-02).' },
-  { code: 'U1TRAS3CR3T', note: 'Expired per S1; single source. No new information this week (checked 2026-11-02).' },
+  { code: 'SORRY', note: 'Flipped to expired in the Update 2 window: S11 (GameRant, 09-26) and S12 (Eurogamer, 09-26) both list it as expired. Re-confirmed this week by S2 (11-07), S4 (11-03), S7 (11-08), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01). Pre-update sources had it active at 1,000 Gems (reward disputed — S7 said 500 Gems). S13 (09-23), S3, S20 and S22 still list it active — stale/grab-bag. Two-plus independent post-update sources agree; E3.' },
+  { code: 'CONQUER', note: 'Flipped to expired post-Update 2: S11 (09-26) and S12 (09-26) both list it as expired. Re-confirmed this week by S2 (11-07), S4 (11-03), S7 (11-08), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01). S13 (09-23), S3, S20 and S22 still list it active — stale/grab-bag. E3.' },
+  { code: 'SHIELDBREAKER', note: 'Flipped to expired post-Update 2: S11 (09-26) and S12 (09-26) both list it as expired. Re-confirmed this week by S2 (11-07), S4 (11-03), S7 (11-08), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01). S13 (09-23), S3, S20 and S22 still list it active — stale/grab-bag. E3.' },
+  { code: 'COMMANDER', note: 'Expired per S11 (GameRant, 09-26) and S14 (Pocket Tactics, 09-29, then standing reads). Re-confirmed this week by S2 (11-07), S4 (11-03), S7 (11-08 — its table omits COMMANDER, an omission), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01). S13 (09-23), S3, S20 and S22 still list it active — stale/grab-bag. E3.' },
+  { code: 'BUGFIX', note: 'S2 (09-14) and S9 (09-12, nine-tracker cross-check) both reported expired; S6/S7 still listed it as active in early September — most likely expired between 09-07 and 09-14. Re-confirmed this week by S2 (11-07), S4 (11-03), S7 (11-08), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01). Note: the 10-10 Beebom refresh dropped BUGFIX from its expired table without listing it active — treated as a grab-bag inconsistency, not evidence of revival. S3, S20 and S22 still list it active — grab-bag.' },
+  { code: 'LEBALANCE', note: 'Same conflict pattern as BUGFIX: active per S6/S7 (early Sept), expired per S2 (09-14) and S9 (09-12). Re-confirmed this week by S2 (11-07), S4 (11-03), S7 (11-08), S10 (11-02), S11 (11-02), S14 (11-01) and S17 (11-01). Same Beebom 10-10 expired-table omission as BUGFIX. S3, S20 and S22 still list it active — grab-bag.' },
+  { code: 'D0ggy103', note: 'S2 (09-14) and S9 (09-12) say expired; S7 and S8 still list it as active — conflicting reports, newer-dated sources win. Re-confirmed this week by S2 (11-07), S4 (11-03, explicit @D0ggy103), S7 (11-08), S11 (11-02), S14 (11-01) and S17 (11-01); S10 (11-02) omits it from its expired table — an omission, not a revival. S3, S20 and S22 still list it active — grab-bag.' },
+  { code: 'CONQUEST', note: 'S2 (09-14) and S9 (09-12) say expired; S7 and S8 still list it as active — conflicting reports, newer-dated sources win. Re-confirmed this week by S2 (11-07), S4 (11-03), S7 (11-08), S11 (11-02), S14 (11-01) and S17 (11-01); S10 (11-02) omits it from its expired table — an omission, not a revival. S3, S20 and S22 still list it active — grab-bag.' },
+  { code: '10KGoal', note: 'Status conflict: S2 (09-14) reported expired, while Game Rant (09-09, via S9) reported it as a newly active code and allthings.how still lists it active. Kept expired per the newest dated source; re-confirmed this week by S2 (11-07, in its expired table); no other fresh source lists it either way. S6 (10-31) listed it inactive. No new information this week.' },
+  { code: 'Trooper', note: 'Expired per S1; single source. No new information this week (checked 2026-11-09).' },
+  { code: 'FIXED7', note: 'Expired per S1; single source. No new information this week (checked 2026-11-09).' },
+  { code: 'U1TRAS3CR3T', note: 'Expired per S1; single source. No new information this week (checked 2026-11-09).' },
 ];
 
 /**
@@ -307,7 +339,7 @@ export function redeemFirstRecommendation(): { kind: 'reported_max'; reward: str
 }
 
 /** 全量证据复核基准日（gamemeta-codes-weekly-verify cron 每周一更新） */
-export const CODES_LAST_VERIFIED = '2026-11-02';
+export const CODES_LAST_VERIFIED = '2026-11-09';
 
 /**
  * Codes → Decision Entry（V1.2 Experiment A，方案 §10）。

@@ -33,6 +33,14 @@ import type { RouteDef, ItemDef, Evidence } from '../../../lib/decision/escape/t
  * news index, SteamDB and web search all stop at 1.1.1; first DLC "Tower Farm"
  * (free map) is due 2026-10-27 per the 1.1.0 announcement, so expect movement
  * next week. PATCH_VERSION unchanged.
+ * 2026-11-09 cron re-check: patch 1.2.0 "Tower Farm Terror" shipped 2026-10-27
+ * (official news page; console build 1.020 per MP1st) — first major content
+ * update: Tower Farm map, Scythe starting weapon, two new Civilians (Eugene,
+ * Michelle), Twitch Drops, balance pass — AND a NEW SEWER ESCAPE TYPE on the
+ * Tower Farm map. Route facts below remain verified only against 1.0.2-era
+ * data and have NOT been re-verified against 1.1.x/1.2.x balance; the sewer
+ * escape has no entry here at all (registered as a known gap — no fabricated
+ * requirements). PATCH_VERSION stays '1.0.2' until a route-level re-check.
  */
 
 export const PATCH_VERSION = '1.0.2';
