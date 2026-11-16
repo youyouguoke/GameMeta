@@ -41,6 +41,17 @@ import type { RouteDef, ItemDef, Evidence } from '../../../lib/decision/escape/t
  * data and have NOT been re-verified against 1.1.x/1.2.x balance; the sewer
  * escape has no entry here at all (registered as a known gap — no fabricated
  * requirements). PATCH_VERSION stays '1.0.2' until a route-level re-check.
+ * 2026-11-16 cron re-check: official Community Update Nov 2026 (11-13) announces
+ * Patch 1.3.0 shipping "next week" (~2026-11-20) — Reality Tear stagger
+ * reduction + cooldown fix, victory scoring threshold rebalance, Prestige
+ * Challenge cancel/re-roll + 48h timer, door knocking + door physics, HUD
+ * customization, VOIP/UE 5.8 upgrade, and adjustments to Bolt Cutter spawn
+ * rates and durability; community coverage also notes NEW sewer-hatch escape
+ * locations and new vehicle/bike/CB-radio spawns. 1.3.0 is ANNOUNCED, not yet
+ * live; last shipped patch remains 1.2.0 (10-27). Route facts below remain
+ * unverified against 1.1.x/1.2.x and will also drift under 1.3.0 loot changes;
+ * the sewer-gap entry remains open. PATCH_VERSION stays '1.0.2' until a
+ * route-level re-check.
  */
 
 export const PATCH_VERSION = '1.0.2';
