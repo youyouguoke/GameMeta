@@ -52,6 +52,13 @@ import type { RouteDef, ItemDef, Evidence } from '../../../lib/decision/escape/t
  * unverified against 1.1.x/1.2.x and will also drift under 1.3.0 loot changes;
  * the sewer-gap entry remains open. PATCH_VERSION stays '1.0.2' until a
  * route-level re-check.
+ * 2026-11-23 cron re-check: Patch 1.3.0 is OFFICIALLY DELAYED — the developer
+ * statement (2026-11-19, via @HalloweenTVG, carried by infinity-area.com)
+ * cites a critical crash from the Unreal Engine 5.8 upgrade; no new release
+ * date announced ("we will provide updates here as they become available").
+ * The 11-13 Community Update remains the newest official news post. Last
+ * shipped patch stays 1.2.0 Tower Farm Terror (10-27). PATCH_VERSION stays
+ * '1.0.2' until a route-level re-check.
  */
 
 export const PATCH_VERSION = '1.0.2';
