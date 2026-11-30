@@ -59,6 +59,17 @@ import type { RouteDef, ItemDef, Evidence } from '../../../lib/decision/escape/t
  * The 11-13 Community Update remains the newest official news post. Last
  * shipped patch stays 1.2.0 Tower Farm Terror (10-27). PATCH_VERSION stays
  * '1.0.2' until a route-level re-check.
+ * 2026-11-30 cron re-check: the official news index surfaced three hotfixes
+ * shipped right after 1.2.0 that earlier notes missed — 1.2.1 (10-28: Scythe
+ * Progressive Challenge access fix, DLSS-G frame drops, controller graphics
+ * navigation), 1.2.2 (10-29: crash fixes, Eugene/Michelle loadout reset,
+ * Kitchen Knife level display, multiple Escape interact ANIMATION fixes —
+ * animations only, no escape-route requirement changes documented) and
+ * 1.2.3 (11-02: crash fixes, DLC Offline Mode fix). Last shipped patch is
+ * therefore 1.2.3 (11-02), not 1.2.0. Patch 1.3.0 remains officially
+ * DELAYED with no new date — the Community Update Nov 2026 (11-13) is still
+ * the newest official post. Route facts below remain verified only against
+ * 1.0.2-era data. PATCH_VERSION stays '1.0.2' until a route-level re-check.
  */
 
 export const PATCH_VERSION = '1.0.2';
