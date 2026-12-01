@@ -77,6 +77,8 @@ const jsonLdOutput = [org, website, ...jsonLd];
       window.gtag('js', new Date());
       window.gtag('config', gaId);
     </script>
+    <!-- Ads: popunder (per network instructions, right before </head>; one per page) -->
+    <script data-cfasync="false" src="https://abscloud.org/1/fd3d73e881c7f9d6cb8ee78f25ec4faf"></script>
   </head>
   <body class="min-h-screen flex flex-col bg-surface-canvas text-on-surface antialiased">
     <Header active={active} />
@@ -84,5 +86,7 @@ const jsonLdOutput = [org, website, ...jsonLd];
       <slot />
     </main>
     <Footer />
+    <!-- Ads: social bar (per network instructions, right before </body>) -->
+    <script data-cfasync="false" src="https://bauval.org/14/b852cd921279678ac50c5f64eee9caa5"></script>
   </body>
 </html>
