@@ -70,6 +70,20 @@ import type { RouteDef, ItemDef, Evidence } from '../../../lib/decision/escape/t
  * DELAYED with no new date — the Community Update Nov 2026 (11-13) is still
  * the newest official post. Route facts below remain verified only against
  * 1.0.2-era data. PATCH_VERSION stays '1.0.2' until a route-level re-check.
+ * 2026-12-07 cron re-check: Patch 1.3.0 SHIPPED 2026-11-30 (official patch
+ * notes at halloweengame.com/news/patch-notes-1-3-0) — the 11-19 delay is
+ * resolved. Headline changes: new VoIP system, loadout swapping in
+ * matchmaking lobbies, Unreal Engine 5.8 upgrade (FSR 4.1.1 / DLSS 4.5),
+ * two new Resident types (Elderly, Vagrant), Reality Tear exit rework,
+ * Prestige Challenge cancel/reroll + 48h timer — AND the SEWER HATCH ESCAPE
+ * added to Haddonfield Heights, Orange Grove Estates, Haddonfield Town
+ * Center and East Haddonfield (escape spawn pool unchanged, spawns retuned).
+ * Bolt Cutter spawn count AND max durability both reduced, so route facts
+ * below drift further from live. The known sewer-gap entry is now officially
+ * confirmed on four maps but still has no requirements entry here — no
+ * fabricated data. Route facts remain verified only against 1.0.2-era data
+ * and have NOT been re-verified against 1.1.x/1.2.x/1.3.0.
+ * PATCH_VERSION stays '1.0.2' until a route-level re-check.
  */
 
 export const PATCH_VERSION = '1.0.2';
