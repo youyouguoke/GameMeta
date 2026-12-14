@@ -84,6 +84,14 @@ import type { RouteDef, ItemDef, Evidence } from '../../../lib/decision/escape/t
  * fabricated data. Route facts remain verified only against 1.0.2-era data
  * and have NOT been re-verified against 1.1.x/1.2.x/1.3.0.
  * PATCH_VERSION stays '1.0.2' until a route-level re-check.
+ * 2026-12-14 cron re-check: official news index (halloweengame.com/news,
+ * live-read) and Steam news still stop at Patch 1.3.0 (2026-11-30; console
+ * build 1.030). The smaller December bug-fix/crash-fix/balance update teased
+ * in the 2026-11-13 Community Update has NOT shipped as of 2026-12-14 (the
+ * Winter Update remains slated for Q1 2027). No hotfix 1.3.1+ found. Route
+ * facts below remain verified only against 1.0.2-era data and have NOT been
+ * re-verified against 1.1.x/1.2.x/1.3.0; the sewer-gap entry stays open.
+ * PATCH_VERSION stays '1.0.2' until a route-level re-check.
  */
 
 export const PATCH_VERSION = '1.0.2';
